@@ -112,3 +112,18 @@ video{width:100%;background:black}
 footer a:hover{color:#b32d22}
 @media(max-width:970px){.sample,.cta{padding:11px 13px;font-size:13px;margin:6px 5px 0 0}}
 @media(max-width:410px){.sample,.cta{font-size:12px;padding:10px;gap:5px}.sample svg{width:19px}}
+.top{background:#000}
+section{width:100%;display:flex;position:relative;isolation:isolate;padding:0;min-height:clamp(520px,45.5vw,880px);justify-content:center}
+.principal{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:64% top;z-index:-1;border-radius:0;max-width:none}
+.wrap{width:var(--width);padding:45px 0}
+h1{font-size:clamp(37px,4.3vw,70px);line-height:1.14;letter-spacing:-.05em}
+mark{padding:0 .14em;background:#e2473e}
+.facts{margin-top:44px}
+figure.photo:is(.cover-1,.cover-2,.cover-3,.cover-4){background-image:url(cursos.png);background-size:201% 201%;aspect-ratio:1.6;border-radius:8px}
+.photo:is(.cover-1,.cover-2,.cover-3,.cover-4)>*,.photo:is(.cover-1,.cover-2,.cover-3,.cover-4):before,.photo:is(.cover-1,.cover-2,.cover-3,.cover-4):after{display:none}
+figure.photo.cover-1{background-position:left top}
+figure.photo.cover-2{background-position:right top}
+figure.photo.cover-3{background-position:left bottom}
+figure.photo.cover-4{background-position:right bottom}
+@media(max-width:970px){section{min-height:460px}.principal{object-position:68% top}.facts{gap:12px}h1{font-size:4.2vw}}
+@media(max-width:760px){section{min-height:0;padding:0;display:block}.principal{position:relative;height:clamp(280px,83vw,440px);object-position:92% top;mask-image:linear-gradient(black 78%,transparent)}.wrap{margin:-24px auto 0;padding:0 0 28px}h1{font-size:7.1vw;margin:16px 0 23px}.facts{margin-top:22px;gap:12px}}

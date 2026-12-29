@@ -32,7 +32,7 @@ async function load(){
 const price=c=>"$"+Number(c.price).toFixed(2)
 function cover(id){
  const icon=['messages-square','megaphone','presentation','chart-no-axes-combined'][(id-1)%4]
- return `<figure aria-hidden="true"><span>AD / ${String(id).padStart(2,'0')}</span><i data-lucide="${icon}"></i></figure>`
+ return `<figure class="photo cover-${id}" aria-hidden="true"><span>AD / ${String(id).padStart(2,'0')}</span><i data-lucide="${icon}"></i></figure>`
 }
 function render(){
  const all=courses.filter(c=>c.published&&(!window.location.search.includes("vista=lanzamientos")||!c.payment.trim()))
@@ -108,6 +108,7 @@ async function run(t,d){
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>$('grid').textContent='No se pudo cargar el catálogo. '+e.message)
+
 
 
 
