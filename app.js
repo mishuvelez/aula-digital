@@ -12,7 +12,14 @@ function show(title,html){
  modal.scrollTop=0
 }
 $('close').onclick=()=>modal.close()
-modal.onclose=()=>panel.replaceChildren()
+let playerDemo
+modal.onclose=()=>{playerDemo?.destroy();playerDemo=null;panel.replaceChildren()}
+function demo(){
+ show('Planifica tu publicación en tres pasos',`<video id="demoVideo" controls playsinline preload="auto" src="redes-demo.mp4"></video><h3>Redes sociales · Resumen</h3><p>Una cafetería busca atraer a estudiantes que necesitan un lugar tranquilo para leer. Aprende a definir a quién hablas, elegir un indicador y cerrar tu publicación con una sola invitación.</p><p><b>Tu turno</b> · Escribe una publicación para tu negocio. ¿Qué acción quieres que realice quien la lea?</p>`)
+ const v=$('demoVideo')
+ if(window.Plyr)playerDemo=new Plyr(v,{iconUrl:'plyr.svg',storage:{enabled:false},controls:['play-large','play','progress','current-time','duration','fullscreen'],i18n:{play:'Reproducir',pause:'Pausar',enterFullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',seek:'Avanzar',currentTime:'Tiempo actual',duration:'Duración'}})
+ v.play().catch(()=>{})
+}
 async function query(p){const {error,data}=await p;if(error)throw error;return data}
 async function load(){
  const {session}=await query(db.auth.getSession())
@@ -22,6 +29,7 @@ async function load(){
  $('nav').innerHTML=me?(me.admin?btn('Administrar','admin','primary'):'')+btn('Mis cursos','mine')+btn('Salir','out'):btn('Iniciar sesión','login')+btn('Crear cuenta','signup','primary')
  render()
 }
+const price=c=>"$"+Number(c.price).toFixed(2)
 function cover(id){
  const icon=['messages-square','megaphone','presentation','chart-no-axes-combined'][(id-1)%4]
  return `<figure aria-hidden="true"><span>AD / ${String(id).padStart(2,'0')}</span><i data-lucide="${icon}"></i></figure>`
@@ -56,7 +64,7 @@ async function admin(){
  show('Administración',btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Añadir clase','add '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
 }
 async function approve(id,approved){await query(db.from('students').update({approved}).eq('id',id));await admin()}
-const actions={
+const actions={demo,
  filter:(_,d,t)=>{filter=t.textContent;render()},
  signup:()=>auth(true),login:()=>auth(false),
  register:async(_,d)=>{await query(db.auth.signUp({...d,options:{emailRedirectTo:location.origin+location.pathname}}));show('Revisa tu correo','Confirma tu dirección con el enlace recibido. Después el administrador aprobará tu cuenta.')},
@@ -66,7 +74,7 @@ const actions={
  course:id=>{
  const c=courses.find(x=>x.id===id),o=orders.find(x=>x.course===id)
  if(o?.paid&&me.approved)return classroom(id)
- show(c.title,'<p>'+esc(c.description)+'</p><b>'+price(c)+' USD</b><p>Incluye clases grabadas y resúmenes.</p>'+(!c.payment?'Próximamente · Inscripciones cerradas':!me?btn('Ingresar para comprar','login','primary')+btn('Crear cuenta','signup'):!me.approved?'Tu cuenta está pendiente de aprobación.':o?'Pago en revisión.':'<p>'+esc(c.payment)+'</p>'+form(field('reference','Referencia de pago'),'order '+id,'Enviar para verificación')))
+ show(c.title,'<p>'+esc(c.description)+'</p><b>'+price(c)+' USD</b>'+(id===1?btn("Ver clase de prueba","demo","sampleCourse"):"")+'<p>Incluye clases grabadas y resúmenes.</p>'+(!c.payment?'Próximamente · Inscripciones cerradas':!me?btn('Ingresar para comprar','login','primary')+btn('Crear cuenta','signup'):!me.approved?'Tu cuenta está pendiente de aprobación.':o?'Pago en revisión.':'<p>'+esc(c.payment)+'</p>'+form(field('reference','Referencia de pago'),'order '+id,'Enviar para verificación')))
  },
  order:async(course,d)=>{await query(db.from('orders').insert({course,...d}));await load();actions.mine()},
  room:classroom,admin,approve:id=>approve(id,true),block:id=>approve(id,false),
@@ -100,6 +108,9 @@ async function run(t,d){
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>$('grid').textContent='No se pudo cargar el catálogo. '+e.message)
+
+
+
 
 
 

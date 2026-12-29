@@ -99,3 +99,16 @@ video{width:100%;background:black}
  #search{width:100%}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:970px) and (max-width:1190px){#menu{display:none}.links{display:flex;gap:14px;font-size:13px}nav{margin:0}nav button{padding:10px 12px}.logo{font-size:25px}}
+:root{--plyr-color-main:#d54338}
+.sample{display:inline-flex;vertical-align:middle;align-items:center;gap:9px;background:transparent;color:#fff;border:1px solid #666;margin:0 0 0 10px;padding:13px 20px}
+.cta{vertical-align:middle}.sample:hover{border-color:white;background:#242424}
+.sampleCourse{margin-left:16px;color:#a6261b}
+#modal .plyr{border-radius:10px;aspect-ratio:16/9}
+#modal .plyr button{margin:0}
+#modal .plyr button:hover{background:#bd332a}
+#modal h3{margin-bottom:6px}
+#modal p{margin-top:8px;line-height:1.55}
+footer a:hover{color:#b32d22}
+@media(max-width:970px){.sample,.cta{padding:11px 13px;font-size:13px;margin:6px 5px 0 0}}
+@media(max-width:410px){.sample,.cta{font-size:12px;padding:10px;gap:5px}.sample svg{width:19px}}

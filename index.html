@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aula Digital · Marketing y datos</title>
-<link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css"><script src="lucide.min.js"></script><div class="top" id="inicio"><header><a class="logo" href="./">Aula Digital</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a href="./">Inicio</a><a href="./#cursos">Cursos</a><a class="launch" href="?vista=lanzamientos#cursos">Próximos lanzamientos</a><a href="#servicios">Servicios</a></div><nav id="nav"></nav></header>
+<link rel="stylesheet" href="plyr.css"><script defer src="plyr.js"></script><link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css?v=6"><script src="lucide.min.js"></script><div class="top" id="inicio"><header><a class="logo" href="./">Aula Digital</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a href="./">Inicio</a><a href="./#cursos">Cursos</a><a class="launch" href="?vista=lanzamientos#cursos">Próximos lanzamientos</a><a href="#servicios">Servicios</a></div><nav id="nav"></nav></header>
 <section><img class="principal" src="Principal.jpg" alt="Marketing. Cómo podemos impulsar tu marca. Nuestros servicios incluyen sesiones y asesorías online o presenciales."><div class="wrap"><small class="eyebrow">Academia de marketing y datos</small><h1>Aprende marketing digital<br>y convierte tus ideas en<br><strong style="font:inherit;font-weight:800">campañas que <mark>conectan</mark></strong></h1>
 <a class="cta" href="#cursos">Explorar cursos <i data-lucide="arrow-down"></i></a>
-<div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div></section></div>
+<button type="button" data-action="demo" class="sample"><i data-lucide="circle-play"></i> Ver clase de prueba</button><div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div></section></div>
 <main id="cursos"><div class="row"><h2>Catálogo de cursos</h2><input type="search" placeholder="Buscar cursos…" aria-label="Buscar cursos" id="search"></div><div id="filters"></div><div id="grid">Cargando cursos…</div><div id="servicios"><h2>Servicios</h2><div class="gallery">
 <button type="button"><img src="Asesorias.jpg" alt="Asesorías individuales de 60 minutos para revisar tu marca y comunicación"><span>Asesorías 1:1 ↗</span></button>
 <button type="button"><img src="branding.jpg" alt="Identidad de marca, dirección creativa, logotipo y manual de marca"><span>Branding ↗</span></button>
@@ -25,7 +25,7 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
  }catch{location.assign(img.src)}
 })
 </script><div id="guia"><h2>Cómo funciona</h2><div><b>01 · Crea tu cuenta</b><p>Regístrate con tu correo y confirma tu dirección desde el enlace que recibirás.</p></div><div id="matriculas"><b>02 · Matricúlate</b><p>Una vez aprobada tu cuenta, elige un curso con inscripciones abiertas y envía la referencia del pago.</p></div><div><b>03 · Entra a tu aula</b><p>Tras la confirmación del pago, abre Mis cursos para ver las grabaciones y consultar cada resumen.</p></div></div></main>
-<footer>Aula Digital <span>Clases en línea · Precios en USD</span></footer>
+<footer><a href="#inicio">Aula Digital ↑</a><a href="#guia">Cómo funciona</a><a href="?vista=lanzamientos#cursos">Próximos lanzamientos</a> <span>Clases en línea · Precios en USD</span></footer>
 <dialog id="modal"><button id="close" aria-label="Cerrar">×</button><div id="panel"></div><p role="alert" id="message"></p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
@@ -39,7 +39,9 @@ if(upcoming){
  document.querySelector('#search').placeholder='Buscar lanzamientos…'
 }
 </script>
-<script src="app.js?v=5"></script></html>
+<script src="app.js?v=6"></script></html>
+
+
 
 
 
