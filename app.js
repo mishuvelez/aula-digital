@@ -14,7 +14,11 @@ function show(title,html){
 $('close').onclick=()=>modal.close()
 let playerDemo
 modal.onclose=()=>{playerDemo?.destroy();playerDemo=null;panel.replaceChildren()}
-function demo(){
+function demo(id=1){
+ if(id===2||id===3){
+ const ad=id===2
+ show(ad?'Compara dos anuncios':'Un plan de siete días',`<video id="demoVideo" controls playsinline src="${ad?'anuncios':'plan'}.mp4"></video><h3>Resumen</h3><p>${ad?'Compara el costo de conseguir una reserva con dos anuncios. Divide el gasto de cada anuncio entre sus reservas y contrasta los resultados antes de cambiar el presupuesto.':'Define una meta semanal de consultas. Haz una pregunta a tu audiencia, responde con un video útil y cuenta cuántas personas nuevas escriben.'}</p>`)
+ }else
  show('Planifica tu publicación en tres pasos',`<video id="demoVideo" controls playsinline preload="auto" src="redes-demo.mp4"></video><h3>Redes sociales · Resumen</h3><p>Una cafetería busca atraer a estudiantes que necesitan un lugar tranquilo para leer. Aprende a definir a quién hablas, elegir un indicador y cerrar tu publicación con una sola invitación.</p><p><b>Tu turno</b> · Escribe una publicación para tu negocio. ¿Qué acción quieres que realice quien la lea?</p>`)
  const v=$('demoVideo')
  if(window.Plyr)playerDemo=new Plyr(v,{iconUrl:'plyr.svg',storage:{enabled:false},controls:['play-large','play','progress','current-time','duration','fullscreen'],i18n:{play:'Reproducir',pause:'Pausar',enterFullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',seek:'Avanzar',currentTime:'Tiempo actual',duration:'Duración'}})
@@ -37,7 +41,7 @@ function cover(id){
 function render(){
  const all=courses.filter(c=>c.published&&(!window.location.search.includes("vista=lanzamientos")||!c.payment.trim()))
  $('filters').innerHTML=['Todos',...new Set(all.map(c=>c.category))].map(x=>btn(x,'filter',filter===x?'active':'')).join('')
- $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article>${cover(c.id)}<div><small>${esc(c.category)}</small><h3>${esc(c.title)}</h3>${!c.payment.trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b>${btn('Ver curso →','course '+c.id)}</span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
+ $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article><small>${esc(c.category)}</small>${cover(c.id)}<div><h3>${esc(c.title)}</h3>${!c.payment.trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b>${btn('Ver curso →','course '+c.id)}</span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
  window.lucide?.createIcons()
 }
 $('search').oninput=render
@@ -74,7 +78,7 @@ const actions={demo,
  course:id=>{
  const c=courses.find(x=>x.id===id),o=orders.find(x=>x.course===id)
  if(o?.paid&&me.approved)return classroom(id)
- show(c.title,'<p>'+esc(c.description)+'</p><b>'+price(c)+' USD</b>'+(id===1?btn("Ver clase de prueba","demo","sampleCourse"):"")+'<p>Incluye clases grabadas y resúmenes.</p>'+(!c.payment?'Próximamente · Inscripciones cerradas':!me?btn('Ingresar para comprar','login','primary')+btn('Crear cuenta','signup'):!me.approved?'Tu cuenta está pendiente de aprobación.':o?'Pago en revisión.':'<p>'+esc(c.payment)+'</p>'+form(field('reference','Referencia de pago'),'order '+id,'Enviar para verificación')))
+ show(c.title,'<p>'+esc(c.description)+'</p><b>'+price(c)+' USD</b>'+(id<=3?btn("Ver clase de prueba","demo "+id,"sampleCourse"):"")+'<p>Incluye clases grabadas y resúmenes.</p>'+(!c.payment?'Próximamente · Inscripciones cerradas':!me?btn('Ingresar para comprar','login','primary')+btn('Crear cuenta','signup'):!me.approved?'Tu cuenta está pendiente de aprobación.':o?'Pago en revisión.':'<p>'+esc(c.payment)+'</p>'+form(field('reference','Referencia de pago'),'order '+id,'Enviar para verificación')))
  },
  order:async(course,d)=>{await query(db.from('orders').insert({course,...d}));await load();actions.mine()},
  room:classroom,admin,approve:id=>approve(id,true),block:id=>approve(id,false),
@@ -108,6 +112,7 @@ async function run(t,d){
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>$('grid').textContent='No se pudo cargar el catálogo. '+e.message)
+
 
 
 

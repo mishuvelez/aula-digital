@@ -127,3 +127,48 @@ figure.photo.cover-3{background-position:left bottom}
 figure.photo.cover-4{background-position:right bottom}
 @media(max-width:970px){section{min-height:460px}.principal{object-position:68% top}.facts{gap:12px}h1{font-size:4.2vw}}
 @media(max-width:760px){section{min-height:0;padding:0;display:block}.principal{position:relative;height:clamp(280px,83vw,440px);object-position:92% top;mask-image:linear-gradient(black 78%,transparent)}.wrap{margin:-24px auto 0;padding:0 0 28px}h1{font-size:7.1vw;margin:16px 0 23px}.facts{margin-top:22px;gap:12px}}
+/* Portada y biblioteca sobre fondo continuo */
+body,.top{background:#000;color:#fafafa}
+header{padding:13px 0;border:0}
+.links{font-size:14px;gap:clamp(13px,1.9vw,30px)}
+header nav button{padding:10px 14px}
+section{min-height:clamp(465px,43vw,780px)}
+.principal{object-position:70% 18%;mask-image:linear-gradient(transparent,#000 9%,#000 75%,transparent)}
+h1{font-size:clamp(32px,3.36vw,58px);line-height:1.24;letter-spacing:-.035em}
+main{padding:0}
+#clases,#cursos,#servicios,#guia{scroll-margin-top:16px;padding:32px 0 42px}
+h2{font-size:clamp(24px,2.2vw,37px);font-weight:550;letter-spacing:-.03em;margin:0}
+#clips{display:flex;gap:18px;scroll-snap-type:x mandatory;overflow:auto;scrollbar-width:none;margin-top:23px}
+.clip{position:relative;isolation:isolate;flex:0 0 41%;aspect-ratio:16/9;border:0;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:#161616;color:white}
+.clip:before,.clip:after{position:absolute;content:'';inset:0;z-index:-1}
+.clip:before{background:url(cursos.png) left top/201% 201%;transition:transform .35s}
+.two:before{background-position:right top}.three:before{background-position:left bottom}
+.clip:after{background:linear-gradient(#0003,#0006 60%,#000d)}
+.clip:hover:before{transform:scale(1.06)}
+.clip svg{width:34px;height:34px;fill:white;stroke-width:1}
+.clip span,.clip time{position:absolute;bottom:8%;left:5%;font-size:clamp(13px,1.2vw,18px)}
+.clip time{left:auto;right:5%;font-size:12px;background:#111b;padding:3px 7px;border-radius:7px}
+.arrows{display:flex;gap:8px}.arrows button,#filters button,article button,.sample{color:white;background:transparent;border:1px solid #777}
+.arrows button{font-size:20px;line-height:1;padding:10px}
+.arrows button:hover,#filters button.active,#filters button:hover,article button:hover,.sample:hover{background:#da463e;border-color:#da463e}
+#search{background:#151515;border-color:#333;color:white;padding:10px 20px}#search::placeholder{color:#bbb}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
+article,article:nth-child(even){border:none;padding:0;flex-direction:column;align-items:stretch;gap:14px;min-width:0}
+article small{font-size:18px;letter-spacing:0;text-transform:none;color:#fafafa;font-weight:500}
+article figure.photo{width:100%;border-radius:20px!important}
+article h3{font-size:20px;letter-spacing:-.02em;margin:0}
+article div{display:flex;flex-direction:column;align-items:start}
+article p{color:#ddd;font-size:15px;line-height:1.45;flex:1;margin:10px 0 18px}
+article .row{width:100%;justify-content:space-between;flex-direction:row-reverse}
+article button{padding:8px 19px}
+.launchNote{color:#ff8078;margin-top:6px}
+.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.gallery span{font-size:14px}
+#guia,#servicios,footer,#cursos{border-top:1px solid #282828}
+#guia p,footer{color:#ccc}#guia b{color:#ff766c}
+dialog{color:#111;background:#fff}dialog button,dialog input,dialog textarea{color:#161616}dialog .primary,.plyr button{color:white}
+#menu{color:white}
+@media(max-width:1199px){.links{display:none}#menu{display:flex;order:3;padding:6px}nav{margin-left:auto}.links.opened{position:absolute;top:100%;left:0;right:0;background:#111;display:grid;padding:22px;z-index:3}}
+@media(max-width:1000px){#grid,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.clip{flex-basis:58%}}
+@media(max-width:760px){section{min-height:0}.principal{object-position:92% top}.wrap{margin-top:-14px}h1{font-size:7.1vw}header nav button{padding:9px 7px}.clip{flex-basis:86%;border-radius:14px}#clases,#cursos,#servicios,#guia{padding:24px 0}#clips{margin-top:15px}.arrows button{padding:7px}.gallery{gap:12px}.gallery span{font-size:12px;padding:10px 3px}#grid{grid-template-columns:1fr}#filters button{font-size:12px}#guia{gap:14px}}
+@media(min-width:970px) and (max-width:1199px){header{width:94%}.links{display:flex;gap:13px;font-size:13px}#menu{display:none}nav{margin:0}.logo{font-size:24px}header nav button{font-size:11px;padding:10px}}
