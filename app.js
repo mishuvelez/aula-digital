@@ -29,9 +29,9 @@ function cover(id){
 }
 const price=c=>'$'+Number(c.price).toFixed(2)
 function render(){
- const all=courses.filter(c=>c.published)
+ const all=courses.filter(c=>c.published&&(!window.location.search.includes("vista=lanzamientos")||!c.payment.trim()))
  $('filters').innerHTML=['Todos',...new Set(all.map(c=>c.category))].map(x=>btn(x,'filter',filter===x?'active':'')).join('')
- $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article>${cover(c.id)}<div><small>${esc(c.category)}</small><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b>${btn('Ver curso →','course '+c.id)}</span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
+ $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article>${cover(c.id)}<div><small>${esc(c.category)}</small><h3>${esc(c.title)}</h3>${!c.payment.trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b>${btn('Ver curso →','course '+c.id)}</span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
 }
 $('search').oninput=render
 function auth(reg){
@@ -101,4 +101,5 @@ async function run(t,d){
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>$('grid').textContent='No se pudo cargar el catálogo. '+e.message)
+
 

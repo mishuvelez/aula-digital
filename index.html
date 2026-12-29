@@ -22,7 +22,14 @@ main{padding-top:30px}article{border-radius:14px}article small{color:#ae312b}art
 @media(max-width:980px){.links{display:none}section{background-position:65% top}.facts{max-width:55%;gap:12px}h1{font-size:3.9vw}}
 @media(max-width:700px){header,main,footer,.wrap{width:91%}header{justify-content:center;gap:12px}.logo{font-size:23px}nav button{font-size:10px;padding:9px 10px}section{background:linear-gradient(transparent 30%,#000 59%),url(conferencia.png) 85% top/auto 66% no-repeat black;align-items:end;min-height:610px;padding-bottom:25px}h1{font-size:clamp(25px,6.6vw,36px);margin-bottom:20px}.facts{max-width:100%;font-size:12px;margin-top:23px}#guia{grid-template-columns:1fr;gap:12px}main{padding-top:0}}
 </style>
-<div class="top" id="inicio"><header><a class="logo" href="#inicio">Aula Digital</a><div class="links"><a href="#inicio">Inicio</a><a href="#cursos">Cursos</a><a href="#guia">Cómo funciona</a><a href="#matriculas">Matrículas</a></div><nav id="nav"></nav></header>
+<style>
+.links{gap:clamp(13px,2vw,33px)}.launch[aria-current]{color:#ff7069;border-bottom:2px solid #e74640;padding:6px 0}
+#cursos{scroll-margin-top:12px}#cursos h2{font-weight:800}.launchNote{display:block;color:#b8322d;font-size:13px;margin-top:8px;font-weight:700}
+@media(max-width:980px){header{justify-content:space-between}.links{display:flex;order:3;width:100%;justify-content:center;font-size:13px;align-items:center}.links a:last-child{display:none}nav{margin-left:auto}}
+@media(max-width:420px){header{justify-content:center}nav{margin:auto}.links{font-size:12px}}
+dialog{border-radius:15px}dialog small{color:#b52b25}
+</style>
+<div class="top" id="inicio"><header><a class="logo" href="./">Aula Digital</a><div class="links"><a href="./">Inicio</a><a href="./#cursos">Cursos</a><a class="launch" href="?vista=lanzamientos#cursos">Próximos lanzamientos</a><a href="#guia">Cómo funciona</a></div><nav id="nav"></nav></header>
 <section><div class="wrap"><h1>Aprende marketing digital<br>y convierte tus ideas en<br><strong style="font:inherit;font-weight:800">campañas que <mark>conectan</mark></strong></h1>
 <a class="cta" href="#cursos">Explorar cursos &nbsp; ↓</a>
 <div class="facts"><span><b>▷</b> Clases grabadas</span><span><b>≡</b> Resúmenes</span><span><b>◷</b> A tu ritmo</span></div></div></section></div>
@@ -30,5 +37,17 @@ main{padding-top:30px}article{border-radius:14px}article small{color:#ae312b}art
 <footer>Aula Digital <span>Clases en línea · Precios en USD</span></footer>
 <dialog id="modal"><button id="close" aria-label="Cerrar">×</button><div id="panel"></div><p role="alert" id="message"></p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="app.js"></script></html>
+<script>
+const upcoming=new URLSearchParams(location.search).get('vista')==='lanzamientos'
+if(upcoming){
+ document.title='Próximos lanzamientos · Aula Digital'
+ document.querySelector('.launch').setAttribute('aria-current','page')
+ document.querySelector('h1').innerHTML='Descubre nuestros<br><b>próximos <mark>lanzamientos</mark></b>'
+ document.querySelector('main h2').textContent='Próximos lanzamientos'
+ document.querySelector('.cta').textContent='Ver próximos cursos ↓'
+ document.querySelector('#search').placeholder='Buscar lanzamientos…'
+}
+</script>
+<script src="app.js?v=3"></script></html>
+
 
