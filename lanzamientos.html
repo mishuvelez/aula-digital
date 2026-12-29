@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Próximos lanzamientos · Aula Digital</title>
+<link rel="stylesheet" href="plyr.css"><script defer src="plyr.js"></script><link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css?v=9"><script src="lucide.min.js"></script><body data-page="lanzamientos"><div class="top" id="inicio"><header><a target="_blank" rel="noopener" class="logo" href="index.html">Aula Digital</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a target="_blank" rel="noopener" href="index.html">Inicio</a><a target="_blank" rel="noopener" href="clases.html">Clases gratis</a><a target="_blank" rel="noopener" href="cursos.html">Cursos</a><a target="_blank" rel="noopener" class="launch" aria-current="page" href="lanzamientos.html">Próximos lanzamientos</a><a target="_blank" rel="noopener" href="servicios.html">Servicios</a><a target="_blank" rel="noopener" href="matriculas.html">Matrículas</a></div><nav id="nav"></nav></header>
+</div><main class="inside"><div class="crumb"><a target="_blank" rel="noopener" href="index.html">Inicio</a> / Próximos lanzamientos</div><div id="cursos"><div class="row"><h1>Próximos lanzamientos</h1><input type="search" placeholder="Buscar lanzamientos…" aria-label="Buscar lanzamientos" id="search"></div><p>Estos cursos se abrirán a inscripciones próximamente. Consulta las fichas para ver las clases de prueba disponibles.</p><div id="filters"></div><div id="grid">Cargando cursos…</div></div></main><script>
+const toggle=document.getElementById('menu'),links=document.getElementById('links')
+function openNav(value){links.classList.toggle('opened',value);toggle.setAttribute('aria-expanded',String(value))}
+toggle.onclick=()=>openNav(!links.classList.contains('opened'))
+links.onclick=()=>openNav(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)})
+window.lucide?.createIcons()
+const photos=[...document.querySelectorAll('.gallery img')]
+photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
+ try{
+ const {default:PhotoSwipe}=await import('./photoswipe.esm.min.js')
+ new PhotoSwipe({index,dataSource:photos.map(p=>({src:p.src,width:p.naturalWidth||960,height:p.naturalHeight||1280,alt:p.alt})),closeTitle:'Cerrar',zoomTitle:'Ampliar',arrowPrevTitle:'Anterior',arrowNextTitle:'Siguiente'}).init()
+ }catch{location.assign(img.src)}
+})
+</script><footer><a target="_blank" rel="noopener" href="index.html">Aula Digital ↑</a><a target="_blank" rel="noopener" href="matriculas.html">Cómo funciona</a><a target="_blank" rel="noopener" href="lanzamientos.html">Próximos lanzamientos</a> <span>Clases en línea · Precios en USD</span></footer>
+<dialog id="modal"><button id="close" aria-label="Cerrar">×</button><div id="panel"></div><p role="alert" id="message"></p></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="app.js?v=9"></script></body></html>

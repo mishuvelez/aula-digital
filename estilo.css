@@ -172,3 +172,23 @@ dialog{color:#111;background:#fff}dialog button,dialog input,dialog textarea{col
 @media(max-width:1000px){#grid,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.clip{flex-basis:58%}}
 @media(max-width:760px){section{min-height:0}.principal{object-position:92% top}.wrap{margin-top:-14px}h1{font-size:7.1vw}header nav button{padding:9px 7px}.clip{flex-basis:86%;border-radius:14px}#clases,#cursos,#servicios,#guia{padding:24px 0}#clips{margin-top:15px}.arrows button{padding:7px}.gallery{gap:12px}.gallery span{font-size:12px;padding:10px 3px}#grid{grid-template-columns:1fr}#filters button{font-size:12px}#guia{gap:14px}}
 @media(min-width:970px) and (max-width:1199px){header{width:94%}.links{display:flex;gap:13px;font-size:13px}#menu{display:none}nav{margin:0}.logo{font-size:24px}header nav button{font-size:11px;padding:10px}}
+body{min-height:100vh;display:flex;flex-direction:column}main,footer{margin-block:0}footer{margin-top:auto}
+.inside{padding:32px 0 68px}
+.inside h1{font-size:clamp(30px,3.6vw,52px);font-weight:650;margin:0;letter-spacing:-.045em}
+.inside #guia h1{grid-column:1/-1}
+.inside #guia,.inside #cursos,.inside #servicios{border:0}
+.inside .gallery{margin-top:30px}
+.links a[aria-current=page]{color:#ff796e}
+.crumb{display:flex;gap:12px;font-size:14px;color:#bbb;border-top:1px solid #353535;padding-top:25px}
+.crumb a{color:#ff8174}
+.next{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cardlink{border:1px solid #999;border-radius:32px;font-size:14px;font-weight:600;padding:9px 18px}
+.cardlink:hover{background:#d54338;border-color:#d54338}
+#detail article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding-top:45px}
+#detail article div.next{display:flex;flex-direction:row;align-items:center;margin-top:28px}
+#detail h1{margin:12px 0}
+#detail .primary{background:#d54338;border:0}
+body[data-page="clases"] .arrows{display:none}
+body[data-page="clases"] #clips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+body[data-page="clases"] .clip span{font-size:14px;max-width:71%;text-align:left}
+@media(max-width:900px){#detail article,body[data-page="clases"] #clips{grid-template-columns:1fr;gap:22px}.inside{padding-top:10px}body[data-page="clases"] .clip{width:100%}}

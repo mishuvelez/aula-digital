@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aula Digital · Marketing y datos</title>
-<link rel="stylesheet" href="plyr.css"><script defer src="plyr.js"></script><link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css?v=8"><script src="lucide.min.js"></script><div class="top" id="inicio"><header><a class="logo" href="./">Aula Digital</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a href="./">Inicio</a><a href="#clases">Clases gratis</a><a href="./#cursos">Cursos</a><a class="launch" href="?vista=lanzamientos#cursos">Próximos lanzamientos</a><a href="#servicios">Servicios</a><a href="#guia">Matrículas</a></div><nav id="nav"></nav></header>
-<section><img class="principal" src="retrato.png" alt="Retrato de la instructora de Aula Digital con su portátil y café."><div class="wrap"><small class="eyebrow">Academia de marketing y datos</small><h1>Aprende a crear contenido,<br>lanzar campañas y <strong style="font:inherit;font-weight:800">medir<br>lo que <mark>funciona</mark></strong></h1>
-<a class="cta" href="#cursos">Explorar cursos <i data-lucide="arrow-down"></i></a>
+<title>Inicio · Aula Digital</title>
+<link rel="stylesheet" href="plyr.css"><script defer src="plyr.js"></script><link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css?v=9"><script src="lucide.min.js"></script><body data-page="index"><div class="top" id="inicio"><header><a target="_blank" rel="noopener" class="logo" aria-current="page" href="index.html">Aula Digital</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a target="_blank" rel="noopener" aria-current="page" href="index.html">Inicio</a><a target="_blank" rel="noopener" href="clases.html">Clases gratis</a><a target="_blank" rel="noopener" href="cursos.html">Cursos</a><a target="_blank" rel="noopener" class="launch" href="lanzamientos.html">Próximos lanzamientos</a><a target="_blank" rel="noopener" href="servicios.html">Servicios</a><a target="_blank" rel="noopener" href="matriculas.html">Matrículas</a></div><nav id="nav"></nav></header>
+<script>
+const route=new URLSearchParams(location.search).get('vista')==='lanzamientos'?'lanzamientos':({'#cursos':'cursos','#clases':'clases','#servicios':'servicios','#guia':'matriculas'})[location.hash]
+if(route)location.replace(route+'.html')
+</script><section><img class="principal" src="retrato.png" alt="Retrato de la instructora de Aula Digital con su portátil y café."><div class="wrap"><small class="eyebrow">Academia de marketing y datos</small><h1>Aprende a crear contenido,<br>lanzar campañas y <strong style="font:inherit;font-weight:800">medir<br>lo que <mark>funciona</mark></strong></h1>
+<a target="_blank" rel="noopener" class="cta" href="cursos.html">Explorar cursos <i data-lucide="arrow-down"></i></a>
 <button type="button" data-action="demo" class="sample"><i data-lucide="circle-play"></i> Ver clase de prueba</button><div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div></section></div>
-<main>
-<div id="clases">
+<main class="home"><div id="clases">
 <div class="row"><h2>Clases gratuitas</h2><div class="arrows"><button aria-label="Anterior" onclick="slide(-1)">←</button><button aria-label="Siguiente" onclick="slide(1)">→</button></div></div>
 <div id="clips" aria-label="Clases de prueba">
 <button class="clip one" data-action="demo 1"><i data-lucide="play"></i><span>Planifica tu publicación</span><time>0:24</time></button>
@@ -14,13 +16,7 @@
 <button class="clip three" data-action="demo 3"><i data-lucide="play"></i><span>Un plan de siete días</span><time>0:24</time></button>
 </div></div>
 <script>function slide(direction){const el=document.getElementById('clips'),edge=el.scrollWidth-el.clientWidth;let x=el.scrollLeft+direction*(el.children[0].offsetWidth+18);if(direction>0&&el.scrollLeft>=edge-2)x=0;if(direction<0&&el.scrollLeft<2)x=edge;el.scrollTo({left:x,behavior:'smooth'})}</script>
-<div id="cursos"><div class="row"><h2>Catálogo de cursos</h2><input type="search" placeholder="Buscar cursos…" aria-label="Buscar cursos" id="search"></div><div id="filters"></div><div id="grid">Cargando cursos…</div></div><div id="servicios"><h2>Servicios de marketing</h2><div class="gallery">
-<button type="button"><img src="Principal.jpg" alt="Cómo podemos impulsar tu marca con sesiones y asesorías online o presenciales"><span>Impulsa tu marca ↗</span></button>
-<button type="button"><img src="Asesorias.jpg" alt="Asesorías individuales de 60 minutos para revisar tu marca y comunicación"><span>Asesorías 1:1 ↗</span></button>
-<button type="button"><img src="branding.jpg" alt="Identidad de marca, dirección creativa, logotipo y manual de marca"><span>Branding ↗</span></button>
-<button type="button"><img src="redes sociales.jpg" alt="Gestión de redes sociales, estrategia digital, calendario y optimización de perfiles"><span>Gestión de redes sociales ↗</span></button>
-</div></div>
-<script>
+</main><script>
 const toggle=document.getElementById('menu'),links=document.getElementById('links')
 function openNav(value){links.classList.toggle('opened',value);toggle.setAttribute('aria-expanded',String(value))}
 toggle.onclick=()=>openNav(!links.classList.contains('opened'))
@@ -34,29 +30,7 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
  new PhotoSwipe({index,dataSource:photos.map(p=>({src:p.src,width:p.naturalWidth||960,height:p.naturalHeight||1280,alt:p.alt})),closeTitle:'Cerrar',zoomTitle:'Ampliar',arrowPrevTitle:'Anterior',arrowNextTitle:'Siguiente'}).init()
  }catch{location.assign(img.src)}
 })
-</script><div id="guia"><h2>Cómo funciona</h2><div><b>01 · Crea tu cuenta</b><p>Regístrate con tu correo y confirma tu dirección desde el enlace que recibirás.</p></div><div id="matriculas"><b>02 · Matricúlate</b><p>Una vez aprobada tu cuenta, elige un curso con inscripciones abiertas y envía la referencia del pago.</p></div><div><b>03 · Entra a tu aula</b><p>Tras la confirmación del pago, abre Mis cursos para ver las grabaciones y consultar cada resumen.</p></div></div></main>
-<footer><a href="#inicio">Aula Digital ↑</a><a href="#guia">Cómo funciona</a><a href="?vista=lanzamientos#cursos">Próximos lanzamientos</a> <span>Clases en línea · Precios en USD</span></footer>
+</script><footer><a target="_blank" rel="noopener" href="index.html">Aula Digital ↑</a><a target="_blank" rel="noopener" href="matriculas.html">Cómo funciona</a><a target="_blank" rel="noopener" href="lanzamientos.html">Próximos lanzamientos</a> <span>Clases en línea · Precios en USD</span></footer>
 <dialog id="modal"><button id="close" aria-label="Cerrar">×</button><div id="panel"></div><p role="alert" id="message"></p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script>
-const upcoming=new URLSearchParams(location.search).get('vista')==='lanzamientos'
-if(upcoming){
- document.title='Próximos lanzamientos · Aula Digital'
- document.querySelector('.launch').setAttribute('aria-current','page')
- document.querySelector('h1').innerHTML='Descubre nuestros<br><b>próximos <mark>lanzamientos</mark></b>'
- document.querySelector('#cursos h2').textContent='Próximos lanzamientos'
- document.querySelector('.cta').textContent='Ver próximos cursos ↓'
- document.querySelector('#search').placeholder='Buscar lanzamientos…'
-}
-</script>
-<script src="app.js?v=8"></script><script>if(location.hash==="#demo")demo()</script></html>
-
-
-
-
-
-
-
-
-
-
+<script src="app.js?v=9"></script></body></html>
