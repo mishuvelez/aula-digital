@@ -256,3 +256,26 @@ dialog button.active,dialog button:hover{color:white}
 @media(max-width:900px){.program,.route,.classroom{grid-template-columns:1fr;gap:20px;padding:30px 0}.metrics{grid-template-columns:1fr 1fr}.wrap h1{font-size:4.6vw}}
 @media(max-width:760px){header{padding:13px 0}.wrap h1{font-size:8.6vw}.wrap{margin-top:-30px}.eyebrow{font-size:9px}.allclips{font-size:12px;margin:0}.arrows{gap:4px}.arrows button{padding:5px}#clases h2{font-size:20px}.route h2{margin-bottom:4px}#paths a{font-size:16px;gap:12px}#paths .photo{width:82px}#pausa{bottom:auto;top:14px}#ambiente{height:55%}.metrics div{padding:12px}dialog{padding:18px}.clip time{font-size:10px}.clip span{max-width:70%;text-align:left}.links.opened{gap:19px}}
 @media(max-width:390px){header nav button{font-size:9px;padding:9px 5px}.allclips{display:none}.logo{font-size:20px}}
+.site-footer{display:block;width:100%;padding:0;background:radial-gradient(ellipse at 9% 0%,#35151470,transparent 40%),#0c0c0e;border-top:1px solid #29292b;color:#cfced1;font-size:14px}
+.foot-inner{width:var(--width);margin:auto}
+.foot-main{display:grid;grid-template-columns:1.65fr 1fr 1fr auto;align-items:start;gap:30px;padding:48px 0 40px}
+.foot-brand .logo{display:inline-block;font-size:36px;line-height:1.25;color:white}
+.foot-brand p{margin:21px 0 0;line-height:1.7;color:#bcbabe}
+.foot-links{display:grid;justify-items:start;gap:11px}
+.foot-links h2{margin:0 0 6px;font-size:15px;font-weight:750;letter-spacing:0;color:#fff}
+.foot-links a{line-height:1.6;transition:color .2s}
+.foot-links a:hover,.foot-links a:focus-visible{color:#ff8077}
+.foot-up{border-radius:50%;background:#de443a;color:white;width:46px;height:46px;display:grid;place-items:center;transition:transform .2s,background .2s}
+.foot-up:hover,.foot-up:focus-visible{background:#be302a;color:white;transform:translateY(-3px)}
+.foot-base{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #303033;padding:20px 0 24px;font-size:12px;color:#aaa9ae;gap:10px;flex-wrap:wrap}
+.foot-base b{color:#ff665c;padding:0 7px}
+@media(max-width:790px){
+.foot-main{grid-template-columns:1fr 1fr;gap:28px 15px;padding:32px 0 28px}
+.foot-up{grid-area:1/2;justify-self:end;width:42px;height:42px}
+.foot-brand{grid-area:1/1/2/3;padding-right:50px}
+.foot-brand .logo{font-size:31px}
+.foot-brand p{margin-top:15px}
+.foot-links{gap:10px;align-content:start}
+.foot-links a{font-size:13px}
+.foot-base{font-size:11px;padding:17px 0}
+}

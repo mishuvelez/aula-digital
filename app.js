@@ -68,7 +68,7 @@ if(ambient){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ambient.muted=true;ambient.play().catch(()=>control.hidden=true)}
 }
 function render(){
- if($('paths'))$('paths').innerHTML=courses.filter(c=>c.published).map(c=>`<a target="_blank" rel="noopener" href="curso.html?id=${c.id}">${cover(c.id)}<span>${esc(c.title)}</span><span>↗</span></a>`).join('')
+ if($('paths'))$('paths').innerHTML=courses.filter(c=>c.published).map(c=>`<a href="curso.html?id=${c.id}">${cover(c.id)}<span>${esc(c.title)}</span><span>↗</span></a>`).join('')
 
  if($('detail')){
  const id=Number(new URLSearchParams(location.search).get('id'))
@@ -83,7 +83,7 @@ function render(){
 
  const all=courses.filter(c=>c.published&&(document.body.dataset.page!=='lanzamientos'||!c.payment.trim()))
  $('filters').innerHTML=['Todos',...new Set(all.map(c=>c.category))].map(x=>btn(x,'filter',filter===x?'active':'')).join('')
- $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article><small>${esc(c.category)}</small>${cover(c.id)}<div><h3>${esc(c.title)}</h3>${!c.payment.trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b><a class="cardlink" target="_blank" rel="noopener" href="curso.html?id=${c.id}">Ver curso →</a></span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
+ $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article><small>${esc(c.category)}</small>${cover(c.id)}<div><h3>${esc(c.title)}</h3>${!c.payment.trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b><a class="cardlink" href="curso.html?id=${c.id}">Ver curso →</a></span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
  window.lucide?.createIcons()
 }
 if($('search'))$('search').oninput=render
@@ -190,3 +190,4 @@ document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>{const target=$('grid')||$('detail')||$('nav');target.textContent='No se pudo cargar la información. '+e.message})
 if(location.hash==='#demo')demo()
+
