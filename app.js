@@ -48,10 +48,10 @@ const tracks={
 }
 function worksheet(id){
  const t=tracks[id]
- const lines=['AULA DIGITAL     /     GUÍA PRÁCTICA',t[0],'Nombre _____________________    Fecha ___________',...([1,3,5].map((n,i)=>[i+1+'. '+t[n],t[n+1],'Mi respuesta','_________________________________________________________','_________________________________________________________'].join('\n'))),'Próxima acción _______________________    Fecha ___________']
+ const lines=['MISHEL VELEZ     /     GUÍA PRÁCTICA',t[0],'Nombre _____________________    Fecha ___________',...([1,3,5].map((n,i)=>[i+1+'. '+t[n],t[n+1],'Mi respuesta','_________________________________________________________','_________________________________________________________'].join('\n'))),'Próxima acción _______________________    Fecha ___________']
  const blob=new Blob(['\ufeff'+lines.join('\r\n\r\n')],{type:'text/plain;charset=utf-8'})
  const a=document.createElement('a')
- a.href=URL.createObjectURL(blob);a.download='aula-digital-guia-'+id+'.txt';a.click()
+ a.href=URL.createObjectURL(blob);a.download='mishel-velez-guia-'+id+'.txt';a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function guide(id){
@@ -74,7 +74,7 @@ function render(){
  const id=Number(new URLSearchParams(location.search).get('id'))
  const c=courses.find(x=>x.id===id&&x.published)
  if(!c){$('detail').textContent='Este curso no está disponible.';return}
- document.title=c.title+' · Aula Digital'
+ document.title=c.title+' · Mishel Velez'
  const paid=me?.approved&&orders.some(x=>x.course===id&&x.paid)
  $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${id<=3?btn('Ver clase de prueba','demo '+id,'primary'):''}${paid||c.payment?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>${guide(id)}`
  return
@@ -190,4 +190,5 @@ document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>{const target=$('grid')||$('detail')||$('nav');target.textContent='No se pudo cargar la información. '+e.message})
 if(location.hash==='#demo')demo()
+
 
