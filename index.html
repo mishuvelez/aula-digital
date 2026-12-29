@@ -1,75 +1,30 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aula Digital · Marketing y datos</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#151832;background:#fafaf6;font:16px/1.5 system-ui}header,main,footer{width:min(1180px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:20px 0}strong{font-size:24px;letter-spacing:-1px}strong i{background:#5435ed;color:white;padding:1px 9px 4px;border-radius:10px}button,input,select,textarea{font:inherit;border:1px solid #dedee7;padding:11px 17px;border-radius:12px;background:white;color:inherit}button{cursor:pointer;font-weight:600;font-size:14px}button:hover,button.active,.primary{background:#201d38;color:white}.primary{background:#5335eb;border-color:transparent}.primary:hover{background:#3314b4}section{position:relative;overflow:hidden;background:#21194c;color:white;padding:clamp(25px,5vw,66px);border-radius:30px}section svg{position:absolute;right:0;top:0;width:48%;height:100%}h1{font-size:clamp(40px,5vw,70px);line-height:1.03;margin:18px 0;letter-spacing:-.055em}em{color:#d0fb79;font-style:normal}section p{color:#dfdaf8;max-width:49%}small{letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:12px}h2{font-size:32px;letter-spacing:-1.4px;margin:24px 0 12px}#filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(257px,100%),1fr));gap:18px}article{overflow:hidden;background:white;border:1px solid #e5e3ed;border-radius:20px;display:flex;flex-direction:column}article div{padding:18px;display:flex;flex-direction:column;flex:1}article p{color:#605e71;font-size:14px;flex:1}article svg{width:100%}h3{margin:7px 0 0;font-size:21px;letter-spacing:-.6px}footer{margin-top:42px;padding:22px 0;border-top:1px solid #ddd;color:#615e72;font-size:14px}dialog{padding:25px;width:min(660px,95%);max-height:90dvh;border:none;border-radius:24px;color:inherit}dialog::backdrop{background:#171437aa}dialog button{margin:4px}dialog h2{margin-top:6px}form,label{display:grid;gap:7px;min-width:0}form{gap:15px;margin:15px 0}input,textarea,video,select{max-width:100%;min-width:0}video{width:100%;background:#121224}#close{float:right}#message{color:#a7352a}dialog p{white-space:pre-line;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #eee}button:disabled{opacity:.55} @media(max-width:740px){section svg{position:relative;width:100%;height:175px}section p{max-width:100%}nav{gap:4px}button{padding:10px}h2{font-size:26px}header{gap:16px}}
-</style>
-<link rel="preload" as="image" href="Principal.jpg">
-<style>
-html{scroll-behavior:smooth}body{background:white;color:#151515;font-family:Arial,sans-serif}
-.top{background:black;color:white}header,main,footer,.wrap{width:min(1260px,87%);margin:auto}
-header{padding:17px 0}a{text-decoration:none;color:inherit}header a:hover{color:#ff665e}
-.logo{font:italic bold 31px Georgia,serif;letter-spacing:-2px;transform:rotate(-5deg);border-bottom:2px solid white;line-height:1.1}
-.links{display:flex;gap:clamp(16px,3vw,48px);font-size:15px}
-button{border-radius:40px}nav button{background:none;color:#ff6963;text-transform:uppercase;font-size:12px;border:0}
-.primary,button.active,button:hover,.cta{background:#db433b;color:white;border-color:transparent}.primary:hover,.cta:hover{background:#b42e27}
-section{background:linear-gradient(0deg,#0009,transparent 26%),url(Principal.jpg) center top/cover no-repeat black;border-radius:0;padding:0;display:flex;align-items:center;min-height:clamp(500px,45vw,840px)}
-h1{font-size:clamp(36px,3.55vw,66px);font-weight:400;letter-spacing:-.038em;line-height:1.23;margin:0 0 34px}
-mark{color:white;background:#df473f;padding:0 .16em;white-space:nowrap}.cta{display:inline-block;padding:12px 24px;border-radius:35px;font-size:14px;font-weight:bold}
-.facts{display:flex;gap:28px;margin-top:58px;flex-wrap:wrap;font-size:15px;align-items:center}.facts span{display:flex;gap:9px;align-items:center}.facts b{font-size:20px}
-main{padding-top:30px}article{border-radius:14px}article small{color:#ae312b}article svg{filter:grayscale(1);background:#eee!important}article:nth-child(even) svg{filter:grayscale(1) invert(1)}article button{border-color:#db433b}
-#guia{padding:40px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}#guia h2{grid-column:1/-1;margin:0}#guia b{color:#bd362e}#guia p{color:#565656}
-@media(max-width:980px){.links{display:none}section{background-position:65% top}.facts{max-width:55%;gap:12px}h1{font-size:3.9vw}}
-@media(max-width:700px){header,main,footer,.wrap{width:91%}header{justify-content:center;gap:12px}.logo{font-size:23px}nav button{font-size:10px;padding:9px 10px}section{background:linear-gradient(transparent 30%,#000 59%),url(Principal.jpg) 85% top/auto 66% no-repeat black;align-items:end;min-height:610px;padding-bottom:25px}h1{font-size:clamp(25px,6.6vw,36px);margin-bottom:20px}.facts{max-width:100%;font-size:12px;margin-top:23px}#guia{grid-template-columns:1fr;gap:12px}main{padding-top:0}}
-</style>
-<style>
-.links{gap:clamp(13px,2vw,33px)}.launch[aria-current]{color:#ff7069;border-bottom:2px solid #e74640;padding:6px 0}
-#cursos{scroll-margin-top:12px}#cursos h2{font-weight:800}.launchNote{display:block;color:#b8322d;font-size:13px;margin-top:8px;font-weight:700}
-@media(max-width:980px){header{justify-content:space-between}.links{display:flex;order:3;width:100%;justify-content:center;font-size:13px;align-items:center}.links a:last-child{display:none}nav{margin-left:auto}}
-@media(max-width:420px){header{justify-content:center}nav{margin:auto}.links{font-size:12px}}
-dialog{border-radius:15px}dialog small{color:#b52b25}
-</style>
-<style>
-section{background:#090909;min-height:0;justify-content:center;gap:4vw;padding:0 6.5%;align-items:center}
-.principal{order:2;width:min(37vw,500px);height:auto;display:block}
-.wrap{margin:0;width:46vw}h1{font-size:clamp(28px,3.5vw,60px)}.facts{margin-top:42px;max-width:100%;gap:20px}
-#servicios{padding:35px 0 10px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.gallery button{border:none;padding:0;border-radius:12px;overflow:hidden;background:#111;color:white;font-size:17px}.gallery img{width:100%;display:block}.gallery span{display:block;padding:15px}.gallery button:hover span{background:#bc352e}
-#zoom{padding:0;width:fit-content;background:#111;overflow:hidden}#zoom img{display:block;max-width:93vw;max-height:88dvh}#zoom button{position:absolute;top:8px;right:8px;color:black;background:white;font-size:22px;padding:5px 12px}
-@media(max-width:980px){.links a:last-child{display:inline}.links{flex-wrap:wrap}.facts{margin-top:20px}.wrap{padding:25px 0}section{padding:0 4%}.principal{width:41vw}}
-@media(max-width:700px){section{display:block;padding:0}.principal{width:100%;max-height:57svh;object-fit:contain}.wrap{width:91%;margin:auto;padding:22px 0 30px}.gallery{grid-template-columns:1fr}.links{gap:10px}.facts{gap:10px}h1{font-size:7vw}.gallery button{max-width:410px;margin:auto}}
-</style>
-<style>
-body{background:#fff;color:#191919}header{min-height:75px}.logo{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:500;font-size:29px}
-.links{font-size:14px}section{background:#000;isolation:isolate;min-height:clamp(540px,49vw,790px);justify-content:start;padding:0 6.5%}
-.principal{position:absolute;right:0;top:0;height:100%;width:45%;object-fit:contain;object-position:right center;mask-image:linear-gradient(to right,transparent 15%,#000 36%);z-index:-2}
-section:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000,transparent 16%,transparent 90%,#0007);z-index:-1}
-.wrap{width:57vw;max-width:900px}h1{font-size:clamp(35px,3.5vw,65px);line-height:1.28;letter-spacing:-.04em}.facts{gap:2.6vw;font-size:14px}.facts b{display:grid;place-items:center;background:#fff;color:black;width:29px;height:29px;border-radius:6px}
-main{width:100%}main>.row,#filters,#guia,#servicios{width:min(1260px,87%);margin-left:auto;margin-right:auto}
-#grid{display:block}#grid article{display:flex;flex-direction:row;align-items:center;gap:7%;padding:44px max(6.5%,calc((100vw - 1260px)/2));background:#141414;color:white;border:none;border-radius:0}
-#grid article:nth-child(even){flex-direction:row-reverse;background:#f4f4f4;color:#121212}
-#grid article svg{width:41%;border-radius:5px}#grid article div{padding:0}#grid h3{font-size:clamp(30px,3.3vw,52px);line-height:1.1;letter-spacing:-1.5px}#grid p{color:inherit;opacity:.85;font-size:17px;max-width:540px}#grid article small,.launchNote{color:#fa726a}#grid article:nth-child(even) small,#grid article:nth-child(even) .launchNote{color:#ad2824}#grid .row{justify-content:start;gap:25px}#grid button{background:#d83e36;color:white;padding:12px 26px}#grid button:hover{background:#af251f}
-@media(max-width:800px){section{min-height:450px}.wrap{width:55vw}h1{font-size:3.6vw}.facts{gap:12px;font-size:12px}}
-@media(max-width:700px){section{display:flex;align-items:end;min-height:690px;padding:0 5% 12px}.principal{width:100%;height:470px;object-fit:contain;object-position:top center;mask-image:linear-gradient(black 72%,transparent)}.wrap{width:100%}h1{font-size:clamp(25px,6.7vw,34px);text-shadow:0 1px 5px #000}.facts b{width:20px;height:20px;font-size:15px}.facts{gap:10px;font-size:11px}#grid article,#grid article:nth-child(even){flex-direction:column;align-items:stretch;gap:25px;padding:30px 6.5%}#grid article svg{width:100%}.links{font-size:12px}header{padding:13px 0}.logo{font-size:22px}}
-</style>
-<div class="top" id="inicio"><header><a class="logo" href="./">Aula Digital</a><div class="links"><a href="./">Inicio</a><a href="./#cursos">Cursos</a><a class="launch" href="?vista=lanzamientos#cursos">Próximos lanzamientos</a><a href="#servicios">Servicios</a></div><nav id="nav"></nav></header>
-<section><img class="principal" src="Principal.jpg" alt="Marketing. Cómo podemos impulsar tu marca. Nuestros servicios incluyen sesiones y asesorías online o presenciales."><div class="wrap"><h1>Aprende marketing digital<br>y convierte tus ideas en<br><strong style="font:inherit;font-weight:800">campañas que <mark>conectan</mark></strong></h1>
-<a class="cta" href="#cursos">Explorar cursos &nbsp; ↓</a>
-<div class="facts"><span><b>▷</b> Clases grabadas</span><span><b>≡</b> Resúmenes</span><span><b>◷</b> A tu ritmo</span></div></div></section></div>
+<link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css"><script src="lucide.min.js"></script><div class="top" id="inicio"><header><a class="logo" href="./">Aula Digital</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a href="./">Inicio</a><a href="./#cursos">Cursos</a><a class="launch" href="?vista=lanzamientos#cursos">Próximos lanzamientos</a><a href="#servicios">Servicios</a></div><nav id="nav"></nav></header>
+<section><img class="principal" src="Principal.jpg" alt="Marketing. Cómo podemos impulsar tu marca. Nuestros servicios incluyen sesiones y asesorías online o presenciales."><div class="wrap"><small class="eyebrow">Academia de marketing y datos</small><h1>Aprende marketing digital<br>y convierte tus ideas en<br><strong style="font:inherit;font-weight:800">campañas que <mark>conectan</mark></strong></h1>
+<a class="cta" href="#cursos">Explorar cursos <i data-lucide="arrow-down"></i></a>
+<div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div></section></div>
 <main id="cursos"><div class="row"><h2>Catálogo de cursos</h2><input type="search" placeholder="Buscar cursos…" aria-label="Buscar cursos" id="search"></div><div id="filters"></div><div id="grid">Cargando cursos…</div><div id="servicios"><h2>Servicios</h2><div class="gallery">
 <button type="button"><img src="Asesorias.jpg" alt="Asesorías individuales de 60 minutos para revisar tu marca y comunicación"><span>Asesorías 1:1 ↗</span></button>
 <button type="button"><img src="branding.jpg" alt="Identidad de marca, dirección creativa, logotipo y manual de marca"><span>Branding ↗</span></button>
 <button type="button"><img src="redes sociales.jpg" alt="Gestión de redes sociales, estrategia digital, calendario y optimización de perfiles"><span>Gestión de redes sociales ↗</span></button>
 </div></div>
-<dialog id="zoom"><button aria-label="Cerrar imagen" onclick="this.parentElement.close()">×</button><img alt=""></dialog>
 <script>
-const zoom=document.getElementById('zoom')
-document.querySelectorAll('.gallery button').forEach(button=>button.onclick=()=>{
- const img=button.querySelector('img'), big=zoom.querySelector('img')
- big.src=img.src;big.alt=img.alt;zoom.showModal()
+const toggle=document.getElementById('menu'),links=document.getElementById('links')
+function openNav(value){links.classList.toggle('opened',value);toggle.setAttribute('aria-expanded',String(value))}
+toggle.onclick=()=>openNav(!links.classList.contains('opened'))
+links.onclick=()=>openNav(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)})
+window.lucide?.createIcons()
+const photos=[...document.querySelectorAll('.gallery img')]
+photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
+ try{
+ const {default:PhotoSwipe}=await import('./photoswipe.esm.min.js')
+ new PhotoSwipe({index,dataSource:photos.map(p=>({src:p.src,width:p.naturalWidth||960,height:p.naturalHeight||1280,alt:p.alt})),closeTitle:'Cerrar',zoomTitle:'Ampliar',arrowPrevTitle:'Anterior',arrowNextTitle:'Siguiente'}).init()
+ }catch{location.assign(img.src)}
 })
-zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
-</script>
-<div id="guia"><h2>Cómo funciona</h2><div><b>01 · Crea tu cuenta</b><p>Regístrate con tu correo y confirma tu dirección desde el enlace que recibirás.</p></div><div id="matriculas"><b>02 · Matricúlate</b><p>Una vez aprobada tu cuenta, elige un curso con inscripciones abiertas y envía la referencia del pago.</p></div><div><b>03 · Entra a tu aula</b><p>Tras la confirmación del pago, abre Mis cursos para ver las grabaciones y consultar cada resumen.</p></div></div></main>
+</script><div id="guia"><h2>Cómo funciona</h2><div><b>01 · Crea tu cuenta</b><p>Regístrate con tu correo y confirma tu dirección desde el enlace que recibirás.</p></div><div id="matriculas"><b>02 · Matricúlate</b><p>Una vez aprobada tu cuenta, elige un curso con inscripciones abiertas y envía la referencia del pago.</p></div><div><b>03 · Entra a tu aula</b><p>Tras la confirmación del pago, abre Mis cursos para ver las grabaciones y consultar cada resumen.</p></div></div></main>
 <footer>Aula Digital <span>Clases en línea · Precios en USD</span></footer>
 <dialog id="modal"><button id="close" aria-label="Cerrar">×</button><div id="panel"></div><p role="alert" id="message"></p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
@@ -84,7 +39,8 @@ if(upcoming){
  document.querySelector('#search').placeholder='Buscar lanzamientos…'
 }
 </script>
-<script src="app.js?v=3"></script></html>
+<script src="app.js?v=5"></script></html>
+
 
 
 

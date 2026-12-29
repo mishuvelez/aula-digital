@@ -23,15 +23,14 @@ async function load(){
  render()
 }
 function cover(id){
- const icons=['<path d="M107 39h82q18 0 18 18v39q0 17-18 17h-39l-26 19 3-19h-20q-18 0-18-17V57q0-18 18-18Z"/><path fill="#ff986f" d="M148 97Q98 64 133 59q9 0 15 10 7-10 16-10 34 6-16 38Z"/>','<path d="M92 58h40l65-30v91l-65-30H92z"/><path fill="#9974ff" d="M107 89h23l12 35h-22z"/><path d="M212 74h25m-27-19 18-13m-18 51 18 13"/>','<rect x="101" y="25" width="98" height="109" rx="12"/><path d="M118 55l8 7 14-17m7 11h34m-63 31 8 7 14-17m7 11h34m-63 23h63"/>','<path d="M90 115V84h26v31zm45 0V57h26v58zm45 0V29h26v86z"/><path d="M77 119h145"/>']
- const i=(id-1)%4
- return `<svg viewBox="0 0 300 158" aria-hidden="true" style="background:${['#b6a4ff','#ffa984','#cafa85','#85d7f4'][i]}"><circle cx="150" cy="79" r="66" fill="#fff" opacity=".25"/><g transform="rotate(-9 150 79)" stroke="#21194c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf2">${icons[i]}</g></svg>`
+ const icon=['messages-square','megaphone','presentation','chart-no-axes-combined'][(id-1)%4]
+ return `<figure aria-hidden="true"><span>AD / ${String(id).padStart(2,'0')}</span><i data-lucide="${icon}"></i></figure>`
 }
-const price=c=>'$'+Number(c.price).toFixed(2)
 function render(){
  const all=courses.filter(c=>c.published&&(!window.location.search.includes("vista=lanzamientos")||!c.payment.trim()))
  $('filters').innerHTML=['Todos',...new Set(all.map(c=>c.category))].map(x=>btn(x,'filter',filter===x?'active':'')).join('')
  $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article>${cover(c.id)}<div><small>${esc(c.category)}</small><h3>${esc(c.title)}</h3>${!c.payment.trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b>${btn('Ver curso →','course '+c.id)}</span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
+ window.lucide?.createIcons()
 }
 $('search').oninput=render
 function auth(reg){
@@ -101,5 +100,6 @@ async function run(t,d){
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>$('grid').textContent='No se pudo cargar el catálogo. '+e.message)
+
 
 
