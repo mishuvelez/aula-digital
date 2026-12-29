@@ -192,3 +192,67 @@ body[data-page="clases"] .arrows{display:none}
 body[data-page="clases"] #clips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
 body[data-page="clases"] .clip span{font-size:14px;max-width:71%;text-align:left}
 @media(max-width:900px){#detail article,body[data-page="clases"] #clips{grid-template-columns:1fr;gap:22px}.inside{padding-top:10px}body[data-page="clases"] .clip{width:100%}}
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+body,h1,button{font-family:Manrope,Arial,sans-serif}
+:root{--red:#df443a;--width:min(88%,1280px)}
+header{padding:19px 0}
+.links{font-size:13px;gap:clamp(12px,1.55vw,26px);font-weight:600}
+.links a{position:relative}
+.links a[aria-current=page]:after{content:"";position:absolute;left:0;bottom:-8px;width:18px;height:2px;background:#fd665a}
+section{position:relative;overflow:hidden}
+#ambiente{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:screen;opacity:.66;mask-image:linear-gradient(90deg,black,black 42%,transparent 69%);z-index:0}
+#pausa{position:absolute;right:6%;bottom:5%;background:#0808089c;color:#fff;border:1px solid #ffffff69;width:36px;height:36px;padding:0;z-index:1}
+.wrap{position:relative;pointer-events:none}
+.wrap button,.wrap a{pointer-events:auto}
+.wrap h1{font-size:clamp(40px,4.45vw,72px);font-weight:500;line-height:1.14;letter-spacing:-.058em}
+mark{background:linear-gradient(102deg,#dc352e,#eb5245);border-radius:4px}
+.facts{font-size:13px;color:#dedede}
+.eyebrow{font-size:11px;letter-spacing:.21em}
+.eyebrow:before{height:2px}
+#clips .clip{border-radius:15px}
+.clip svg{box-sizing:content-box;border:1px solid #ffffff90;border-radius:100%;padding:14px;width:21px;height:21px;background:#0004}
+.clip:hover svg{background:var(--red);border-color:var(--red)}
+.clip:after{background:linear-gradient(transparent,#0002 30%,#000c)}
+.clip time{bottom:9%}
+.arrows{align-items:center}
+.allclips{font-size:14px;margin-right:12px;color:#ff8379}
+.route,.program,.classroom{display:grid;grid-template-columns:1fr 1.3fr;gap:6%;align-items:start;border-top:1px solid #2b2b2b;padding:46px 0}
+.route small,.program small{color:#ff8077}
+.route h2,.program h2{margin:15px 0 24px;font-size:clamp(26px,2.7vw,44px);line-height:1.14;letter-spacing:-.045em;font-weight:700}
+#paths a{display:flex;align-items:center;gap:20px;font-weight:650;font-size:18px;border-bottom:1px solid #242424;padding:13px 0}
+#paths a:first-child{padding-top:0}
+#paths a:hover,.program summary:hover{color:#ff8178}
+#paths .photo{width:100px;border-radius:6px!important}
+#paths a>span:last-child{margin-left:auto}
+.program{margin-top:50px;padding-bottom:0}
+.program button,#resources button{background:transparent;color:#fff;border-color:#555}
+.program button:hover,#resources button:hover{background:var(--red)}
+.program h3{margin:0 0 18px;font-size:22px}
+details{border-top:1px solid #363636}
+summary{padding:18px 0;cursor:pointer;font-weight:650;list-style:none}
+summary:after{content:"+";float:right;color:#ff766b}
+details[open] summary:after{content:"−"}
+details p{color:#c3c3c3;margin:0 0 18px;line-height:1.7}
+#resources{padding:30px 0;border-top:1px solid #282828}
+#resources h2{margin-bottom:18px}
+#resources button{margin:4px}
+dialog{padding:32px;border-radius:18px;box-shadow:0 15px 100px #0007}
+dialog.wide{width:min(95%,1100px)}
+dialog.wide h3{font-size:20px}
+dialog.wide>div>p{border-top:1px solid #ddd;margin:18px 0 6px;padding-top:12px;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.metrics div{background:#171717;color:white;border-radius:14px;padding:16px;font-size:13px}
+.metrics b{display:block;font-size:28px;color:#ff776b}
+.classroom{grid-template-columns:minmax(0,2fr) minmax(220px,1fr);border-color:#ddd;gap:24px;padding:16px 0}
+.classroom video{background:#111;max-height:50vh;border-radius:12px}
+.classroom aside{background:#f6f5f4;padding:16px;border-radius:14px}
+.classroom aside h3{margin-top:0}
+#lessonList button{display:block;text-align:left;width:100%;margin:8px 0;border-radius:12px}
+#courseProgress,#saveState{font-size:13px}
+progress{display:block;width:100%;accent-color:#df443a;margin:12px 0}
+dialog button.active,dialog button:hover{color:white}
+#grid article h3{font-size:22px}
+@media(min-width:970px) and (max-width:1130px){header{width:96%}.links{font-size:12px;gap:12px}header nav button{padding:9px;font-size:10px}}
+@media(max-width:900px){.program,.route,.classroom{grid-template-columns:1fr;gap:20px;padding:30px 0}.metrics{grid-template-columns:1fr 1fr}.wrap h1{font-size:4.6vw}}
+@media(max-width:760px){header{padding:13px 0}.wrap h1{font-size:8.6vw}.wrap{margin-top:-30px}.eyebrow{font-size:9px}.allclips{font-size:12px;margin:0}.arrows{gap:4px}.arrows button{padding:5px}#clases h2{font-size:20px}.route h2{margin-bottom:4px}#paths a{font-size:16px;gap:12px}#paths .photo{width:82px}#pausa{bottom:auto;top:14px}#ambiente{height:55%}.metrics div{padding:12px}dialog{padding:18px}.clip time{font-size:10px}.clip span{max-width:70%;text-align:left}.links.opened{gap:19px}}
+@media(max-width:390px){header nav button{font-size:9px;padding:9px 5px}.allclips{display:none}.logo{font-size:20px}}

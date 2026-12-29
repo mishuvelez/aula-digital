@@ -6,6 +6,7 @@ const btn=(label,action,style='')=>`<button type="button" class="${style}" data-
 const field=(name,label,type='text',value='')=>`<label>${label}<input required name="${name}" type="${type}" value="${esc(value)}" ${type==='password'?'minlength="8"':type==='number'?'min=".01" step=".01"':type==='file'?'accept="video/mp4,video/webm"':''}></label>`
 const form=(fields,action,text)=>`<form data-action="${action}">${fields}<button class="primary">${text}</button></form>`
 function show(title,html){
+ modal.classList.remove('wide')
  panel.innerHTML='<h2>'+esc(title)+'</h2>'+html
  $('message').textContent=''
  if(!modal.open)modal.showModal()
@@ -13,13 +14,14 @@ function show(title,html){
 }
 $('close').onclick=()=>modal.close()
 let playerDemo
-modal.onclose=()=>{playerDemo?.destroy();playerDemo=null;panel.replaceChildren()}
+modal.onclose=()=>{panel.querySelector('video')?.pause();playerDemo?.destroy();playerDemo=null;panel.replaceChildren()}
 function demo(id=1){
  if(id===2||id===3){
  const ad=id===2
  show(ad?'Compara dos anuncios':'Un plan de siete días',`<video id="demoVideo" controls playsinline src="${ad?'anuncios':'plan'}.mp4"></video><h3>Resumen</h3><p>${ad?'Compara el costo de conseguir una reserva con dos anuncios. Divide el gasto de cada anuncio entre sus reservas y contrasta los resultados antes de cambiar el presupuesto.':'Define una meta semanal de consultas. Haz una pregunta a tu audiencia, responde con un video útil y cuenta cuántas personas nuevas escriben.'}</p>`)
  }else
  show('Planifica tu publicación en tres pasos',`<video id="demoVideo" controls playsinline preload="auto" src="redes-demo.mp4"></video><h3>Redes sociales · Resumen</h3><p>Una cafetería busca atraer a estudiantes que necesitan un lugar tranquilo para leer. Aprende a definir a quién hablas, elegir un indicador y cerrar tu publicación con una sola invitación.</p><p><b>Tu turno</b> · Escribe una publicación para tu negocio. ¿Qué acción quieres que realice quien la lea?</p>`)
+ panel.insertAdjacentHTML('beforeend',btn('Descargar ejercicio ↓','worksheet '+(id||1)))
  const v=$('demoVideo')
  if(window.Plyr)playerDemo=new Plyr(v,{iconUrl:'plyr.svg',storage:{enabled:false},controls:['play-large','play','progress','current-time','duration','fullscreen'],i18n:{play:'Reproducir',pause:'Pausar',enterFullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',seek:'Avanzar',currentTime:'Tiempo actual',duration:'Duración'}})
  v.play().catch(()=>{})
@@ -38,14 +40,43 @@ function cover(id){
  const icon=['messages-square','megaphone','presentation','chart-no-axes-combined'][(id-1)%4]
  return `<figure class="photo cover-${id}" aria-hidden="true"><span>AD / ${String(id).padStart(2,'0')}</span><i data-lucide="${icon}"></i></figure>`
 }
+const tracks={
+1:['Crea un calendario de publicaciones','Define tu audiencia','Describe una persona, su problema y la pregunta que haría antes de comprar.','Elige formatos','Combina una demostración, un consejo y una respuesta a una pregunta frecuente.','Planifica y revisa','Asigna una fecha, un canal y una acción medible a cada publicación.'],
+2:['Compara el rendimiento de dos anuncios','Objetivo de campaña','Define una conversión y el presupuesto máximo que pagarías por conseguirla.','Prueba de anuncios','Compara dos anuncios cambiando una sola variable. Usa el mismo periodo de prueba.','Costo por resultado','Divide el gasto entre las conversiones. Si no hubo conversiones, revisa la oferta antes de invertir más.'],
+3:['Diseña un plan de marketing de 90 días','Diagnóstico','Anota cuál es tu canal más efectivo y qué obstáculo limita las ventas.','Objetivo y canales','Fija una meta cuantificable y asigna un responsable a cada canal.','Seguimiento','Compara cada mes las cifras reales con la meta y decide qué acción ajustar.'],
+4:['Prepara un informe de datos de clientes','Calidad de datos','Detecta registros duplicados, fechas inválidas y valores faltantes.','Segmentación','Agrupa las compras por canal y compara el importe medio por pedido.','Interpretación','Resume un hallazgo, una limitación de los datos y una decisión que puedas probar.']
+}
+function worksheet(id){
+ const t=tracks[id]
+ const lines=['AULA DIGITAL     /     GUÍA PRÁCTICA',t[0],'Nombre _____________________    Fecha ___________',...([1,3,5].map((n,i)=>[i+1+'. '+t[n],t[n+1],'Mi respuesta','_________________________________________________________','_________________________________________________________'].join('\n'))),'Próxima acción _______________________    Fecha ___________']
+ const blob=new Blob(['\ufeff'+lines.join('\r\n\r\n')],{type:'text/plain;charset=utf-8'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download='aula-digital-guia-'+id+'.txt';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function guide(id){
+ const t=tracks[id]
+ return t?`<div class="program"><div><small>Proyecto práctico</small><h2>${t[0]}</h2>${btn('Descargar guía de trabajo ↓','worksheet '+id)}</div><div><h3>Temario orientativo</h3>${[1,3,5].map((n,i)=>`<details ${i===0?'open':''}><summary>0${i+1} &nbsp; ${t[n]}</summary><p>${t[n+1]}</p></details>`).join('')}</div></div>`:''
+}
+if($('resources'))$('resources').innerHTML='<h2>Material de práctica</h2>'+[1,2,3].map(id=>btn(tracks[id][0]+' ↓','worksheet '+id)).join('')
+const ambient=$('ambiente')
+if(ambient){
+ const control=$('pausa')
+ function refresh(){control.hidden=false;control.textContent=ambient.paused?'▷':'Ⅱ';control.setAttribute('aria-label',ambient.paused?'Reproducir animación':'Pausar animación')}
+ control.onclick=()=>ambient.paused?ambient.play().catch(()=>control.hidden=true):ambient.pause()
+ ambient.onplay=ambient.onpause=refresh
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ambient.muted=true;ambient.play().catch(()=>control.hidden=true)}
+}
 function render(){
+ if($('paths'))$('paths').innerHTML=courses.filter(c=>c.published).map(c=>`<a target="_blank" rel="noopener" href="curso.html?id=${c.id}">${cover(c.id)}<span>${esc(c.title)}</span><span>↗</span></a>`).join('')
+
  if($('detail')){
  const id=Number(new URLSearchParams(location.search).get('id'))
  const c=courses.find(x=>x.id===id&&x.published)
  if(!c){$('detail').textContent='Este curso no está disponible.';return}
  document.title=c.title+' · Aula Digital'
  const paid=me?.approved&&orders.some(x=>x.course===id&&x.paid)
- $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${id<=3?btn('Ver clase de prueba','demo '+id,'primary'):''}${paid||c.payment?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>`
+ $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${id<=3?btn('Ver clase de prueba','demo '+id,'primary'):''}${paid||c.payment?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>${guide(id)}`
  return
  }
  if(!$('grid'))return
@@ -60,26 +91,61 @@ function auth(reg){
  show(reg?'Crear cuenta':'Iniciar sesión',form(field('email','Correo electrónico','email')+field('password','Contraseña · mínimo 8 caracteres','password'),reg?'register':'enter',reg?'Registrarme':'Entrar')+btn(reg?'Ya tengo cuenta':'Crear cuenta',reg?'login':'signup'))
 }
 async function classroom(id){
+ const student=me.id
  const lessons=await query(db.from('lessons').select().eq('course',id).order('id'))
  const c=courses.find(x=>x.id===id)
- show(c?.title||'Aula', '<div id="player"></div>'+lessons.map((l,i)=>btn((i+1)+'. '+l.title,'play '+l.id)).join(''))
- if(!lessons.length)return $('player').textContent='Todavía no hay clases.'
- actions.play=async key=>{
- const l=lessons.find(x=>x.id===key)
- const file=await query(db.storage.from('classes').createSignedUrl(l.path,7200))
- $('player').innerHTML=`<video controls playsinline src="${esc(file.signedUrl)}"></video><h3>${esc(l.title)}</h3><b>Resumen</b><p>${esc(l.summary)}</p>`
+ if(!lessons.length)return show(c?.title||'Aula','Todavía no hay clases disponibles.')
+ const saved=await query(db.from('student_progress').select().eq('student',student).in('lesson',lessons.map(l=>l.id)))
+ const state=new Map(saved.map(p=>[p.lesson,p]))
+ show(c?.title||'Aula','<div class="classroom"><div id="player"></div><aside><h3>Contenido del curso</h3><div id="courseProgress"></div><div id="lessonList"></div><p id="saveState" role="status"></p></aside></div>')
+ modal.classList.add('wide')
+ const holder=$('player')
+ let current,queue=Promise.resolve(),generation=0
+ function updateList(){
+  const n=lessons.filter(l=>state.get(l.id)?.completed).length
+  $('courseProgress').innerHTML=`<progress max="${lessons.length}" value="${n}"></progress> ${n} de ${lessons.length} completadas`
+  $('lessonList').innerHTML=lessons.map((l,i)=>btn((state.get(l.id)?.completed?'✓ ':i+1+'. ')+l.title,'play '+l.id,current===l.id?'active':'')).join('')
  }
- await actions.play(lessons[0].id)
+ actions.play=async key=>{
+  const ticket=++generation
+  const l=lessons.find(x=>x.id===key)
+  const file=await query(db.storage.from('classes').createSignedUrl(l.path,7200))
+  if(!holder.isConnected||ticket!==generation)return
+  holder.querySelector('video')?.pause()
+  current=key
+  const next=lessons[lessons.indexOf(l)+1]
+  holder.innerHTML=`<video controls playsinline src="${esc(file.signedUrl)}"></video><h3>${esc(l.title)}</h3><b>Resumen</b><p>${esc(l.summary)}</p><button id="toggleDone"></button>${next?btn('Siguiente clase →','play '+next.id,'primary'):''}`
+  const video=holder.querySelector('video'),done=$('toggleDone'),notice=$('saveState')
+  let finished=!!state.get(key)?.completed,last=state.get(key)?.seconds||0
+  function paint(){done.textContent=finished?'Marcar como pendiente':'Marcar como completada';updateList()}
+  function save(){
+   last=Math.floor(video.currentTime)||0
+   const item={student,lesson:key,seconds:last,completed:finished}
+   state.set(key,item)
+   queue=queue.then(()=>query(db.from('student_progress').upsert(item,{onConflict:'student,lesson'}))).then(()=>notice.textContent='Progreso guardado').catch(()=>notice.textContent='No se pudo guardar el progreso. Revisa tu conexión.')
+  }
+  video.onloadedmetadata=()=>{if(!finished&&last>0&&last<video.duration)video.currentTime=last}
+  video.ontimeupdate=()=>{if(Math.abs(video.currentTime-last)>=12)save()}
+  video.onpause=()=>{if(video.readyState)save()}
+  video.onended=()=>{finished=true;save();if(done.isConnected)paint()}
+  done.onclick=()=>{finished=!finished;save();paint()}
+  paint()
+ }
+ await actions.play((lessons.find(l=>!state.get(l.id)?.completed)||lessons[0]).id)
 }
 async function admin(){
  await load()
  if(!me?.admin)return
  const users=await query(db.from('students').select())
- const pending=await query(db.from('orders').select().eq('paid',false))
- show('Administración',btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Añadir clase','add '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
+ const purchases=await query(db.from('orders').select())
+ const pending=purchases.filter(p=>!p.paid)
+ const totals=[['Cursos publicados',courses.filter(c=>c.published).length],['Alumnos',users.filter(u=>!u.admin).length],['Matrículas pagadas',purchases.length-pending.length],['Pagos por revisar',pending.length]]
+ const counters='<div class="metrics">'+totals.map(([label,n])=>`<div><b>${n}</b>${label}</div>`).join('')+'</div>'
+ show('Administración',counters+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Añadir clase','add '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
+ modal.classList.add('wide')
 }
 async function approve(id,approved){await query(db.from('students').update({approved}).eq('id',id));await admin()}
-const actions={demo,
+const actions={demo,worksheet,
  filter:(_,d,t)=>{filter=t.textContent;render()},
  signup:()=>auth(true),login:()=>auth(false),
  register:async(_,d)=>{await query(db.auth.signUp({...d,options:{emailRedirectTo:location.origin+location.pathname}}));show('Revisa tu correo','Confirma tu dirección con el enlace recibido. Después el administrador aprobará tu cuenta.')},
