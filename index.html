@@ -39,15 +39,6 @@
             --plyr-color-main: #36423A;
         }
 
-        body[data-page="index"] {
-            --brand-primary: #36423A;
-            --brand-hover: #45564B;
-            --brand-active: #29332C;
-            --brand-light: #A9B8AD;
-            --brand-rgb: 54, 66, 58;
-            --plyr-color-main: #36423A;
-        }
-
         /* =========================================
            TIPOGRAFÍA GENERAL
         ========================================= */
@@ -68,11 +59,20 @@
         }
 
         /* =========================================
+           ANIMACIÓN DE FONDO
+        ========================================= */
+
+        #pausa {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        /* =========================================
            TÍTULO PRINCIPAL
         ========================================= */
 
         body[data-page="index"] .top .wrap h1 {
-            font-family: 'Montserrat', sans-serif;
             font-size: clamp(30px, 2.8vw, 52px);
             font-weight: 600;
             line-height: 1.18;
@@ -82,7 +82,7 @@
             margin-bottom: 24px;
             white-space: normal;
             overflow-wrap: break-word;
-            color: #FFFFFF;
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .top .wrap h1 strong {
@@ -91,26 +91,29 @@
             font-weight: 700;
             line-height: inherit;
             letter-spacing: inherit;
-            color: #FFFFFF;
+            color: inherit;
         }
 
         /* =========================================
-           ENCABEZADO SUPERIOR
+           ENCABEZADOS SIN LÍNEAS DECORATIVAS
         ========================================= */
 
-        body[data-page="index"] .top .wrap .eyebrow {
-            font-family: 'Montserrat', sans-serif;
+        body[data-page="index"] .eyebrow {
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 0.18em;
             line-height: 1.5;
-            color: #FFFFFF;
+            color: var(--brand-white);
+            padding-left: 0 !important;
+            gap: 0 !important;
+            text-indent: 0 !important;
+            border-left: none !important;
         }
 
-        body[data-page="index"] .top .wrap .eyebrow::before,
-        body[data-page="index"] .top .wrap .eyebrow::after {
-            background-color: var(--brand-primary);
-            border-color: var(--brand-primary);
+        body[data-page="index"] .eyebrow::before,
+        body[data-page="index"] .eyebrow::after {
+            content: none !important;
+            display: none !important;
         }
 
         /* =========================================
@@ -118,7 +121,6 @@
         ========================================= */
 
         body[data-page="index"] .top .wrap .hero-description {
-            font-family: 'Montserrat', sans-serif;
             font-size: clamp(15px, 1.1vw, 18px);
             font-weight: 400;
             line-height: 1.75;
@@ -135,7 +137,6 @@
 
         body[data-page="index"] .top .wrap .cta,
         body[data-page="index"] .top .wrap .sample {
-            font-family: 'Montserrat', sans-serif;
             font-size: 14px;
             font-weight: 600;
         }
@@ -143,8 +144,7 @@
         body[data-page="index"] .cta {
             background: var(--brand-primary) !important;
             border-color: var(--brand-primary) !important;
-            color: #FFFFFF !important;
-
+            color: var(--brand-white) !important;
             transition:
                 background-color 0.3s ease,
                 border-color 0.3s ease,
@@ -155,7 +155,6 @@
         body[data-page="index"] .cta:hover {
             background: var(--brand-hover) !important;
             border-color: var(--brand-hover) !important;
-            color: #FFFFFF !important;
             box-shadow: 0 8px 24px rgba(var(--brand-rgb), 0.30);
             transform: translateY(-2px);
         }
@@ -167,13 +166,13 @@
         }
 
         body[data-page="index"] .sample {
-            color: #FFFFFF;
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .sample:hover {
             background: rgba(var(--brand-rgb), 0.25);
             border-color: var(--brand-light);
-            color: #FFFFFF;
+            color: var(--brand-white);
         }
 
         /* =========================================
@@ -183,21 +182,17 @@
         body[data-page="index"] header .links a.launch {
             background: var(--brand-primary) !important;
             border-color: var(--brand-primary) !important;
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] header .links a.launch:hover {
             background: var(--brand-hover) !important;
             border-color: var(--brand-hover) !important;
-            color: #FFFFFF !important;
         }
 
-        body[data-page="index"] header .links a:not(.launch):hover {
-            color: #FFFFFF !important;
-        }
-
+        body[data-page="index"] header .links a:not(.launch):hover,
         body[data-page="index"] header .links a[aria-current="page"] {
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] header .links a[aria-current="page"]::after {
@@ -219,12 +214,10 @@
         body[data-page="index"] #nav [data-action="crear-cuenta"],
         body[data-page="index"] #nav [data-action="create-account"],
         body[data-page="index"] .brand-green-button {
-
-            background: #36423A !important;
+            background: var(--brand-primary) !important;
             background-image: none !important;
-            border-color: #36423A !important;
-            color: #FFFFFF !important;
-
+            border-color: var(--brand-primary) !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] #nav .cta:hover,
@@ -238,17 +231,14 @@
         body[data-page="index"] #nav [data-action="crear-cuenta"]:hover,
         body[data-page="index"] #nav [data-action="create-account"]:hover,
         body[data-page="index"] .brand-green-button:hover {
-
-            background: #45564B !important;
-            border-color: #45564B !important;
-            color: #FFFFFF !important;
-
+            background: var(--brand-hover) !important;
+            border-color: var(--brand-hover) !important;
         }
 
         body[data-page="index"] .brand-green-button *,
         body[data-page="index"] .brand-white-text,
         body[data-page="index"] .brand-white-text * {
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         /* =========================================
@@ -256,7 +246,6 @@
         ========================================= */
 
         body[data-page="index"] .top .wrap .facts span {
-            font-family: 'Montserrat', sans-serif;
             font-size: 13px;
             font-weight: 400;
         }
@@ -267,21 +256,18 @@
 
         body[data-page="index"] mark {
             background-color: transparent !important;
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
-        body[data-page="index"] .home .allclips {
-            color: #FFFFFF !important;
-        }
-
+        body[data-page="index"] .home .allclips,
         body[data-page="index"] .home .allclips:hover {
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] .home .arrows button:hover {
             background: var(--brand-primary) !important;
             border-color: var(--brand-primary) !important;
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] .home .clip:hover {
@@ -289,7 +275,7 @@
         }
 
         body[data-page="index"] .home .clip:hover > svg {
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         /* =========================================
@@ -300,23 +286,18 @@
         body[data-page="index"] #modal .primary,
         body[data-page="index"] #modal .btn-primary,
         body[data-page="index"] #modal .cta {
-
-            background: #36423A !important;
+            background: var(--brand-primary) !important;
             background-image: none !important;
-            border-color: #36423A !important;
-            color: #FFFFFF !important;
-
+            border-color: var(--brand-primary) !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] #modal button[type="submit"]:hover,
         body[data-page="index"] #modal .primary:hover,
         body[data-page="index"] #modal .btn-primary:hover,
         body[data-page="index"] #modal .cta:hover {
-
-            background: #45564B !important;
-            border-color: #45564B !important;
-            color: #FFFFFF !important;
-
+            background: var(--brand-hover) !important;
+            border-color: var(--brand-hover) !important;
         }
 
         /* =========================================
@@ -326,7 +307,7 @@
         body[data-page="index"] .site-footer .foot-up {
             background: var(--brand-primary) !important;
             border-color: var(--brand-primary) !important;
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] .site-footer .foot-up:hover {
@@ -335,7 +316,7 @@
         }
 
         body[data-page="index"] .site-footer .foot-links a:hover {
-            color: #FFFFFF !important;
+            color: var(--brand-white) !important;
         }
 
         /* =========================================
@@ -343,62 +324,42 @@
         ========================================= */
 
         body[data-page="index"] .whatsapp-contact {
-
             position: fixed;
             right: 28px;
             bottom: 28px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             width: 60px;
             height: 60px;
-
             padding: 0;
             margin: 0;
-
-            background: #36423A !important;
-            color: #FFFFFF !important;
-
+            background: var(--brand-primary) !important;
+            color: var(--brand-white) !important;
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 50%;
-
             text-decoration: none;
-
             box-shadow: 0 8px 28px rgba(0, 0, 0, 0.30);
-
             z-index: 9999;
-
             transition:
                 background-color 0.3s ease,
                 transform 0.3s ease,
                 box-shadow 0.3s ease;
-
             animation: whatsapp-entry 0.7s ease both;
-
         }
 
         body[data-page="index"] .whatsapp-contact svg {
-
             width: 31px;
             height: 31px;
-
             display: block;
             flex-shrink: 0;
-
-            fill: #FFFFFF;
-
+            fill: var(--brand-white);
         }
 
         body[data-page="index"] .whatsapp-contact:hover {
-
-            background: #45564B !important;
-
+            background: var(--brand-hover) !important;
             transform: translateY(-4px);
-
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
-
         }
 
         body[data-page="index"] .whatsapp-contact:active {
@@ -406,47 +367,32 @@
         }
 
         body[data-page="index"] .whatsapp-tooltip {
-
             position: absolute;
-
             right: 74px;
             top: 50%;
-
             transform: translateY(-50%) translateX(8px);
-
-            background: #36423A;
-            color: #FFFFFF !important;
-
+            background: var(--brand-primary);
+            color: var(--brand-white) !important;
             padding: 12px 18px;
-
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 8px;
-
-            font-family: 'Montserrat', sans-serif;
             font-size: 12px;
             font-weight: 600;
-
             white-space: nowrap;
-
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-
             transition:
                 opacity 0.25s ease,
                 visibility 0.25s ease,
                 transform 0.25s ease;
-
         }
 
         body[data-page="index"] .whatsapp-contact:hover .whatsapp-tooltip,
         body[data-page="index"] .whatsapp-contact:focus-visible .whatsapp-tooltip {
-
             opacity: 1;
             visibility: visible;
-
             transform: translateY(-50%) translateX(0);
-
         }
 
         @keyframes whatsapp-entry {
@@ -472,10 +418,8 @@
         body[data-page="index"] input:focus-visible,
         body[data-page="index"] select:focus-visible,
         body[data-page="index"] textarea:focus-visible {
-
-            outline: 2px solid #A9B8AD;
+            outline: 2px solid var(--brand-light);
             outline-offset: 4px;
-
         }
 
         /* =========================================
@@ -485,17 +429,13 @@
         @media (max-width: 1200px) {
 
             body[data-page="index"] .top .wrap h1 {
-
                 font-size: clamp(30px, 3.5vw, 44px);
                 max-width: 52%;
-
             }
 
             body[data-page="index"] .top .wrap .hero-description {
-
                 max-width: 48%;
                 font-size: 15px;
-
             }
 
         }
@@ -507,68 +447,48 @@
         @media (max-width: 768px) {
 
             body[data-page="index"] .top .wrap h1 {
-
                 font-size: clamp(28px, 5.5vw, 38px);
-                font-weight: 600;
                 line-height: 1.2;
-                letter-spacing: -0.035em;
                 max-width: 100%;
                 margin-top: 20px;
                 margin-bottom: 18px;
-
             }
 
-            body[data-page="index"] .top .wrap .eyebrow {
-
+            body[data-page="index"] .eyebrow {
                 font-size: 10px;
                 letter-spacing: 0.12em;
-
             }
 
             body[data-page="index"] .top .wrap .hero-description {
-
                 font-size: 14px;
                 line-height: 1.65;
                 max-width: 100%;
                 margin-bottom: 24px;
-
             }
 
             body[data-page="index"] .top .wrap .cta,
             body[data-page="index"] .top .wrap .sample {
-
                 font-size: 13px;
-
             }
 
             body[data-page="index"] .top .wrap .facts span {
-
                 font-size: 12px;
-
             }
 
             body[data-page="index"] .whatsapp-contact {
-
                 width: 54px;
                 height: 54px;
-
                 right: 18px;
-
                 bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-
             }
 
             body[data-page="index"] .whatsapp-contact svg {
-
                 width: 28px;
                 height: 28px;
-
             }
 
             body[data-page="index"] .whatsapp-tooltip {
-
                 display: none;
-
             }
 
         }
@@ -576,15 +496,11 @@
         @media (max-width: 380px) {
 
             body[data-page="index"] .top .wrap h1 {
-
                 font-size: 26px;
-
             }
 
             body[data-page="index"] .top .wrap .hero-description {
-
                 font-size: 13px;
-
             }
 
         }
@@ -599,17 +515,17 @@
             body[data-page="index"] .sample,
             body[data-page="index"] .whatsapp-contact,
             body[data-page="index"] .whatsapp-tooltip {
-
                 transition: none;
                 animation: none;
-
             }
 
             body[data-page="index"] .cta:hover,
             body[data-page="index"] .whatsapp-contact:hover {
-
                 transform: none;
+            }
 
+            body[data-page="index"] #ambiente {
+                visibility: hidden;
             }
 
         }
@@ -690,7 +606,10 @@
             src="luz.mp4">
         </video>
 
-        <button id="pausa" aria-label="Pausar animación" hidden>
+        <button
+            id="pausa"
+            aria-label="Pausar animación"
+            hidden>
             Ⅱ
         </button>
 
@@ -1088,7 +1007,7 @@
 <script src="app.js?v=12"></script>
 
 <!-- =========================================
-     CORRECCIÓN DE COLORES DINÁMICOS
+     IDENTIDAD DE ELEMENTOS DINÁMICOS
 ========================================= -->
 
 <script>
@@ -1097,19 +1016,7 @@
 
     'use strict';
 
-    /*
-        Detecta los tonos rojos utilizados en elementos
-        generados dinámicamente por app.js.
-
-        Los fondos y bordes rojos se convierten en verde.
-        Los textos rojos se convierten en blanco.
-
-        Se excluyen los mensajes de error para conservar
-        su significado visual y funcional.
-    */
-
     const BRAND_GREEN = '#36423A';
-
     const BRAND_WHITE = '#FFFFFF';
 
     const processedElements = new WeakSet();
@@ -1129,9 +1036,7 @@
         }
 
         const r = Number(matches[1]);
-
         const g = Number(matches[2]);
-
         const b = Number(matches[3]);
 
         const alpha = matches[4] === undefined
@@ -1166,7 +1071,7 @@
 
         if(
             element.matches(
-                'script, style, link, meta, video, img, canvas, option'
+                'script, style, link, meta, video, img, canvas, option, #pausa'
             )
         ){
             return;
@@ -1192,9 +1097,7 @@
             styles.color
         );
 
-        const backgroundImage = styles.backgroundImage;
-
-        const gradientColors = backgroundImage.match(
+        const gradientColors = styles.backgroundImage.match(
             /rgba?\([^)]+\)/gi
         ) || [];
 
@@ -1202,38 +1105,40 @@
             isRedColor
         );
 
+        const interactive = element.matches(
+            'button, a, input[type="submit"], input[type="button"], [role="button"]'
+        );
+
         if(backgroundIsRed || hasRedGradient){
 
-            element.style.setProperty(
-                'background-color',
-                BRAND_GREEN,
-                'important'
-            );
+            if(interactive){
 
-            if(hasRedGradient){
+                if(!element.classList.contains('brand-green-button')){
+                    element.classList.add('brand-green-button');
+                }
+
+            }else{
 
                 element.style.setProperty(
-                    'background-image',
-                    'none',
+                    'background-color',
+                    BRAND_GREEN,
                     'important'
                 );
 
-            }
+                if(hasRedGradient){
 
-            element.style.setProperty(
-                'color',
-                BRAND_WHITE,
-                'important'
-            );
+                    element.style.setProperty(
+                        'background-image',
+                        'none',
+                        'important'
+                    );
 
-            if(
-                element.matches(
-                    'button, a, input[type="submit"], input[type="button"], [role="button"]'
-                )
-            ){
+                }
 
-                element.classList.add(
-                    'brand-green-button'
+                element.style.setProperty(
+                    'color',
+                    BRAND_WHITE,
+                    'important'
                 );
 
             }
@@ -1242,15 +1147,13 @@
 
         if(textIsRed){
 
-            element.style.setProperty(
-                'color',
-                BRAND_WHITE,
-                'important'
-            );
+            if(!element.classList.contains('brand-white-text')){
 
-            element.classList.add(
-                'brand-white-text'
-            );
+                element.classList.add(
+                    'brand-white-text'
+                );
+
+            }
 
         }
 
@@ -1280,12 +1183,6 @@
 
         });
 
-        const interactive = element.matches(
-
-            'button, a, input[type="submit"], input[type="button"], [role="button"]'
-
-        );
-
         if(interactive){
 
             const text = (
@@ -1312,7 +1209,10 @@
 
             ];
 
-            if(accountLabels.includes(text)){
+            if(
+                accountLabels.includes(text) &&
+                !element.classList.contains('brand-green-button')
+            ){
 
                 element.classList.add(
                     'brand-green-button'
