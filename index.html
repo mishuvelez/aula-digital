@@ -1,90 +1,288 @@
 <!doctype html>
 <html lang="es">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<title>Inicio · Mishel Velez</title>
+<head>
 
-<link rel="stylesheet" href="plyr.css">
-<script defer src="plyr.js"></script>
-<link rel="stylesheet" href="photoswipe.css">
-<link rel="stylesheet" href="estilo.css?v=12">
-<script src="lucide.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Inicio · Mishel Velez</title>
+
+    <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="plyr.css">
+    <script defer src="plyr.js"></script>
+
+    <link rel="stylesheet" href="photoswipe.css">
+    <link rel="stylesheet" href="estilo.css?v=12">
+
+    <script src="lucide.min.js"></script>
+
+    <style>
+
+        /* Tipografía general */
+
+        body[data-page="index"],
+        body[data-page="index"] button,
+        body[data-page="index"] input,
+        body[data-page="index"] select,
+        body[data-page="index"] textarea,
+        body[data-page="index"] a,
+        body[data-page="index"] h1,
+        body[data-page="index"] h2,
+        body[data-page="index"] p,
+        body[data-page="index"] small {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Título principal */
+
+        body[data-page="index"] .top .wrap h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(30px, 2.8vw, 52px);
+            font-weight: 600;
+            line-height: 1.18;
+            letter-spacing: -0.035em;
+            max-width: 650px;
+            margin-top: 26px;
+            margin-bottom: 24px;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        body[data-page="index"] .top .wrap h1 strong {
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: 700;
+            line-height: inherit;
+            letter-spacing: inherit;
+        }
+
+        /* Encabezado superior */
+
+        body[data-page="index"] .top .wrap .eyebrow {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            line-height: 1.5;
+        }
+
+        /* Descripción principal */
+
+        body[data-page="index"] .top .wrap .hero-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(15px, 1.1vw, 18px);
+            font-weight: 400;
+            line-height: 1.75;
+            letter-spacing: -0.015em;
+            max-width: 530px;
+            margin-top: 0;
+            margin-bottom: 28px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Botones principales */
+
+        body[data-page="index"] .top .wrap .cta,
+        body[data-page="index"] .top .wrap .sample {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Características de los cursos */
+
+        body[data-page="index"] .top .wrap .facts span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        /* Pantallas intermedias */
+
+        @media (max-width: 1200px) {
+
+            body[data-page="index"] .top .wrap h1 {
+                font-size: clamp(30px, 3.5vw, 44px);
+                max-width: 52%;
+            }
+
+            body[data-page="index"] .top .wrap .hero-description {
+                max-width: 48%;
+                font-size: 15px;
+            }
+
+        }
+
+        /* Dispositivos móviles */
+
+        @media (max-width: 768px) {
+
+            body[data-page="index"] .top .wrap h1 {
+                font-size: clamp(28px, 5.5vw, 38px);
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: -0.035em;
+                max-width: 100%;
+                margin-top: 20px;
+                margin-bottom: 18px;
+            }
+
+            body[data-page="index"] .top .wrap .eyebrow {
+                font-size: 10px;
+                letter-spacing: 0.12em;
+            }
+
+            body[data-page="index"] .top .wrap .hero-description {
+                font-size: 14px;
+                line-height: 1.65;
+                max-width: 100%;
+                margin-bottom: 24px;
+            }
+
+            body[data-page="index"] .top .wrap .cta,
+            body[data-page="index"] .top .wrap .sample {
+                font-size: 13px;
+            }
+
+            body[data-page="index"] .top .wrap .facts span {
+                font-size: 12px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            body[data-page="index"] .top .wrap h1 {
+                font-size: 26px;
+            }
+
+            body[data-page="index"] .top .wrap .hero-description {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
 
 <body data-page="index">
 
 <div class="top" id="inicio">
 
-<header>
-    <a class="logo" aria-current="page" href="index.html">Mishel Velez</a>
+    <header>
 
-    <button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links">
-        <i data-lucide="menu"></i>
-    </button>
-
-    <div class="links" id="links">
-        <a aria-current="page" href="index.html">Inicio</a>
-        <a href="clases.html">Clases gratis</a>
-        <a href="cursos.html">Cursos</a>
-        <a class="launch" href="lanzamientos.html">Próximos lanzamientos</a>
-        <a href="servicios.html">Servicios</a>
-        <a href="matriculas.html">Matrículas</a>
-    </div>
-
-    <nav id="nav"></nav>
-</header>
-
-<script>
-const route=new URLSearchParams(location.search).get('vista')==='lanzamientos'?'lanzamientos':({'#cursos':'cursos','#clases':'clases','#servicios':'servicios','#guia':'matriculas'})[location.hash]
-if(route)location.replace(route+'.html')
-</script>
-
-<section>
-
-    <video id="ambiente" loop muted playsinline aria-hidden="true" preload="none" src="luz.mp4"></video>
-
-    <button id="pausa" aria-label="Pausar animación" hidden>Ⅱ</button>
-
-    <img class="principal" src="retrato.png" alt="Retrato de Mishel Velez con su portátil y café.">
-
-    <div class="wrap">
-
-        <small class="eyebrow">
-            Estrategia · Creatividad · Marketing
-        </small>
-
-        <h1>
-            Las grandes marcas no nacen por casualidad. Se construyen con estrategia.
-        </h1>
-
-        <p class="hero-description">
-            Transformamos ideas en marcas que conectan, se posicionan y crecen.
-        </p>
-
-        <a class="cta" href="cursos.html">
-            Explorar cursos <i data-lucide="arrow-up-right"></i>
+        <a class="logo" aria-current="page" href="index.html">
+            Mishel Velez
         </a>
 
-        <button type="button" data-action="demo" class="sample">
-            <i data-lucide="circle-play"></i> Ver clase de prueba
+        <button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links">
+            <i data-lucide="menu"></i>
         </button>
 
-        <div class="facts">
-            <span>
-                <i data-lucide="circle-play"></i> Clases grabadas
-            </span>
-            <span>
-                <i data-lucide="notebook-text"></i> Resúmenes
-            </span>
-            <span>
-                <i data-lucide="clock-3"></i> A tu ritmo
-            </span>
+        <div class="links" id="links">
+
+            <a aria-current="page" href="index.html">Inicio</a>
+
+            <a href="clases.html">Clases gratis</a>
+
+            <a href="cursos.html">Cursos</a>
+
+            <a class="launch" href="lanzamientos.html">
+                Próximos lanzamientos
+            </a>
+
+            <a href="servicios.html">Servicios</a>
+
+            <a href="matriculas.html">Matrículas</a>
+
         </div>
 
-    </div>
+        <nav id="nav"></nav>
 
-</section>
+    </header>
+
+    <script>
+        const route=new URLSearchParams(location.search).get('vista')==='lanzamientos'?'lanzamientos':({'#cursos':'cursos','#clases':'clases','#servicios':'servicios','#guia':'matriculas'})[location.hash]
+
+        if(route)location.replace(route+'.html')
+    </script>
+
+    <section>
+
+        <video
+            id="ambiente"
+            loop
+            muted
+            playsinline
+            aria-hidden="true"
+            preload="none"
+            src="luz.mp4">
+        </video>
+
+        <button id="pausa" aria-label="Pausar animación" hidden>
+            Ⅱ
+        </button>
+
+        <img
+            class="principal"
+            src="retrato.png"
+            alt="Retrato de Mishel Velez con su portátil y café.">
+
+        <div class="wrap">
+
+            <small class="eyebrow">
+                Estrategia · Creatividad · Marketing
+            </small>
+
+            <h1>
+                Las grandes marcas no nacen por casualidad.
+                <strong>Se construyen con estrategia.</strong>
+            </h1>
+
+            <p class="hero-description">
+                Transformamos ideas en marcas que conectan,
+                se posicionan y crecen.
+            </p>
+
+            <a class="cta" href="cursos.html">
+                Explorar cursos
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+            <button type="button" data-action="demo" class="sample">
+                <i data-lucide="circle-play"></i>
+                Ver clase de prueba
+            </button>
+
+            <div class="facts">
+
+                <span>
+                    <i data-lucide="circle-play"></i>
+                    Clases grabadas
+                </span>
+
+                <span>
+                    <i data-lucide="notebook-text"></i>
+                    Resúmenes
+                </span>
+
+                <span>
+                    <i data-lucide="clock-3"></i>
+                    A tu ritmo
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
 
@@ -97,9 +295,19 @@ if(route)location.replace(route+'.html')
             <h2>Clases gratuitas</h2>
 
             <div class="arrows">
-                <a class="allclips" href="clases.html">Ver todas ↗</a>
-                <button aria-label="Anterior" onclick="slide(-1)">←</button>
-                <button aria-label="Siguiente" onclick="slide(1)">→</button>
+
+                <a class="allclips" href="clases.html">
+                    Ver todas ↗
+                </a>
+
+                <button aria-label="Anterior" onclick="slide(-1)">
+                    ←
+                </button>
+
+                <button aria-label="Siguiente" onclick="slide(1)">
+                    →
+                </button>
+
             </div>
 
         </div>
@@ -107,21 +315,33 @@ if(route)location.replace(route+'.html')
         <div id="clips" aria-label="Clases de prueba">
 
             <button class="clip one" data-action="demo 1">
+
                 <i data-lucide="play"></i>
+
                 <span>Planifica tu publicación</span>
+
                 <time>0:24</time>
+
             </button>
 
             <button class="clip two" data-action="demo 2">
+
                 <i data-lucide="play"></i>
+
                 <span>Compara dos anuncios</span>
+
                 <time>0:24</time>
+
             </button>
 
             <button class="clip three" data-action="demo 3">
+
                 <i data-lucide="play"></i>
+
                 <span>Un plan de siete días</span>
+
                 <time>0:24</time>
+
             </button>
 
         </div>
@@ -129,24 +349,35 @@ if(route)location.replace(route+'.html')
     </div>
 
     <script>
-    function slide(direction){
-        const el=document.getElementById('clips'),
-        edge=el.scrollWidth-el.clientWidth;
 
-        let x=el.scrollLeft+direction*(el.children[0].offsetWidth+18);
+        function slide(direction){
 
-        if(direction>0&&el.scrollLeft>=edge-2)x=0;
-        if(direction<0&&el.scrollLeft<2)x=edge;
+            const el=document.getElementById('clips'),
+            edge=el.scrollWidth-el.clientWidth;
 
-        el.scrollTo({left:x,behavior:'smooth'})
-    }
+            let x=el.scrollLeft+direction*(el.children[0].offsetWidth+18);
+
+            if(direction>0&&el.scrollLeft>=edge-2)x=0;
+
+            if(direction<0&&el.scrollLeft<2)x=edge;
+
+            el.scrollTo({
+                left:x,
+                behavior:'smooth'
+            })
+
+        }
+
     </script>
 
     <div class="route">
 
         <div>
+
             <small>Elige tu siguiente paso</small>
+
             <h2>¿Qué quieres aprender?</h2>
+
         </div>
 
         <div id="paths"></div>
@@ -156,48 +387,72 @@ if(route)location.replace(route+'.html')
 </main>
 
 <script>
-const toggle=document.getElementById('menu'),
-links=document.getElementById('links')
 
-function openNav(value){
-    links.classList.toggle('opened',value);
-    toggle.setAttribute('aria-expanded',String(value))
-}
+    const toggle=document.getElementById('menu'),
+    links=document.getElementById('links')
 
-toggle.onclick=()=>openNav(!links.classList.contains('opened'))
+    function openNav(value){
 
-links.onclick=()=>openNav(false)
+        links.classList.toggle('opened',value);
 
-document.addEventListener('keydown',e=>{
-    if(e.key==='Escape')openNav(false)
-})
+        toggle.setAttribute('aria-expanded',String(value))
 
-window.lucide?.createIcons()
-
-const photos=[...document.querySelectorAll('.gallery img')]
-
-photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
-    try{
-        const {default:PhotoSwipe}=await import('./photoswipe.esm.min.js')
-
-        new PhotoSwipe({
-            index,
-            dataSource:photos.map(p=>({
-                src:p.src,
-                width:p.naturalWidth||960,
-                height:p.naturalHeight||1280,
-                alt:p.alt
-            })),
-            closeTitle:'Cerrar',
-            zoomTitle:'Ampliar',
-            arrowPrevTitle:'Anterior',
-            arrowNextTitle:'Siguiente'
-        }).init()
-
-    }catch{
-        location.assign(img.src)
     }
-})
+
+    toggle.onclick=()=>openNav(!links.classList.contains('opened'))
+
+    links.onclick=()=>openNav(false)
+
+    document.addEventListener('keydown',e=>{
+
+        if(e.key==='Escape')openNav(false)
+
+    })
+
+    window.lucide?.createIcons()
+
+    const photos=[...document.querySelectorAll('.gallery img')]
+
+    photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
+
+        try{
+
+            const {default:PhotoSwipe}=await import('./photoswipe.esm.min.js')
+
+            new PhotoSwipe({
+
+                index,
+
+                dataSource:photos.map(p=>({
+
+                    src:p.src,
+
+                    width:p.naturalWidth||960,
+
+                    height:p.naturalHeight||1280,
+
+                    alt:p.alt
+
+                })),
+
+                closeTitle:'Cerrar',
+
+                zoomTitle:'Ampliar',
+
+                arrowPrevTitle:'Anterior',
+
+                arrowNextTitle:'Siguiente'
+
+            }).init()
+
+        }catch{
+
+            location.assign(img.src)
+
+        }
+
+    })
+
 </script>
 
 <footer class="site-footer">
@@ -208,7 +463,9 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
 
             <div class="foot-brand">
 
-                <a class="logo" href="index.html">Mishel Velez</a>
+                <a class="logo" href="index.html">
+                    Mishel Velez
+                </a>
 
                 <p>
                     Marketing, redes sociales y datos.<br>
@@ -221,9 +478,17 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
 
                 <h2>Academia</h2>
 
-                <a href="cursos.html">Catálogo de cursos</a>
-                <a href="clases.html">Clases gratuitas</a>
-                <a href="lanzamientos.html">Próximos lanzamientos</a>
+                <a href="cursos.html">
+                    Catálogo de cursos
+                </a>
+
+                <a href="clases.html">
+                    Clases gratuitas
+                </a>
+
+                <a href="lanzamientos.html">
+                    Próximos lanzamientos
+                </a>
 
             </div>
 
@@ -231,15 +496,35 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
 
                 <h2>Información</h2>
 
-                <a href="matriculas.html">Cómo matricularte</a>
-                <a href="servicios.html">Servicios</a>
+                <a href="matriculas.html">
+                    Cómo matricularte
+                </a>
+
+                <a href="servicios.html">
+                    Servicios
+                </a>
 
             </div>
 
-            <a class="foot-up" href="#inicio" aria-label="Volver arriba" title="Volver arriba">
+            <a
+                class="foot-up"
+                href="#inicio"
+                aria-label="Volver arriba"
+                title="Volver arriba">
 
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
                     <path d="M12 20V4M5 11l7-7 7 7"/>
+
                 </svg>
 
             </a>
@@ -262,7 +547,9 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
 
 <dialog id="modal">
 
-    <button id="close" aria-label="Cerrar">×</button>
+    <button id="close" aria-label="Cerrar">
+        ×
+    </button>
 
     <div id="panel"></div>
 
@@ -275,4 +562,5 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
 <script src="app.js?v=12"></script>
 
 </body>
+
 </html>
