@@ -5,7 +5,6 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-
     <meta name="theme-color" content="#36423A">
 
     <title>Inicio · Mishel Velez</title>
@@ -27,7 +26,7 @@
     <style>
 
         /* =========================================
-           VARIABLES DE IDENTIDAD VISUAL
+           IDENTIDAD VISUAL
         ========================================= */
 
         :root {
@@ -42,12 +41,11 @@
             --whatsapp-hover: #1EBE5D;
 
             --plyr-color-main: var(--brand-primary);
-
             --font-main: 'Montserrat', sans-serif;
         }
 
         /* =========================================
-           TIPOGRAFÍA
+           TIPOGRAFÍA GENERAL
         ========================================= */
 
         body[data-page="index"],
@@ -66,8 +64,13 @@
         }
 
         /* =========================================
-           NAVEGACIÓN PRINCIPAL
+           ENCABEZADO Y NAVEGACIÓN
         ========================================= */
+
+        body[data-page="index"] header {
+            position: relative;
+            z-index: 100;
+        }
 
         body[data-page="index"] header .links {
             align-items: center;
@@ -114,6 +117,155 @@
         body[data-page="index"] header .links a::after {
             content: none !important;
             display: none !important;
+        }
+
+        /* =========================================
+           ACCESO Y REGISTRO
+        ========================================= */
+
+        body[data-page="index"] header #nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        body[data-page="index"] header #nav a,
+        body[data-page="index"] header #nav button,
+        body[data-page="index"] header #nav input {
+            color: var(--brand-white) !important;
+            font-family: var(--font-main);
+            font-weight: 600;
+        }
+
+        body[data-page="index"] #nav .brand-login,
+        body[data-page="index"] #nav .login,
+        body[data-page="index"] #nav .signin,
+        body[data-page="index"] #nav [data-action="login"],
+        body[data-page="index"] #nav [data-action="signin"],
+        body[data-page="index"] #nav [data-action="sign-in"],
+        body[data-page="index"] #nav [data-action="auth login"] {
+            color: var(--brand-white) !important;
+            background: transparent !important;
+            border-color: transparent !important;
+            box-shadow: none;
+            text-decoration: none;
+            transition: color 180ms ease;
+        }
+
+        body[data-page="index"] #nav .brand-login:hover,
+        body[data-page="index"] #nav .login:hover,
+        body[data-page="index"] #nav .signin:hover,
+        body[data-page="index"] #nav [data-action="login"]:hover,
+        body[data-page="index"] #nav [data-action="signin"]:hover,
+        body[data-page="index"] #nav [data-action="sign-in"]:hover,
+        body[data-page="index"] #nav [data-action="auth login"]:hover {
+            color: var(--brand-light) !important;
+        }
+
+        /* =========================================
+           BOTONES COMERCIALES Y DE REGISTRO
+        ========================================= */
+
+        body[data-page="index"] .cta,
+        body[data-page="index"] #nav .primary,
+        body[data-page="index"] #nav .register,
+        body[data-page="index"] #nav .signup,
+        body[data-page="index"] #nav .btn-primary,
+        body[data-page="index"] #nav [data-action="register"],
+        body[data-page="index"] #nav [data-action="signup"],
+        body[data-page="index"] #nav [data-action="sign-up"],
+        body[data-page="index"] #nav [data-action="crear-cuenta"],
+        body[data-page="index"] #nav [data-action="create-account"],
+        body[data-page="index"] #nav [data-action="register-open"],
+        body[data-page="index"] #nav [data-action="auth register"],
+        body[data-page="index"] #nav .brand-green-button,
+        body[data-page="index"] #modal button[type="submit"],
+        body[data-page="index"] #modal .primary,
+        body[data-page="index"] #modal .btn-primary {
+            background: var(--brand-primary) !important;
+            background-image: none !important;
+            border-color: var(--brand-primary) !important;
+            color: var(--brand-white) !important;
+            font-weight: 600;
+            transition:
+                background-color 180ms ease,
+                border-color 180ms ease;
+        }
+
+        body[data-page="index"] .cta:hover,
+        body[data-page="index"] #nav .primary:hover,
+        body[data-page="index"] #nav .register:hover,
+        body[data-page="index"] #nav .signup:hover,
+        body[data-page="index"] #nav .btn-primary:hover,
+        body[data-page="index"] #nav [data-action="register"]:hover,
+        body[data-page="index"] #nav [data-action="signup"]:hover,
+        body[data-page="index"] #nav [data-action="sign-up"]:hover,
+        body[data-page="index"] #nav [data-action="crear-cuenta"]:hover,
+        body[data-page="index"] #nav [data-action="create-account"]:hover,
+        body[data-page="index"] #nav [data-action="register-open"]:hover,
+        body[data-page="index"] #nav [data-action="auth register"]:hover,
+        body[data-page="index"] #nav .brand-green-button:hover,
+        body[data-page="index"] #modal button[type="submit"]:hover,
+        body[data-page="index"] #modal .primary:hover,
+        body[data-page="index"] #modal .btn-primary:hover {
+            background: var(--brand-hover) !important;
+            border-color: var(--brand-hover) !important;
+        }
+
+        body[data-page="index"] .cta:active,
+        body[data-page="index"] #nav .brand-green-button:active {
+            background: var(--brand-active) !important;
+            border-color: var(--brand-active) !important;
+        }
+
+        body[data-page="index"] #nav .brand-green-button {
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+
+        body[data-page="index"] #nav .brand-green-button *,
+        body[data-page="index"] .cta * {
+            color: var(--brand-white) !important;
+        }
+
+        /* =========================================
+           BOTÓN DEL MENÚ
+        ========================================= */
+
+        body[data-page="index"] #menu {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            color: var(--brand-white);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: none;
+            transition:
+                background-color 180ms ease,
+                border-color 180ms ease;
+        }
+
+        body[data-page="index"] #menu svg {
+            display: block;
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        body[data-page="index"] #menu:hover,
+        body[data-page="index"] #menu[aria-expanded="true"] {
+            background: var(--brand-primary);
+            border-color: var(--brand-light);
         }
 
         /* =========================================
@@ -187,87 +339,14 @@
         }
 
         /* =========================================
-           BOTONES COMERCIALES Y DE REGISTRO
+           BOTONES PRINCIPALES
         ========================================= */
-
-        body[data-page="index"] .cta,
-        body[data-page="index"] #nav .primary,
-        body[data-page="index"] #nav .register,
-        body[data-page="index"] #nav .signup,
-        body[data-page="index"] #nav .btn-primary,
-        body[data-page="index"] #nav [data-action="register"],
-        body[data-page="index"] #nav [data-action="signup"],
-        body[data-page="index"] #nav [data-action="sign-up"],
-        body[data-page="index"] #nav [data-action="crear-cuenta"],
-        body[data-page="index"] #nav [data-action="create-account"],
-        body[data-page="index"] #nav [data-action="register-open"],
-        body[data-page="index"] #nav [data-action="auth register"],
-        body[data-page="index"] #nav .brand-green-button,
-        body[data-page="index"] #modal button[type="submit"],
-        body[data-page="index"] #modal .primary,
-        body[data-page="index"] #modal .btn-primary {
-
-            background: var(--brand-primary) !important;
-            background-image: none !important;
-            border-color: var(--brand-primary) !important;
-            color: var(--brand-white) !important;
-
-            font-weight: 600;
-
-            transition:
-                background-color 180ms ease,
-                border-color 180ms ease;
-
-        }
-
-        body[data-page="index"] .cta:hover,
-        body[data-page="index"] #nav .primary:hover,
-        body[data-page="index"] #nav .register:hover,
-        body[data-page="index"] #nav .signup:hover,
-        body[data-page="index"] #nav .btn-primary:hover,
-        body[data-page="index"] #nav [data-action="register"]:hover,
-        body[data-page="index"] #nav [data-action="signup"]:hover,
-        body[data-page="index"] #nav [data-action="sign-up"]:hover,
-        body[data-page="index"] #nav [data-action="crear-cuenta"]:hover,
-        body[data-page="index"] #nav [data-action="create-account"]:hover,
-        body[data-page="index"] #nav [data-action="register-open"]:hover,
-        body[data-page="index"] #nav [data-action="auth register"]:hover,
-        body[data-page="index"] #nav .brand-green-button:hover,
-        body[data-page="index"] #modal button[type="submit"]:hover,
-        body[data-page="index"] #modal .primary:hover,
-        body[data-page="index"] #modal .btn-primary:hover {
-
-            background: var(--brand-hover) !important;
-            border-color: var(--brand-hover) !important;
-
-        }
-
-        body[data-page="index"] .cta:active,
-        body[data-page="index"] #nav .brand-green-button:active {
-
-            background: var(--brand-active) !important;
-            border-color: var(--brand-active) !important;
-
-        }
-
-        body[data-page="index"] #nav .brand-green-button {
-            border-radius: 50px;
-        }
-
-        body[data-page="index"] #nav .brand-green-button *,
-        body[data-page="index"] .cta * {
-            color: var(--brand-white) !important;
-        }
 
         body[data-page="index"] .top .wrap .cta,
         body[data-page="index"] .top .wrap .sample {
             font-size: 14px;
             font-weight: 600;
         }
-
-        /* =========================================
-           BOTÓN SECUNDARIO
-        ========================================= */
 
         body[data-page="index"] .sample {
             color: var(--brand-white);
@@ -348,38 +427,26 @@
         ========================================= */
 
         body[data-page="index"] .whatsapp-contact {
-
             position: fixed;
-
             right: 28px;
             bottom: 28px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             width: 58px;
             height: 58px;
-
             padding: 0;
             margin: 0;
-
             background: var(--whatsapp-green);
             color: var(--brand-white);
-
             border: none;
             border-radius: 50%;
-
             text-decoration: none;
-
             box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24);
-
             z-index: 9999;
-
             transition:
                 background-color 180ms ease,
                 transform 180ms ease;
-
         }
 
         body[data-page="index"] .whatsapp-contact svg {
@@ -400,34 +467,23 @@
         }
 
         body[data-page="index"] .whatsapp-tooltip {
-
             position: absolute;
-
             right: 70px;
             top: 50%;
-
             transform: translateY(-50%);
-
             padding: 11px 16px;
-
             background: var(--brand-primary);
             color: var(--brand-white);
-
             border-radius: 8px;
-
             font-size: 12px;
             font-weight: 500;
-
             white-space: nowrap;
-
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-
             transition:
                 opacity 180ms ease,
                 visibility 180ms ease;
-
         }
 
         body[data-page="index"] .whatsapp-contact:hover .whatsapp-tooltip,
@@ -472,10 +528,189 @@
         }
 
         /* =========================================
+           NAVEGACIÓN RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            body[data-page="index"] .top {
+                overflow: visible;
+            }
+
+            body[data-page="index"] header {
+                position: relative;
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) auto auto;
+                grid-template-areas: "logo account menu";
+                align-items: center;
+                justify-content: space-between;
+                column-gap: 14px;
+                width: 100%;
+                max-width: none;
+                min-height: 72px;
+                padding: 12px 24px;
+                box-sizing: border-box;
+                overflow: visible;
+                z-index: 100;
+            }
+
+            body[data-page="index"] header > .logo {
+                grid-area: logo;
+                justify-self: start;
+                white-space: nowrap;
+            }
+
+            body[data-page="index"] header #nav {
+                grid-area: account;
+                justify-self: end;
+                display: flex;
+                flex-wrap: nowrap;
+                align-items: center;
+                gap: 10px;
+                margin: 0;
+            }
+
+            body[data-page="index"] header #menu {
+                grid-area: menu;
+                justify-self: end;
+                display: inline-flex !important;
+                position: static;
+            }
+
+            body[data-page="index"] header .links {
+                position: absolute !important;
+                top: calc(100% + 8px);
+                right: 24px;
+                left: auto !important;
+                bottom: auto;
+                display: flex !important;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 4px;
+                width: 280px;
+                max-width: calc(100vw - 48px);
+                height: auto;
+                max-height: calc(100dvh - 110px);
+                padding: 12px;
+                margin: 0;
+                box-sizing: border-box;
+                overflow-y: auto;
+                background: #151916;
+                border: 1px solid rgba(169, 184, 173, 0.18);
+                border-radius: 16px;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(-8px);
+                transform-origin: top right;
+                transition:
+                    opacity 180ms ease,
+                    visibility 180ms ease,
+                    transform 180ms ease;
+                z-index: 101;
+            }
+
+            body[data-page="index"] header .links.opened {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+            body[data-page="index"] header .links a,
+            body[data-page="index"] header .links a.launch {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                min-height: 44px;
+                padding: 12px 14px;
+                margin: 0;
+                box-sizing: border-box;
+                font-size: 13px;
+                font-weight: 500;
+                line-height: 1.4;
+                text-align: left;
+                border-radius: 8px;
+                white-space: normal;
+                background: transparent;
+            }
+
+            body[data-page="index"] header .links a:hover {
+                color: var(--brand-light);
+            }
+
+            body[data-page="index"] header .links a[aria-current="page"] {
+                color: var(--brand-light) !important;
+                font-weight: 600;
+                background: rgba(var(--brand-rgb), 0.35);
+            }
+
+        }
+
+        /* =========================================
            DISPOSITIVOS MÓVILES
         ========================================= */
 
         @media (max-width: 768px) {
+
+            body[data-page="index"] header {
+                min-height: 66px;
+                padding: 12px 16px;
+                column-gap: 10px;
+            }
+
+            body[data-page="index"] header > .logo {
+                font-size: clamp(14px, 4vw, 19px);
+                line-height: 1.2;
+                letter-spacing: -0.045em;
+            }
+
+            body[data-page="index"] header #nav {
+                gap: 7px;
+            }
+
+            body[data-page="index"] header #nav a,
+            body[data-page="index"] header #nav button,
+            body[data-page="index"] header #nav input {
+                font-size: 9px;
+                line-height: 1.3;
+                white-space: nowrap;
+            }
+
+            body[data-page="index"] header #nav .brand-login,
+            body[data-page="index"] header #nav .login,
+            body[data-page="index"] header #nav .signin {
+                padding: 7px 2px;
+            }
+
+            body[data-page="index"] header #nav .brand-green-button,
+            body[data-page="index"] header #nav .register,
+            body[data-page="index"] header #nav .signup,
+            body[data-page="index"] header #nav .primary,
+            body[data-page="index"] header #nav .btn-primary {
+                padding: 9px 11px;
+                border-radius: 50px;
+            }
+
+            body[data-page="index"] header #menu {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+            }
+
+            body[data-page="index"] header #menu svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            body[data-page="index"] header .links {
+                right: 16px;
+                width: 260px;
+                max-width: calc(100vw - 32px);
+                border-radius: 14px;
+            }
 
             body[data-page="index"] .top .wrap h1 {
                 font-size: clamp(28px, 5.5vw, 38px);
@@ -506,10 +741,6 @@
                 font-size: 12px;
             }
 
-            body[data-page="index"] header .links a {
-                font-size: 14px;
-            }
-
             body[data-page="index"] .whatsapp-contact {
                 width: 52px;
                 height: 52px;
@@ -530,7 +761,44 @@
 
         }
 
+        /* =========================================
+           CELULARES COMPACTOS
+        ========================================= */
+
         @media (max-width: 380px) {
+
+            body[data-page="index"] header {
+                padding: 10px 12px;
+                column-gap: 6px;
+            }
+
+            body[data-page="index"] header > .logo {
+                font-size: 13px;
+            }
+
+            body[data-page="index"] header #nav {
+                gap: 5px;
+            }
+
+            body[data-page="index"] header #nav a,
+            body[data-page="index"] header #nav button {
+                font-size: 8px;
+            }
+
+            body[data-page="index"] header #nav .brand-green-button {
+                padding: 8px;
+            }
+
+            body[data-page="index"] header #menu {
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+            }
+
+            body[data-page="index"] header .links {
+                right: 12px;
+                max-width: calc(100vw - 24px);
+            }
 
             body[data-page="index"] .top .wrap h1 {
                 font-size: 26px;
@@ -543,12 +811,14 @@
         }
 
         /* =========================================
-           PREFERENCIAS DE MOVIMIENTO REDUCIDO
+           MOVIMIENTO REDUCIDO
         ========================================= */
 
         @media (prefers-reduced-motion: reduce) {
 
+            body[data-page="index"] header .links,
             body[data-page="index"] header .links a,
+            body[data-page="index"] #menu,
             body[data-page="index"] .cta,
             body[data-page="index"] .sample,
             body[data-page="index"] .whatsapp-contact,
@@ -588,11 +858,26 @@
 
         <button
             id="menu"
-            aria-label="Menú"
+            type="button"
+            aria-label="Abrir menú"
             aria-expanded="false"
             aria-controls="links">
 
-            <i data-lucide="menu"></i>
+            <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+
+                <path
+                    id="menu-lines"
+                    d="M4 6h16M4 12h16M4 18h16"/>
+
+            </svg>
 
         </button>
 
@@ -870,6 +1155,12 @@
 
     const links = document.getElementById('links');
 
+    const menuLines = document.getElementById('menu-lines');
+
+    const mobileNavigation = window.matchMedia(
+        '(max-width: 1100px)'
+    );
+
     function openNav(value){
 
         links.classList.toggle('opened', value);
@@ -877,6 +1168,18 @@
         toggle.setAttribute(
             'aria-expanded',
             String(value)
+        );
+
+        toggle.setAttribute(
+            'aria-label',
+            value ? 'Cerrar menú' : 'Abrir menú'
+        );
+
+        menuLines.setAttribute(
+            'd',
+            value
+                ? 'M6 6l12 12M18 6L6 18'
+                : 'M4 6h16M4 12h16M4 18h16'
         );
 
     }
@@ -889,13 +1192,44 @@
 
     };
 
-    links.onclick = () => openNav(false);
+    links.onclick = event => {
 
-    document.addEventListener('keydown', e => {
-
-        if(e.key === 'Escape'){
+        if(event.target.closest('a')){
             openNav(false);
         }
+
+    };
+
+    document.addEventListener('click', event => {
+
+        if(!links.classList.contains('opened')){
+            return;
+        }
+
+        if(
+            !links.contains(event.target) &&
+            !toggle.contains(event.target)
+        ){
+            openNav(false);
+        }
+
+    });
+
+    document.addEventListener('keydown', event => {
+
+        if(
+            event.key === 'Escape' &&
+            links.classList.contains('opened')
+        ){
+            openNav(false);
+            toggle.focus();
+        }
+
+    });
+
+    mobileNavigation.addEventListener('change', () => {
+
+        openNav(false);
 
     });
 
@@ -1043,7 +1377,7 @@
 
         <div class="foot-base">
 
-            <span>© 2026 Mishel Velez</span>
+            <span>© 2027 Mishel Velez</span>
 
             <span>
 
@@ -1100,7 +1434,7 @@
 <script src="app.js?v=12"></script>
 
 <!-- =========================================
-     IDENTIFICACIÓN INICIAL DEL BOTÓN DE REGISTRO
+     CONFIGURACIÓN INICIAL DE ACCESO Y REGISTRO
 ========================================= -->
 
 <script>
@@ -1109,7 +1443,7 @@
 
         'use strict';
 
-        function configureAccountButton(){
+        function configureAccountButtons(){
 
             const nav = document.getElementById('nav');
 
@@ -1120,6 +1454,23 @@
             const buttons = nav.querySelectorAll(
                 'button, a, input[type="submit"], input[type="button"]'
             );
+
+            const registerLabels = new Set([
+                'crear cuenta',
+                'crear una cuenta',
+                'registrarse',
+                'sign up',
+                'create account'
+            ]);
+
+            const loginLabels = new Set([
+                'iniciar sesión',
+                'iniciar sesion',
+                'acceder',
+                'login',
+                'log in',
+                'sign in'
+            ]);
 
             for(const button of buttons){
 
@@ -1132,16 +1483,16 @@
                 .toLowerCase()
                 .replace(/\s+/g, ' ');
 
-                if(
-                    label === 'crear cuenta' ||
-                    label === 'crear una cuenta' ||
-                    label === 'registrarse' ||
-                    label === 'sign up' ||
-                    label === 'create account'
-                ){
+                if(registerLabels.has(label)){
 
                     button.classList.add(
                         'brand-green-button'
+                    );
+
+                }else if(loginLabels.has(label)){
+
+                    button.classList.add(
+                        'brand-login'
                     );
 
                 }
@@ -1154,19 +1505,19 @@
 
             document.addEventListener(
                 'DOMContentLoaded',
-                configureAccountButton,
+                configureAccountButtons,
                 {once: true}
             );
 
         }else{
 
-            configureAccountButton();
+            configureAccountButtons();
 
         }
 
         window.addEventListener(
             'load',
-            configureAccountButton,
+            configureAccountButtons,
             {once: true}
         );
 
