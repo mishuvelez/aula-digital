@@ -12,8 +12,8 @@
 const route=new URLSearchParams(location.search).get('vista')==='lanzamientos'?'lanzamientos':({'#cursos':'cursos','#clases':'clases','#servicios':'servicios','#guia':'matriculas'})[location.hash]
 if(route)location.replace(route+'.html')
 </script><section><img class="principal" src="retrato.png" alt="Retrato de Mishel Velez con su portátil y café."><div class="wrap"><small class="eyebrow">ESTRATEGIA · CREATIVIDAD · MARKETING</small><h1>Las grandes marcas no nacen por casualidad. <strong>Se construyen con estrategia.</strong></h1><p class="intro">Transformamos ideas en marcas que conectan, se posicionan y crecen.</p>
-<a class="cta" href="cursos.html">Impulsa tu marca <i data-lucide="arrow-up-right"></i></a>
-<a class="sample" href="servicios.html">Nuestros servicios</a><div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div></section></div>
+<a class="cta" href="cursos.html">Explorar cursos <i data-lucide="arrow-up-right"></i></a>
+<button type="button" data-action="demo" class="sample"><i data-lucide="circle-play"></i> Ver clase de prueba</button><div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div></section></div>
 <main class="home"><div id="clases">
 <div class="row"><h2>Clases gratuitas</h2><div class="arrows"><a class="allclips" href="clases.html">Ver todas ↗</a><button aria-label="Anterior" onclick="slide(-1)">←</button><button aria-label="Siguiente" onclick="slide(1)">→</button></div></div>
 <div id="clips" aria-label="Clases de prueba">
