@@ -1,0 +1,44 @@
+name: Verificar y publicar el aula
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verificar archivos y preparar sitio
+        run: |
+          set -eu
+          node --check app.js
+          for page in index clases curso cursos lanzamientos matriculas servicios; do
+            test -s "$page.html"
+          done
+          test -s estilo.css
+          mkdir public
+          for file in *.html *.css *.js *.woff2 *.jpg *.png *.mp4 *.svg *.txt *.md; do
+            if test -f "$file"; then cp "$file" public/; fi
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  publicar:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: validar
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
