@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><title>Inicio · Mishel Velez</title>
-<link rel="stylesheet" href="plyr.css"><script defer src="plyr.js"></script><link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css?v=12"><script src="lucide.min.js"></script><style>
+<link rel="stylesheet" href="plyr.css"><script defer src="plyr.js"></script><link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css?v=14"><script src="lucide.min.js"></script><style>
 #inicio header{display:flex;flex-wrap:nowrap;width:var(--width);gap:clamp(8px,2vw,30px);padding-block:20px}
 #inicio .logo{margin-right:auto;white-space:nowrap}
 .primary-links{display:flex;align-items:center;gap:clamp(9px,2vw,30px);font-size:14px;font-weight:600}
@@ -15,7 +15,7 @@
 #inicio .wrap{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:0;margin:0}
 #inicio .wrap h1{font-size:clamp(28px,4.4vw,68px);overflow-wrap:normal}
 #inicio .wrap .sample{margin:12px 0 0}
-#inicio #pausa{inset:auto auto 12px 45%;width:30px;height:30px}
+
 #inicio .facts{display:flex;position:relative;justify-content:center;gap:clamp(18px,6vw,86px);margin:0;padding:22px 3%;background:#0c0c0e;border-block:1px solid #282828}
 @media(max-width:760px){
  #inicio .logo{font-size:clamp(16px,4.7vw,26px)}
@@ -35,11 +35,15 @@
  #inicio .facts svg{width:14px}
  #inicio #pausa{inset:auto 0 12px auto}
 }
+#inicio .eyebrow:before,.links a[aria-current=page]:after{content:none}
+#inicio .wrap h1{font-size:clamp(27px,4.05vw,61px);font-weight:600;line-height:1.27;letter-spacing:-.033em;margin:22px 0 30px}
+#inicio .wrap h1 span{display:block;text-wrap:balance}
+@media(max-width:760px){#inicio .wrap h1{font-size:clamp(22px,5.2vw,38px);margin:16px 0 22px;line-height:1.22}}
 </style><body data-page="index"><div class="top" id="inicio"><header><a class="logo" aria-current="page" href="index.html">Mishel Velez</a><div class="primary-links"><a aria-current="page" href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="cursos.html">Cursos</a></div><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a href="clases.html">Clases gratis</a><a class="launch" href="lanzamientos.html">Próximos lanzamientos</a><a href="matriculas.html">Matrículas</a><nav id="nav"></nav></div></header>
 <script>
 const route=new URLSearchParams(location.search).get('vista')==='lanzamientos'?'lanzamientos':({'#cursos':'cursos','#clases':'clases','#servicios':'servicios','#guia':'matriculas'})[location.hash]
 if(route)location.replace(route+'.html')
-</script><section><video id="ambiente" loop muted playsinline aria-hidden="true" preload="none" src="luz.mp4"></video><button id="pausa" aria-label="Pausar animación" hidden>Ⅱ</button><img class="principal" src="retrato.png" alt="Retrato de Mishel Velez con su portátil y café."><div class="wrap"><small class="eyebrow">Academia de marketing y datos</small><h1>Crea contenido.<br>Lanza campañas.<br><strong style="font:inherit;font-weight:800">Mide <mark>resultados.</mark></strong></h1>
+</script><section><img class="principal" src="retrato.png" alt="Retrato de Mishel Velez con su portátil y café."><div class="wrap"><small class="eyebrow">Academia de marketing y datos</small><h1><span>Crea contenido.</span> <span>Lanza campañas.</span> <span>Mide resultados.</span></h1>
 <a class="cta" href="cursos.html">Explorar cursos <i data-lucide="arrow-up-right"></i></a>
 <button type="button" data-action="demo" class="sample"><i data-lucide="circle-play"></i> Ver clase de prueba</button></div></section><div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div>
 <main class="home"><div id="clases">
@@ -90,6 +94,8 @@ photos.forEach((img,index)=>img.parentElement.onclick=async()=>{
 <dialog id="modal"><button id="close" aria-label="Cerrar">×</button><div id="panel"></div><p role="alert" id="message"></p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="app.js?v=12"></script></body></html>
+
+
 
 
 
