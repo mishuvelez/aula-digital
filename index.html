@@ -24,7 +24,22 @@
 
     <style>
 
-        /* Tipografía general */
+        /* =========================================
+           IDENTIDAD CROMÁTICA
+        ========================================= */
+
+        body[data-page="index"] {
+            --brand-primary: #36423A;
+            --brand-hover: #45564B;
+            --brand-active: #29332C;
+            --brand-light: #A9B8AD;
+            --brand-rgb: 54, 66, 58;
+            --plyr-color-main: #36423A;
+        }
+
+        /* =========================================
+           TIPOGRAFÍA GENERAL
+        ========================================= */
 
         body[data-page="index"],
         body[data-page="index"] button,
@@ -39,7 +54,9 @@
             font-family: 'Montserrat', sans-serif;
         }
 
-        /* Título principal */
+        /* =========================================
+           TÍTULO PRINCIPAL
+        ========================================= */
 
         body[data-page="index"] .top .wrap h1 {
             font-family: 'Montserrat', sans-serif;
@@ -62,7 +79,9 @@
             letter-spacing: inherit;
         }
 
-        /* Encabezado superior */
+        /* =========================================
+           ENCABEZADO SUPERIOR
+        ========================================= */
 
         body[data-page="index"] .top .wrap .eyebrow {
             font-family: 'Montserrat', sans-serif;
@@ -72,7 +91,15 @@
             line-height: 1.5;
         }
 
-        /* Descripción principal */
+        body[data-page="index"] .top .wrap .eyebrow::before,
+        body[data-page="index"] .top .wrap .eyebrow::after {
+            background-color: var(--brand-primary);
+            border-color: var(--brand-primary);
+        }
+
+        /* =========================================
+           DESCRIPCIÓN PRINCIPAL
+        ========================================= */
 
         body[data-page="index"] .top .wrap .hero-description {
             font-family: 'Montserrat', sans-serif;
@@ -86,7 +113,9 @@
             color: rgba(255, 255, 255, 0.85);
         }
 
-        /* Botones principales */
+        /* =========================================
+           BOTONES PRINCIPALES
+        ========================================= */
 
         body[data-page="index"] .top .wrap .cta,
         body[data-page="index"] .top .wrap .sample {
@@ -95,7 +124,64 @@
             font-weight: 600;
         }
 
-        /* Características de los cursos */
+        body[data-page="index"] .cta {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #FFFFFF;
+            transition:
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        body[data-page="index"] .cta:hover {
+            background: var(--brand-hover);
+            border-color: var(--brand-hover);
+            color: #FFFFFF;
+            box-shadow: 0 8px 24px rgba(var(--brand-rgb), 0.30);
+            transform: translateY(-2px);
+        }
+
+        body[data-page="index"] .cta:active {
+            background: var(--brand-active);
+            border-color: var(--brand-active);
+            transform: translateY(0);
+        }
+
+        body[data-page="index"] .sample:hover {
+            background: rgba(var(--brand-rgb), 0.25);
+            border-color: var(--brand-light);
+            color: #FFFFFF;
+        }
+
+        /* =========================================
+           MENÚ DE NAVEGACIÓN
+        ========================================= */
+
+        body[data-page="index"] header .links a.launch {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #FFFFFF;
+        }
+
+        body[data-page="index"] header .links a.launch:hover {
+            background: var(--brand-hover);
+            border-color: var(--brand-hover);
+            color: #FFFFFF;
+        }
+
+        body[data-page="index"] header .links a:not(.launch):hover {
+            color: var(--brand-light);
+        }
+
+        body[data-page="index"] header .links a[aria-current="page"]::after {
+            background-color: var(--brand-primary);
+        }
+
+        /* =========================================
+           CARACTERÍSTICAS DE LOS CURSOS
+        ========================================= */
 
         body[data-page="index"] .top .wrap .facts span {
             font-family: 'Montserrat', sans-serif;
@@ -103,7 +189,72 @@
             font-weight: 400;
         }
 
-        /* Pantallas intermedias */
+        /* =========================================
+           ELEMENTOS DESTACADOS
+        ========================================= */
+
+        body[data-page="index"] mark {
+            background-color: transparent;
+            color: var(--brand-light);
+        }
+
+        body[data-page="index"] .home .allclips {
+            color: var(--brand-primary);
+        }
+
+        body[data-page="index"] .home .allclips:hover {
+            color: var(--brand-hover);
+        }
+
+        body[data-page="index"] .home .arrows button:hover {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #FFFFFF;
+        }
+
+        body[data-page="index"] .home .clip:hover {
+            border-color: var(--brand-primary);
+        }
+
+        body[data-page="index"] .home .clip:hover > svg {
+            color: var(--brand-light);
+        }
+
+        /* =========================================
+           PIE DE PÁGINA
+        ========================================= */
+
+        body[data-page="index"] .site-footer .foot-up {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #FFFFFF;
+        }
+
+        body[data-page="index"] .site-footer .foot-up:hover {
+            background: var(--brand-hover);
+            border-color: var(--brand-hover);
+        }
+
+        body[data-page="index"] .site-footer .foot-links a:hover {
+            color: var(--brand-light);
+        }
+
+        /* =========================================
+           ACCESIBILIDAD
+        ========================================= */
+
+        body[data-page="index"] a:focus-visible,
+        body[data-page="index"] button:focus-visible,
+        body[data-page="index"] input:focus-visible,
+        body[data-page="index"] select:focus-visible,
+        body[data-page="index"] textarea:focus-visible {
+            outline: 2px solid var(--brand-light);
+            outline-offset: 4px;
+        }
+
+        /* =========================================
+           PANTALLAS INTERMEDIAS
+        ========================================= */
 
         @media (max-width: 1200px) {
 
@@ -119,7 +270,9 @@
 
         }
 
-        /* Dispositivos móviles */
+        /* =========================================
+           DISPOSITIVOS MÓVILES
+        ========================================= */
 
         @media (max-width: 768px) {
 
@@ -164,6 +317,23 @@
 
             body[data-page="index"] .top .wrap .hero-description {
                 font-size: 13px;
+            }
+
+        }
+
+        /* =========================================
+           MOVIMIENTO REDUCIDO
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            body[data-page="index"] .cta,
+            body[data-page="index"] .sample {
+                transition: none;
+            }
+
+            body[data-page="index"] .cta:hover {
+                transform: none;
             }
 
         }
