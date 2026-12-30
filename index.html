@@ -2,16 +2,23 @@
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><title>Inicio · Mishel Velez</title>
 <link rel="stylesheet" href="plyr.css"><script defer src="plyr.js"></script><link rel="stylesheet" href="photoswipe.css"><link rel="stylesheet" href="estilo.css?v=15"><script src="lucide.min.js"></script><style>
-.wrap h1{max-width:19ch;font-size:clamp(31px,3.7vw,54px);line-height:1.13;letter-spacing:-.037em;margin:17px 0}
-.intro{max-width:42ch;margin:0 0 24px;color:#ddd;font-size:clamp(15px,1.32vw,19px)}
-.wrap .sample{font-size:14px;font-weight:600;border-radius:32px}
-@media(max-width:760px){.wrap h1{font-size:7.3vw}.wrap .sample{font-size:13px}.intro{font-size:15px}}
+.wrap h1{max-width:52%}
+.intro{max-width:min(46%,42ch);margin:0 0 24px;color:#ddd}
+@media(min-width:600px) and (max-width:760px){
+.top section{display:flex;min-height:520px;margin:0;flex-direction:row}
+.top .principal{position:absolute;inset:0;height:100%;object-position:61% top;mask-image:none}
+.top .wrap{margin:0 auto;padding:35px 0}
+.wrap h1{font-size:4.45vw}
+.wrap .intro{font-size:14px}
+.wrap .facts{gap:12px;font-size:11px}
+}
+@media(max-width:599px){.wrap h1,.wrap .intro{max-width:100%}}
 </style>
 <body data-page="index"><div class="top" id="inicio"><header><a class="logo" aria-current="page" href="index.html">Mishel Velez</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i data-lucide="menu"></i></button><div class="links" id="links"><a aria-current="page" href="index.html">Inicio</a><a href="clases.html">Clases gratis</a><a href="cursos.html">Cursos</a><a class="launch" href="lanzamientos.html">Próximos lanzamientos</a><a href="servicios.html">Servicios</a><a href="matriculas.html">Matrículas</a></div><nav id="nav"></nav></header>
 <script>
 const route=new URLSearchParams(location.search).get('vista')==='lanzamientos'?'lanzamientos':({'#cursos':'cursos','#clases':'clases','#servicios':'servicios','#guia':'matriculas'})[location.hash]
 if(route)location.replace(route+'.html')
-</script><section><img class="principal" src="retrato.png" alt="Retrato de Mishel Velez con su portátil y café."><div class="wrap"><small class="eyebrow">ESTRATEGIA · CREATIVIDAD · MARKETING</small><h1>Las grandes marcas no nacen por casualidad. <strong>Se construyen con estrategia.</strong></h1><p class="intro">Transformamos ideas en marcas que conectan, se posicionan y crecen.</p>
+</script><section><img class="principal" src="retrato.png" alt="Retrato de Mishel Velez con su portátil y café."><div class="wrap"><small class="eyebrow">ESTRATEGIA · CREATIVIDAD · MARKETING</small><h1>Las grandes marcas no nacen por casualidad. <strong style="font:inherit;font-weight:800">Se construyen con <mark>estrategia.</mark></strong></h1><p class="intro">Transformamos ideas en marcas que conectan, se posicionan y crecen.</p>
 <a class="cta" href="cursos.html">Explorar cursos <i data-lucide="arrow-up-right"></i></a>
 <button type="button" data-action="demo" class="sample"><i data-lucide="circle-play"></i> Ver clase de prueba</button><div class="facts"><span><i data-lucide="circle-play"></i> Clases grabadas</span><span><i data-lucide="notebook-text"></i> Resúmenes</span><span><i data-lucide="clock-3"></i> A tu ritmo</span></div></div></section></div>
 <main class="home"><div id="clases">
