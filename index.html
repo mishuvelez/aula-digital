@@ -5,7 +5,7 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#36423A">
 
     <title>Inicio · Mishel Velez</title>
 
@@ -37,12 +37,6 @@
             --brand-white: #FFFFFF;
             --brand-rgb: 54, 66, 58;
 
-            --background-main: #000000;
-            --background-soft: #151716;
-            --text-main: #FFFFFF;
-            --text-secondary: #D1D1D1;
-            --border-color: rgba(255, 255, 255, 0.18);
-
             --whatsapp-green: #25D366;
             --whatsapp-hover: #1EBE5D;
 
@@ -51,26 +45,10 @@
         }
 
         /* =========================================
-           CONFIGURACIÓN GENERAL
+           TIPOGRAFÍA GENERAL
         ========================================= */
 
-        html {
-            scroll-behavior: smooth;
-            background: var(--background-main);
-        }
-
-        body[data-page="index"] {
-            margin: 0;
-            background: var(--background-main);
-            color: var(--text-main);
-            font-family: var(--font-main);
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
+        body[data-page="index"],
         body[data-page="index"] button,
         body[data-page="index"] input,
         body[data-page="index"] select,
@@ -85,57 +63,30 @@
             font-family: var(--font-main);
         }
 
-        body[data-page="index"] h1,
-        body[data-page="index"] h2,
-        body[data-page="index"] h3 {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        body[data-page="index"] .top {
-            background: var(--background-main);
-            color: var(--text-main);
-        }
-
-        /* =========================================
-           LOGOTIPO
-        ========================================= */
-
         body[data-page="index"] .logo {
             display: inline-flex;
             align-items: center;
-            justify-content: flex-start;
             text-decoration: none;
-            background: transparent;
             border: none;
             box-shadow: none;
-            padding: 0;
-            flex-shrink: 0;
         }
-
         body[data-page="index"] .logo::before,
         body[data-page="index"] .logo::after {
             content: none !important;
             display: none !important;
         }
-
         body[data-page="index"] .logo img {
             display: block;
             max-width: 100%;
             height: auto;
             object-fit: contain;
-            object-position: left center;
-            filter: none;
         }
-
-        body[data-page="index"] header .logo img {
-            width: 180px;
-            max-height: 65px;
-        }
-
-        body[data-page="index"] .site-footer .logo img {
-            width: 150px;
-        }
+        body[data-page="index"] header .logo img { width: 180px; max-height: 65px; }
+        body[data-page="index"] .site-footer .logo img { width: 150px; }
+        body[data-page="index"] .home h2 { font-size: 24px; font-weight: 600; }
+        body[data-page="index"] .site-footer .foot-links h2 { font-size: 14px; font-weight: 600; }
+        body[data-page="index"] .site-footer .foot-base { font-size: 13px; flex-wrap: wrap; }
+        body[data-page="index"] .home .route small { color: var(--brand-white) !important; }
 
         /* =========================================
            ENCABEZADO Y NAVEGACIÓN
@@ -144,9 +95,6 @@
         body[data-page="index"] header {
             position: relative;
             z-index: 100;
-            background: var(--background-main);
-            border: none;
-            box-shadow: none;
         }
 
         body[data-page="index"] header .links {
@@ -213,7 +161,6 @@
         body[data-page="index"] header #nav input {
             color: var(--brand-white) !important;
             font-family: var(--font-main);
-            font-size: 14px;
             font-weight: 600;
         }
 
@@ -266,7 +213,6 @@
             background-image: none !important;
             border-color: var(--brand-primary) !important;
             color: var(--brand-white) !important;
-            font-size: 14px;
             font-weight: 600;
             transition:
                 background-color 180ms ease,
@@ -324,7 +270,7 @@
             margin: 0;
             background: transparent;
             color: var(--brand-white);
-            border: 1px solid var(--border-color);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             border-radius: 50%;
             cursor: pointer;
             box-shadow: none;
@@ -348,37 +294,10 @@
         }
 
         /* =========================================
-           SECCIÓN PRINCIPAL
+           ANIMACIÓN DE FONDO
         ========================================= */
 
-        body[data-page="index"] .top section {
-            position: relative;
-            isolation: isolate;
-            background: #000000;
-            color: var(--brand-white);
-            overflow: hidden;
-        }
-
-        body[data-page="index"] .top .principal {
-            object-fit: contain;
-            object-position: right bottom;
-        }
-
-        body[data-page="index"] .top .wrap {
-            position: relative;
-            color: var(--brand-white);
-        }
-
-        /* =========================================
-           ANIMACIÓN AMBIENTAL ORIGINAL
-        ========================================= */
-
-        body[data-page="index"] #ambiente {
-            display: block;
-            pointer-events: none;
-        }
-
-        body[data-page="index"] #pausa {
+        #pausa {
             display: none !important;
         }
 
@@ -389,9 +308,9 @@
         body[data-page="index"] .eyebrow {
             font-size: 12px;
             font-weight: 600;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.18em;
             line-height: 1.5;
-            color: var(--brand-white) !important;
+            color: var(--brand-white);
             padding-left: 0;
             gap: 0;
             text-indent: 0;
@@ -411,11 +330,11 @@
         body[data-page="index"] .top .wrap h1 {
             font-size: 36px;
             font-weight: 600;
-            line-height: 1.25;
-            letter-spacing: -0.025em;
+            line-height: 1.18;
+            letter-spacing: -0.035em;
             max-width: 650px;
-            margin-top: 24px;
-            margin-bottom: 22px;
+            margin-top: 26px;
+            margin-bottom: 24px;
             white-space: normal;
             overflow-wrap: break-word;
             color: var(--brand-white);
@@ -438,10 +357,10 @@
             font-size: 16px;
             font-weight: 400;
             line-height: 1.75;
-            letter-spacing: 0;
+            letter-spacing: -0.015em;
             max-width: 530px;
             margin: 0 0 28px;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.85);
         }
 
         /* =========================================
@@ -450,23 +369,11 @@
 
         body[data-page="index"] .top .wrap .cta,
         body[data-page="index"] .top .wrap .sample {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            min-height: 48px;
-            padding: 13px 24px;
             font-size: 14px;
             font-weight: 600;
-            line-height: 1.4;
-            border-radius: 50px;
-            box-sizing: border-box;
-            text-decoration: none;
         }
 
         body[data-page="index"] .sample {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.35);
             color: var(--brand-white);
             transition:
                 background-color 180ms ease,
@@ -474,89 +381,30 @@
         }
 
         body[data-page="index"] .sample:hover {
-            background: var(--brand-primary);
-            border-color: var(--brand-primary);
+            background: rgba(var(--brand-rgb), 0.25);
+            border-color: var(--brand-light);
             color: var(--brand-white);
-        }
-
-        body[data-page="index"] .sample svg,
-        body[data-page="index"] .cta svg {
-            width: 19px;
-            height: 19px;
-            flex-shrink: 0;
-            stroke: currentColor;
         }
 
         /* =========================================
            CARACTERÍSTICAS DE LOS CURSOS
         ========================================= */
 
-        body[data-page="index"] .top .wrap .facts {
-            color: var(--text-secondary);
-        }
-
         body[data-page="index"] .top .wrap .facts span {
             font-size: 14px;
             font-weight: 400;
-            line-height: 1.5;
-            color: var(--text-secondary);
-        }
-
-        body[data-page="index"] .top .wrap .facts svg {
-            color: var(--text-secondary);
-            stroke: currentColor;
-            width: 20px;
-            height: 20px;
         }
 
         /* =========================================
-           CONTENIDO PRINCIPAL
+           ELEMENTOS DESTACADOS
         ========================================= */
-
-        body[data-page="index"] .home {
-            background: var(--background-main);
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] .home h2 {
-            font-size: 26px;
-            font-weight: 600;
-            line-height: 1.35;
-            letter-spacing: -0.02em;
-            color: var(--brand-white);
-        }
 
         body[data-page="index"] mark {
             background: transparent;
             color: var(--brand-white);
         }
 
-        body[data-page="index"] .home .route {
-            background: var(--background-main);
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] .home .route small,
-        body[data-page="index"] .home .route small svg {
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            color: var(--brand-white) !important;
-        }
-
-        body[data-page="index"] .home .route h2 {
-            color: var(--brand-white) !important;
-        }
-
-        body[data-page="index"] .home .route small::before,
-        body[data-page="index"] .home .route small::after {
-            content: none !important;
-            display: none !important;
-        }
-
         body[data-page="index"] .home .allclips {
-            font-size: 14px;
-            font-weight: 500;
             color: var(--brand-white);
             transition: color 180ms ease;
         }
@@ -565,26 +413,9 @@
             color: var(--brand-light);
         }
 
-        body[data-page="index"] .home .arrows button {
-            background: transparent;
-            border-color: var(--border-color);
-            color: var(--brand-white);
-        }
-
         body[data-page="index"] .home .arrows button:hover {
             background: var(--brand-primary);
             border-color: var(--brand-primary);
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] .home .clip {
-            color: var(--brand-white);
-            border-color: var(--border-color);
-        }
-
-        body[data-page="index"] .home .clip span,
-        body[data-page="index"] .home .clip time,
-        body[data-page="index"] .home .clip svg {
             color: var(--brand-white);
         }
 
@@ -596,98 +427,13 @@
             color: var(--brand-white);
         }
 
-        body[data-page="index"] #paths {
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] #paths a {
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] #paths h2,
-        body[data-page="index"] #paths h3 {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] #paths p,
-        body[data-page="index"] #paths small {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        /* =========================================
-           VENTANAS Y FORMULARIOS
-        ========================================= */
-
-        body[data-page="index"] #modal {
-            background: var(--background-soft);
-            color: var(--brand-white);
-            border: 1px solid var(--border-color);
-        }
-
-        body[data-page="index"] #modal::backdrop {
-            background: rgba(0, 0, 0, 0.75);
-        }
-
-        body[data-page="index"] #modal h2,
-        body[data-page="index"] #modal h3 {
-            color: var(--brand-white);
-            font-weight: 600;
-        }
-
-        body[data-page="index"] #modal label,
-        body[data-page="index"] #modal p,
-        body[data-page="index"] #modal a {
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] #modal input,
-        body[data-page="index"] #modal select,
-        body[data-page="index"] #modal textarea {
-            background: #202421;
-            color: var(--brand-white);
-            border: 1px solid var(--border-color);
-            font-size: 14px;
-        }
-
-        body[data-page="index"] #modal input::placeholder,
-        body[data-page="index"] #modal textarea::placeholder {
-            color: #A9B8AD;
-        }
-
-        body[data-page="index"] #close {
-            color: var(--brand-white);
-        }
-
         /* =========================================
            PIE DE PÁGINA
         ========================================= */
 
-        body[data-page="index"] .site-footer {
-            background: #151515;
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] .site-footer .foot-brand p,
-        body[data-page="index"] .site-footer .foot-links a {
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
-
-        body[data-page="index"] .site-footer .foot-links h2 {
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.5;
-            color: var(--brand-white);
-        }
-
         body[data-page="index"] .site-footer .foot-up {
             background: var(--brand-primary);
-            border: 1px solid var(--brand-primary);
+            border-color: var(--brand-primary);
             color: var(--brand-white);
             transition: background-color 180ms ease;
         }
@@ -698,26 +444,7 @@
         }
 
         body[data-page="index"] .site-footer .foot-links a:hover {
-            color: var(--brand-white);
-        }
-
-        body[data-page="index"] .site-footer .foot-base {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-size: 12px;
-            font-weight: 400;
-            line-height: 1.6;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border-color);
-        }
-
-        body[data-page="index"] .site-footer .foot-base span {
-            color: var(--text-secondary);
-            font-size: inherit;
-            font-weight: inherit;
+            color: var(--brand-light);
         }
 
         /* =========================================
@@ -731,8 +458,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             padding: 0;
             margin: 0;
             background: var(--whatsapp-green);
@@ -740,7 +467,7 @@
             border: none;
             border-radius: 50%;
             text-decoration: none;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24);
             z-index: 9999;
             transition:
                 background-color 180ms ease,
@@ -749,8 +476,8 @@
 
         body[data-page="index"] .whatsapp-contact svg {
             display: block;
-            width: 25px;
-            height: 25px;
+            width: 26px;
+            height: 26px;
             flex-shrink: 0;
             fill: var(--brand-white);
         }
@@ -766,7 +493,7 @@
 
         body[data-page="index"] .whatsapp-tooltip {
             position: absolute;
-            right: 60px;
+            right: 62px;
             top: 50%;
             transform: translateY(-50%);
             padding: 11px 16px;
@@ -808,19 +535,16 @@
         ========================================= */
 
         @media (max-width: 1200px) {
-
-            body[data-page="index"] header .logo img {
-                width: 150px;
-            }
+            body[data-page="index"] header .logo img { width: 150px; }
 
             body[data-page="index"] .top .wrap h1 {
-                font-size: 34px;
+                font-size: 36px;
                 max-width: 52%;
             }
 
             body[data-page="index"] .top .wrap .hero-description {
                 max-width: 48%;
-                font-size: 15px;
+                font-size: 16px;
             }
 
             body[data-page="index"] header .links a {
@@ -859,8 +583,7 @@
             body[data-page="index"] header > .logo {
                 grid-area: logo;
                 justify-self: start;
-                min-width: 0;
-                max-width: 100%;
+                white-space: nowrap;
             }
 
             body[data-page="index"] header #nav {
@@ -900,8 +623,8 @@
                 box-sizing: border-box;
                 overflow-y: auto;
                 background: #151916;
-                border: 1px solid var(--border-color);
-                border-radius: 14px;
+                border: 1px solid rgba(169, 184, 173, 0.18);
+                border-radius: 16px;
                 box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
                 opacity: 0;
                 visibility: hidden;
@@ -938,18 +661,16 @@
                 border-radius: 8px;
                 white-space: normal;
                 background: transparent;
-                color: var(--brand-white);
             }
 
             body[data-page="index"] header .links a:hover {
-                background: rgba(var(--brand-rgb), 0.35);
-                color: var(--brand-white);
+                color: var(--brand-light);
             }
 
             body[data-page="index"] header .links a[aria-current="page"] {
                 color: var(--brand-light) !important;
                 font-weight: 600;
-                background: rgba(var(--brand-rgb), 0.45);
+                background: rgba(var(--brand-rgb), 0.35);
             }
 
         }
@@ -959,6 +680,9 @@
         ========================================= */
 
         @media (max-width: 768px) {
+            body[data-page="index"] header .logo img { width: 115px; max-height: 44px; }
+            body[data-page="index"] .site-footer .logo img { width: 130px; }
+            body[data-page="index"] .home h2 { font-size: 22px; }
 
             body[data-page="index"] header {
                 min-height: 66px;
@@ -966,13 +690,9 @@
                 column-gap: 10px;
             }
 
-            body[data-page="index"] header .logo img {
-                width: 115px;
-                max-height: 44px;
-            }
-
-            body[data-page="index"] .site-footer .logo img {
-                width: 130px;
+            body[data-page="index"] header > .logo {
+                min-width: 0;
+                max-width: 100%;
             }
 
             body[data-page="index"] header #nav {
@@ -982,7 +702,7 @@
             body[data-page="index"] header #nav a,
             body[data-page="index"] header #nav button,
             body[data-page="index"] header #nav input {
-                font-size: 10px;
+                font-size: 9px;
                 line-height: 1.3;
                 white-space: nowrap;
             }
@@ -1022,8 +742,7 @@
 
             body[data-page="index"] .top .wrap h1 {
                 font-size: 28px;
-                font-weight: 600;
-                line-height: 1.3;
+                line-height: 1.2;
                 max-width: 100%;
                 margin-top: 20px;
                 margin-bottom: 18px;
@@ -1031,12 +750,12 @@
 
             body[data-page="index"] .eyebrow {
                 font-size: 11px;
-                letter-spacing: 0.1em;
+                letter-spacing: 0.12em;
             }
 
             body[data-page="index"] .top .wrap .hero-description {
                 font-size: 14px;
-                line-height: 1.7;
+                line-height: 1.65;
                 max-width: 100%;
                 margin-bottom: 24px;
             }
@@ -1044,44 +763,15 @@
             body[data-page="index"] .top .wrap .cta,
             body[data-page="index"] .top .wrap .sample {
                 font-size: 13px;
-                min-height: 46px;
-                padding: 12px 18px;
-                margin-bottom: 10px;
-            }
-
-            body[data-page="index"] .top .wrap .facts {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px 18px;
-                margin-top: 18px;
             }
 
             body[data-page="index"] .top .wrap .facts span {
                 font-size: 13px;
             }
 
-            body[data-page="index"] .home h2 {
-                font-size: 22px;
-            }
-
-            body[data-page="index"] .home .route small {
-                font-size: 11px;
-            }
-
-            body[data-page="index"] .home .allclips {
-                font-size: 13px;
-            }
-
-            body[data-page="index"] .site-footer .foot-base {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-                font-size: 12px;
-            }
-
             body[data-page="index"] .whatsapp-contact {
-                width: 44px;
-                height: 44px;
+                width: 46px;
+                height: 46px;
                 right: 18px;
                 bottom: calc(
                     18px + env(safe-area-inset-bottom, 0px)
@@ -1089,8 +779,8 @@
             }
 
             body[data-page="index"] .whatsapp-contact svg {
-                width: 23px;
-                height: 23px;
+                width: 24px;
+                height: 24px;
             }
 
             body[data-page="index"] .whatsapp-tooltip {
@@ -1121,7 +811,7 @@
 
             body[data-page="index"] header #nav a,
             body[data-page="index"] header #nav button {
-                font-size: 9px;
+                font-size: 8px;
             }
 
             body[data-page="index"] header #nav .brand-green-button {
@@ -1140,16 +830,11 @@
             }
 
             body[data-page="index"] .top .wrap h1 {
-                font-size: 26px;
+                font-size: 28px;
             }
 
             body[data-page="index"] .top .wrap .hero-description {
                 font-size: 14px;
-            }
-
-            body[data-page="index"] .top .wrap .cta,
-            body[data-page="index"] .top .wrap .sample {
-                width: 100%;
             }
 
         }
@@ -1159,10 +844,6 @@
         ========================================= */
 
         @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
-            }
 
             body[data-page="index"] header .links,
             body[data-page="index"] header .links a,
@@ -1200,11 +881,7 @@
             aria-current="page"
             href="index.html">
 
-            <img
-                src="logo.png"
-                alt="Mishel Velez"
-                width="180"
-                decoding="async">
+            <img src="logo.png" alt="Mishel Velez" width="180" decoding="async">
 
         </a>
 
@@ -1277,7 +954,7 @@
                     '#guia': 'matriculas'
                 })[location.hash];
 
-        if (route) {
+        if(route){
             location.replace(route + '.html');
         }
 
@@ -1297,7 +974,6 @@
 
         <button
             id="pausa"
-            type="button"
             aria-label="Pausar animación"
             hidden>
             Ⅱ
@@ -1307,8 +983,7 @@
             class="principal"
             src="retrato.png"
             alt="Retrato de Mishel Velez con su portátil y café."
-            fetchpriority="high"
-            decoding="async">
+            fetchpriority="high">
 
         <div class="wrap">
 
@@ -1317,13 +992,20 @@
             </small>
 
             <h1>
+
                 Las grandes marcas no nacen por casualidad.
-                Se construyen con estrategia.
+
+                <strong>
+                    Se construyen con estrategia.
+                </strong>
+
             </h1>
 
             <p class="hero-description">
+
                 Transformamos ideas en marcas que conectan,
                 se posicionan y crecen.
+
             </p>
 
             <a class="cta" href="cursos.html">
@@ -1394,14 +1076,12 @@
                 </a>
 
                 <button
-                    type="button"
                     aria-label="Anterior"
                     onclick="slide(-1)">
                     ←
                 </button>
 
                 <button
-                    type="button"
                     aria-label="Siguiente"
                     onclick="slide(1)">
                     →
@@ -1413,10 +1093,7 @@
 
         <div id="clips" aria-label="Clases de prueba">
 
-            <button
-                type="button"
-                class="clip one"
-                data-action="demo 1">
+            <button class="clip one" data-action="demo 1">
 
                 <i data-lucide="play"></i>
 
@@ -1426,10 +1103,7 @@
 
             </button>
 
-            <button
-                type="button"
-                class="clip two"
-                data-action="demo 2">
+            <button class="clip two" data-action="demo 2">
 
                 <i data-lucide="play"></i>
 
@@ -1439,10 +1113,7 @@
 
             </button>
 
-            <button
-                type="button"
-                class="clip three"
-                data-action="demo 3">
+            <button class="clip three" data-action="demo 3">
 
                 <i data-lucide="play"></i>
 
@@ -1458,11 +1129,11 @@
 
     <script>
 
-        function slide(direction) {
+        function slide(direction){
 
             const el = document.getElementById('clips');
 
-            if (!el || !el.children.length) {
+            if(!el || !el.children.length){
                 return;
             }
 
@@ -1472,11 +1143,11 @@
 
             let x = el.scrollLeft + direction * step;
 
-            if (direction > 0 && el.scrollLeft >= edge - 2) {
+            if(direction > 0 && el.scrollLeft >= edge - 2){
                 x = 0;
             }
 
-            if (direction < 0 && el.scrollLeft < 2) {
+            if(direction < 0 && el.scrollLeft < 2){
                 x = edge;
             }
 
@@ -1519,7 +1190,7 @@
         '(max-width: 1100px)'
     );
 
-    function openNav(value) {
+    function openNav(value){
 
         links.classList.toggle('opened', value);
 
@@ -1552,7 +1223,7 @@
 
     links.onclick = event => {
 
-        if (event.target.closest('a')) {
+        if(event.target.closest('a')){
             openNav(false);
         }
 
@@ -1560,14 +1231,14 @@
 
     document.addEventListener('click', event => {
 
-        if (!links.classList.contains('opened')) {
+        if(!links.classList.contains('opened')){
             return;
         }
 
-        if (
+        if(
             !links.contains(event.target) &&
             !toggle.contains(event.target)
-        ) {
+        ){
             openNav(false);
         }
 
@@ -1575,10 +1246,10 @@
 
     document.addEventListener('keydown', event => {
 
-        if (
+        if(
             event.key === 'Escape' &&
             links.classList.contains('opened')
-        ) {
+        ){
             openNav(false);
             toggle.focus();
         }
@@ -1654,14 +1325,7 @@
             <div class="foot-brand">
 
                 <a class="logo" href="index.html">
-
-                    <img
-                        src="logo.png"
-                        alt="Mishel Velez"
-                        width="150"
-                        loading="lazy"
-                        decoding="async">
-
+                    <img src="logo.png" alt="Mishel Velez" width="150" loading="lazy" decoding="async">
                 </a>
 
                 <p>
@@ -1742,9 +1406,7 @@
 
         <div class="foot-base">
 
-            <span>
-                © 2027 Mishel Velez. Todos los derechos reservados.
-            </span>
+            <span>© 2027 Mishel Velez. Todos los derechos reservados.</span>
 
             <span>
 
@@ -1786,10 +1448,7 @@
 
 <dialog id="modal">
 
-    <button
-        id="close"
-        type="button"
-        aria-label="Cerrar">
+    <button id="close" aria-label="Cerrar">
         ×
     </button>
 
@@ -1804,37 +1463,20 @@
 <script src="app.js?v=12"></script>
 
 <!-- =========================================
-     CONFIGURACIÓN DE ACCESO Y REGISTRO
+     CONFIGURACIÓN INICIAL DE ACCESO Y REGISTRO
 ========================================= -->
 
 <script>
 
-    (function () {
+    (function(){
 
         'use strict';
 
-        const registerLabels = new Set([
-            'crear cuenta',
-            'crear una cuenta',
-            'registrarse',
-            'sign up',
-            'create account'
-        ]);
-
-        const loginLabels = new Set([
-            'iniciar sesión',
-            'iniciar sesion',
-            'acceder',
-            'login',
-            'log in',
-            'sign in'
-        ]);
-
-        function configureAccountButtons() {
+        function configureAccountButtons(){
 
             const nav = document.getElementById('nav');
 
-            if (!nav) {
+            if(!nav){
                 return;
             }
 
@@ -1842,7 +1484,24 @@
                 'button, a, input[type="submit"], input[type="button"]'
             );
 
-            for (const button of buttons) {
+            const registerLabels = new Set([
+                'crear cuenta',
+                'crear una cuenta',
+                'registrarse',
+                'sign up',
+                'create account'
+            ]);
+
+            const loginLabels = new Set([
+                'iniciar sesión',
+                'iniciar sesion',
+                'acceder',
+                'login',
+                'log in',
+                'sign in'
+            ]);
+
+            for(const button of buttons){
 
                 const label = (
                     button.textContent ||
@@ -1853,13 +1512,13 @@
                 .toLowerCase()
                 .replace(/\s+/g, ' ');
 
-                if (registerLabels.has(label)) {
+                if(registerLabels.has(label)){
 
                     button.classList.add(
                         'brand-green-button'
                     );
 
-                } else if (loginLabels.has(label)) {
+                }else if(loginLabels.has(label)){
 
                     button.classList.add(
                         'brand-login'
@@ -1871,15 +1530,15 @@
 
         }
 
-        if (document.readyState === 'loading') {
+        if(document.readyState === 'loading'){
 
             document.addEventListener(
                 'DOMContentLoaded',
                 configureAccountButtons,
-                { once: true }
+                {once: true}
             );
 
-        } else {
+        }else{
 
             configureAccountButtons();
 
@@ -1888,113 +1547,8 @@
         window.addEventListener(
             'load',
             configureAccountButtons,
-            { once: true }
+            {once: true}
         );
-
-    })();
-
-</script>
-
-<!-- =========================================
-     REPRODUCCIÓN EFICIENTE DEL FONDO
-========================================= -->
-
-<script>
-
-    (function () {
-
-        'use strict';
-
-        const video = document.getElementById('ambiente');
-
-        if (!video) {
-            return;
-        }
-
-        const reducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        );
-
-        let visible = true;
-
-        video.muted = true;
-
-        function updateVideo() {
-
-            if (
-                reducedMotion.matches ||
-                document.hidden ||
-                !visible
-            ) {
-
-                video.pause();
-
-                return;
-
-            }
-
-            if (video.paused) {
-
-                const playback = video.play();
-
-                if (playback) {
-                    playback.catch(() => {});
-                }
-
-            }
-
-        }
-
-        function initializeVideo() {
-
-            if ('IntersectionObserver' in window) {
-
-                const observer = new IntersectionObserver(
-                    entries => {
-
-                        visible = entries[0].isIntersecting;
-
-                        updateVideo();
-
-                    },
-                    {
-                        threshold: 0.05
-                    }
-                );
-
-                observer.observe(video);
-
-            } else {
-
-                updateVideo();
-
-            }
-
-            document.addEventListener(
-                'visibilitychange',
-                updateVideo
-            );
-
-            reducedMotion.addEventListener(
-                'change',
-                updateVideo
-            );
-
-        }
-
-        if (document.readyState === 'complete') {
-
-            initializeVideo();
-
-        } else {
-
-            window.addEventListener(
-                'load',
-                initializeVideo,
-                { once: true }
-            );
-
-        }
 
     })();
 
