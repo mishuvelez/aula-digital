@@ -64,6 +64,45 @@
         }
 
         /* =========================================
+           LOGOTIPO
+        ========================================= */
+
+        body[data-page="index"] .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        body[data-page="index"] .logo::before,
+        body[data-page="index"] .logo::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        body[data-page="index"] .logo img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        body[data-page="index"] header .logo img {
+            width: 180px;
+            max-height: 65px;
+        }
+
+        body[data-page="index"] .site-footer .logo img {
+            width: 150px;
+        }
+
+        /* =========================================
            ENCABEZADO Y NAVEGACIÓN
         ========================================= */
 
@@ -517,6 +556,10 @@
 
         @media (max-width: 1200px) {
 
+            body[data-page="index"] header .logo img {
+                width: 150px;
+            }
+
             body[data-page="index"] .top .wrap h1 {
                 font-size: clamp(30px, 3.5vw, 44px);
                 max-width: 52%;
@@ -563,7 +606,8 @@
             body[data-page="index"] header > .logo {
                 grid-area: logo;
                 justify-self: start;
-                white-space: nowrap;
+                min-width: 0;
+                max-width: 100%;
             }
 
             body[data-page="index"] header #nav {
@@ -667,10 +711,13 @@
                 column-gap: 10px;
             }
 
-            body[data-page="index"] header > .logo {
-                font-size: clamp(14px, 4vw, 19px);
-                line-height: 1.2;
-                letter-spacing: -0.045em;
+            body[data-page="index"] header .logo img {
+                width: 115px;
+                max-height: 44px;
+            }
+
+            body[data-page="index"] .site-footer .logo img {
+                width: 130px;
             }
 
             body[data-page="index"] header #nav {
@@ -778,8 +825,9 @@
                 column-gap: 6px;
             }
 
-            body[data-page="index"] header > .logo {
-                font-size: 13px;
+            body[data-page="index"] header .logo img {
+                width: 95px;
+                max-height: 38px;
             }
 
             body[data-page="index"] header #nav {
@@ -858,7 +906,11 @@
             aria-current="page"
             href="index.html">
 
-            Mishel Velez
+            <img
+                src="logo.png"
+                alt="Mishel Velez"
+                width="180"
+                decoding="async">
 
         </a>
 
@@ -1302,7 +1354,14 @@
             <div class="foot-brand">
 
                 <a class="logo" href="index.html">
-                    Mishel Velez
+
+                    <img
+                        src="logo.png"
+                        alt="Mishel Velez"
+                        width="150"
+                        loading="lazy"
+                        decoding="async">
+
                 </a>
 
                 <p>
