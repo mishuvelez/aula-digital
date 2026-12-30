@@ -280,3 +280,4 @@ dialog button.active,dialog button:hover{color:white}
 .foot-base{font-size:11px;padding:17px 0}
 }
 
+header .links a[aria-current]::after,.eyebrow::before{content:none!important;display:none!important}
