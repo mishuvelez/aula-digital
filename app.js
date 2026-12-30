@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), modal=$('modal'), panel=$('panel')
-const db=supabase.createClient('https://gngvhpiwenocpvanbxhk.supabase.co','sb_publishable_tH1FYfhCo9BBW1gT4E4CrA_melF64PR')
-let me,courses,orders,filter='Todos'
+const db=window.supabase?.createClient('https://gngvhpiwenocpvanbxhk.supabase.co','sb_publishable_tH1FYfhCo9BBW1gT4E4CrA_melF64PR')
+let me,courses=[],orders=[],filter='Todos'
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(label,action,style='')=>`<button type="button" class="${style}" data-action="${action}">${esc(label)}</button>`
 const field=(name,label,type='text',value='')=>`<label>${label}<input required name="${name}" type="${type}" value="${esc(value)}" ${type==='password'?'minlength="8"':type==='number'?'min=".01" step=".01"':type==='file'?'accept="video/mp4,video/webm"':''}></label>`
@@ -24,10 +24,31 @@ function demo(id=1){
  panel.insertAdjacentHTML('beforeend',btn('Descargar ejercicio ↓','worksheet '+(id||1)))
  const v=$('demoVideo')
  if(window.Plyr)playerDemo=new Plyr(v,{iconUrl:'plyr.svg',storage:{enabled:false},controls:['play-large','play','progress','current-time','duration','fullscreen'],i18n:{play:'Reproducir',pause:'Pausar',enterFullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',seek:'Avanzar',currentTime:'Tiempo actual',duration:'Duración'}})
+ v.addEventListener('error',()=>{
+ if(!panel.contains(v))return
+ const retry=document.createElement('button')
+ retry.textContent='Reintentar reproducción'
+ retry.onclick=()=>{retry.remove();v.load();v.play().catch(()=>{})}
+ v.closest('.plyr')?.after(retry)
+ if(!retry.isConnected)v.after(retry)
+},{once:true})
  v.play().catch(()=>{})
 }
 async function query(p){const {error,data}=await p;if(error)throw error;return data}
+function normalizeSearch(value){
+ return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+}
+function retryLoad(){
+ const target=$('grid')||$('detail')||$('paths')||$('nav')
+ target.replaceChildren()
+ const retry=document.createElement('button')
+ retry.textContent='Reintentar conexión'
+ retry.onclick=()=>location.reload()
+ if(target!==$('nav'))target.append('No se pudo cargar el catálogo. ')
+ target.append(retry)
+}
 async function load(){
+ if(!db)throw Error('Conexión no disponible')
  const {session}=await query(db.auth.getSession())
  me=session?await query(db.from('students').select().eq('id',session.user.id).maybeSingle()):null
  courses=await query(db.from('courses').select().order('id'))
@@ -73,20 +94,20 @@ function render(){
  if($('detail')){
  const id=Number(new URLSearchParams(location.search).get('id'))
  const c=courses.find(x=>x.id===id&&x.published)
- if(!c){$('detail').textContent='Este curso no está disponible.';return}
+ if(!c){$('detail').innerHTML='<p>Este curso no está disponible.</p><a class="cta" href="cursos.html">Ver catálogo</a>';return}
  document.title=c.title+' · Mishel Velez'
  const paid=me?.approved&&orders.some(x=>x.course===id&&x.paid)
- $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${id<=3?btn('Ver clase de prueba','demo '+id,'primary'):''}${paid||c.payment?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>${guide(id)}`
+ $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${id<=3?btn('Ver clase de prueba','demo '+id,'primary'):''}${paid||c.payment?.trim()?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>${guide(id)}`
  return
  }
  if(!$('grid'))return
 
- const all=courses.filter(c=>c.published&&(document.body.dataset.page!=='lanzamientos'||!c.payment.trim()))
+ const all=courses.filter(c=>c.published&&(document.body.dataset.page!=='lanzamientos'||!(c.payment||'').trim()))
  $('filters').innerHTML=['Todos',...new Set(all.map(c=>c.category))].map(x=>btn(x,'filter',filter===x?'active':'')).join('')
- $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&c.title.toLowerCase().includes($('search').value.trim().toLowerCase())).map(c=>`<article><small>${esc(c.category)}</small>${cover(c.id)}<div><h3>${esc(c.title)}</h3>${!c.payment.trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b><a class="cardlink" href="curso.html?id=${c.id}">Ver curso →</a></span></div></article>`).join('')||'No hay cursos para esta búsqueda.'
+ $('grid').innerHTML=all.filter(c=>(filter==='Todos'||c.category===filter)&&normalizeSearch(c.title).includes(normalizeSearch($('search').value))).map(c=>`<article><small>${esc(c.category)}</small>${cover(c.id)}<div><h3>${esc(c.title)}</h3>${!(c.payment||'').trim()?'<span class="launchNote">Próximamente</span>':''}<p>${esc(c.description)}</p><span class="row"><b>${price(c)}</b><a class="cardlink" href="curso.html?id=${c.id}">Ver curso →</a></span></div></article>`).join('')||(all.length?'No hay cursos para esta búsqueda.':document.body.dataset.page==='lanzamientos'?'Aún no hay próximos lanzamientos.':'Aún no hay cursos disponibles.')
  window.lucide?.createIcons()
 }
-if($('search'))$('search').oninput=render
+if($('search'))$('search').oninput=()=>{if(courses.length)render()}
 function auth(reg){
  show(reg?'Crear cuenta':'Iniciar sesión',form(field('email','Correo electrónico','email')+field('password','Contraseña · mínimo 8 caracteres','password'),reg?'register':'enter',reg?'Registrarme':'Entrar')+btn(reg?'Ya tengo cuenta':'Crear cuenta',reg?'login':'signup'))
 }
@@ -188,7 +209,7 @@ async function run(t,d){
 }
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
-load().catch(e=>{const target=$('grid')||$('detail')||$('nav');target.textContent='No se pudo cargar la información. '+e.message})
+load().catch(retryLoad)
 if(location.hash==='#demo')demo()
 
 
