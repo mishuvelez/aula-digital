@@ -5,7 +5,7 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#000000">
 
     <title>Inicio · Mishel Velez</title>
 
@@ -37,11 +37,11 @@
             --brand-white: #FFFFFF;
             --brand-rgb: 54, 66, 58;
 
-            --background-main: #FFFFFF;
-            --background-soft: #F5F7F5;
-            --text-main: #36423A;
-            --text-secondary: #59645D;
-            --border-color: #E0E5E1;
+            --background-main: #000000;
+            --background-soft: #151716;
+            --text-main: #FFFFFF;
+            --text-secondary: #D1D1D1;
+            --border-color: rgba(255, 255, 255, 0.18);
 
             --whatsapp-green: #25D366;
             --whatsapp-hover: #1EBE5D;
@@ -56,6 +56,7 @@
 
         html {
             scroll-behavior: smooth;
+            background: var(--background-main);
         }
 
         body[data-page="index"] {
@@ -124,20 +125,16 @@
             height: auto;
             object-fit: contain;
             object-position: left center;
+            filter: none;
         }
 
         body[data-page="index"] header .logo img {
             width: 180px;
             max-height: 65px;
-            filter: brightness(0) saturate(100%)
-                    invert(23%) sepia(12%)
-                    saturate(554%) hue-rotate(88deg)
-                    brightness(94%) contrast(90%);
         }
 
         body[data-page="index"] .site-footer .logo img {
             width: 150px;
-            filter: brightness(0) invert(1);
         }
 
         /* =========================================
@@ -148,7 +145,7 @@
             position: relative;
             z-index: 100;
             background: var(--background-main);
-            border-bottom: 1px solid var(--border-color);
+            border: none;
             box-shadow: none;
         }
 
@@ -157,7 +154,7 @@
         }
 
         body[data-page="index"] header .links a {
-            color: var(--text-main);
+            color: var(--brand-white);
             font-size: 14px;
             font-weight: 500;
             line-height: 1.5;
@@ -173,24 +170,24 @@
             background-image: none !important;
             border: none !important;
             box-shadow: none !important;
-            color: var(--text-main);
+            color: var(--brand-white);
             font-weight: 500;
         }
 
         body[data-page="index"] header .links a:hover,
         body[data-page="index"] header .links a.launch:hover {
-            color: #74877A;
+            color: var(--brand-light);
             background: transparent;
         }
 
         body[data-page="index"] header .links a[aria-current="page"] {
-            color: #627C69 !important;
+            color: var(--brand-light) !important;
             font-weight: 600;
             background: transparent;
         }
 
         body[data-page="index"] header .links a[aria-current="page"] svg {
-            color: #627C69;
+            color: var(--brand-light);
         }
 
         body[data-page="index"] header .links a::before,
@@ -214,7 +211,7 @@
         body[data-page="index"] header #nav a,
         body[data-page="index"] header #nav button,
         body[data-page="index"] header #nav input {
-            color: var(--text-main) !important;
+            color: var(--brand-white) !important;
             font-family: var(--font-main);
             font-size: 14px;
             font-weight: 600;
@@ -227,7 +224,7 @@
         body[data-page="index"] #nav [data-action="signin"],
         body[data-page="index"] #nav [data-action="sign-in"],
         body[data-page="index"] #nav [data-action="auth login"] {
-            color: var(--text-main) !important;
+            color: var(--brand-white) !important;
             background: transparent !important;
             border-color: transparent !important;
             box-shadow: none;
@@ -242,7 +239,7 @@
         body[data-page="index"] #nav [data-action="signin"]:hover,
         body[data-page="index"] #nav [data-action="sign-in"]:hover,
         body[data-page="index"] #nav [data-action="auth login"]:hover {
-            color: #74877A !important;
+            color: var(--brand-light) !important;
         }
 
         /* =========================================
@@ -326,15 +323,14 @@
             padding: 0;
             margin: 0;
             background: transparent;
-            color: var(--brand-primary);
+            color: var(--brand-white);
             border: 1px solid var(--border-color);
             border-radius: 50%;
             cursor: pointer;
             box-shadow: none;
             transition:
                 background-color 180ms ease,
-                border-color 180ms ease,
-                color 180ms ease;
+                border-color 180ms ease;
         }
 
         body[data-page="index"] #menu svg {
@@ -348,8 +344,7 @@
         body[data-page="index"] #menu:hover,
         body[data-page="index"] #menu[aria-expanded="true"] {
             background: var(--brand-primary);
-            border-color: var(--brand-primary);
-            color: var(--brand-white);
+            border-color: var(--brand-light);
         }
 
         /* =========================================
@@ -359,35 +354,30 @@
         body[data-page="index"] .top section {
             position: relative;
             isolation: isolate;
-            background: var(--background-main);
-            color: var(--text-main);
+            background: #000000;
+            color: var(--brand-white);
             overflow: hidden;
-        }
-
-        body[data-page="index"] .top section::before,
-        body[data-page="index"] .top section::after {
-            content: none !important;
-            display: none !important;
         }
 
         body[data-page="index"] .top .principal {
             object-fit: contain;
             object-position: right bottom;
-            z-index: 0;
-            filter: none;
         }
 
         body[data-page="index"] .top .wrap {
             position: relative;
-            z-index: 1;
-            color: var(--text-main);
+            color: var(--brand-white);
         }
 
         /* =========================================
-           ANIMACIÓN DE FONDO
+           ANIMACIÓN AMBIENTAL ORIGINAL
         ========================================= */
 
-        body[data-page="index"] #ambiente,
+        body[data-page="index"] #ambiente {
+            display: block;
+            pointer-events: none;
+        }
+
         body[data-page="index"] #pausa {
             display: none !important;
         }
@@ -401,7 +391,7 @@
             font-weight: 600;
             letter-spacing: 0.12em;
             line-height: 1.5;
-            color: var(--brand-primary);
+            color: var(--brand-white) !important;
             padding-left: 0;
             gap: 0;
             text-indent: 0;
@@ -428,7 +418,7 @@
             margin-bottom: 22px;
             white-space: normal;
             overflow-wrap: break-word;
-            color: var(--brand-primary);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .top .wrap h1 strong {
@@ -476,12 +466,11 @@
 
         body[data-page="index"] .sample {
             background: transparent;
-            border: 1px solid var(--brand-primary);
-            color: var(--brand-primary);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: var(--brand-white);
             transition:
                 background-color 180ms ease,
-                border-color 180ms ease,
-                color 180ms ease;
+                border-color 180ms ease;
         }
 
         body[data-page="index"] .sample:hover {
@@ -514,7 +503,7 @@
         }
 
         body[data-page="index"] .top .wrap .facts svg {
-            color: var(--brand-primary);
+            color: var(--text-secondary);
             stroke: currentColor;
             width: 20px;
             height: 20px;
@@ -526,7 +515,7 @@
 
         body[data-page="index"] .home {
             background: var(--background-main);
-            color: var(--text-main);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .home h2 {
@@ -534,17 +523,17 @@
             font-weight: 600;
             line-height: 1.35;
             letter-spacing: -0.02em;
-            color: var(--brand-primary);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] mark {
             background: transparent;
-            color: var(--brand-primary);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .home .route {
             background: var(--background-main);
-            color: var(--text-main);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .home .route small,
@@ -552,11 +541,11 @@
             font-size: 12px;
             font-weight: 600;
             letter-spacing: 0.12em;
-            color: var(--brand-primary) !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] .home .route h2 {
-            color: var(--brand-primary) !important;
+            color: var(--brand-white) !important;
         }
 
         body[data-page="index"] .home .route small::before,
@@ -568,18 +557,18 @@
         body[data-page="index"] .home .allclips {
             font-size: 14px;
             font-weight: 500;
-            color: var(--brand-primary);
+            color: var(--brand-white);
             transition: color 180ms ease;
         }
 
         body[data-page="index"] .home .allclips:hover {
-            color: #74877A;
+            color: var(--brand-light);
         }
 
         body[data-page="index"] .home .arrows button {
-            background: var(--background-main);
+            background: transparent;
             border-color: var(--border-color);
-            color: var(--brand-primary);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .home .arrows button:hover {
@@ -608,17 +597,18 @@
         }
 
         body[data-page="index"] #paths {
-            color: var(--brand-primary);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] #paths a {
-            color: var(--brand-primary);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] #paths h2,
         body[data-page="index"] #paths h3 {
             font-size: 18px;
             font-weight: 600;
+            color: var(--brand-white);
         }
 
         body[data-page="index"] #paths p,
@@ -632,38 +622,43 @@
         ========================================= */
 
         body[data-page="index"] #modal {
-            background: var(--background-main);
-            color: var(--text-main);
+            background: var(--background-soft);
+            color: var(--brand-white);
             border: 1px solid var(--border-color);
         }
 
         body[data-page="index"] #modal::backdrop {
-            background: rgba(41, 51, 44, 0.55);
+            background: rgba(0, 0, 0, 0.75);
         }
 
         body[data-page="index"] #modal h2,
         body[data-page="index"] #modal h3 {
-            color: var(--brand-primary);
+            color: var(--brand-white);
             font-weight: 600;
         }
 
         body[data-page="index"] #modal label,
         body[data-page="index"] #modal p,
         body[data-page="index"] #modal a {
-            color: var(--text-main);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] #modal input,
         body[data-page="index"] #modal select,
         body[data-page="index"] #modal textarea {
-            background: var(--background-soft);
-            color: var(--text-main);
+            background: #202421;
+            color: var(--brand-white);
             border: 1px solid var(--border-color);
             font-size: 14px;
         }
 
+        body[data-page="index"] #modal input::placeholder,
+        body[data-page="index"] #modal textarea::placeholder {
+            color: #A9B8AD;
+        }
+
         body[data-page="index"] #close {
-            color: var(--brand-primary);
+            color: var(--brand-white);
         }
 
         /* =========================================
@@ -671,7 +666,7 @@
         ========================================= */
 
         body[data-page="index"] .site-footer {
-            background: var(--brand-primary);
+            background: #151515;
             color: var(--brand-white);
         }
 
@@ -680,7 +675,7 @@
             font-size: 14px;
             font-weight: 400;
             line-height: 1.7;
-            color: var(--brand-white);
+            color: var(--text-secondary);
         }
 
         body[data-page="index"] .site-footer .foot-links h2 {
@@ -691,19 +686,19 @@
         }
 
         body[data-page="index"] .site-footer .foot-up {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: var(--brand-primary);
+            border: 1px solid var(--brand-primary);
             color: var(--brand-white);
             transition: background-color 180ms ease;
         }
 
         body[data-page="index"] .site-footer .foot-up:hover {
             background: var(--brand-hover);
-            border-color: var(--brand-light);
+            border-color: var(--brand-hover);
         }
 
         body[data-page="index"] .site-footer .foot-links a:hover {
-            color: var(--brand-light);
+            color: var(--brand-white);
         }
 
         body[data-page="index"] .site-footer .foot-base {
@@ -715,12 +710,12 @@
             font-size: 12px;
             font-weight: 400;
             line-height: 1.6;
-            color: var(--brand-white);
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
         }
 
         body[data-page="index"] .site-footer .foot-base span {
-            color: var(--brand-white);
+            color: var(--text-secondary);
             font-size: inherit;
             font-weight: inherit;
         }
@@ -736,8 +731,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             padding: 0;
             margin: 0;
             background: var(--whatsapp-green);
@@ -745,7 +740,7 @@
             border: none;
             border-radius: 50%;
             text-decoration: none;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
             z-index: 9999;
             transition:
                 background-color 180ms ease,
@@ -754,8 +749,8 @@
 
         body[data-page="index"] .whatsapp-contact svg {
             display: block;
-            width: 26px;
-            height: 26px;
+            width: 25px;
+            height: 25px;
             flex-shrink: 0;
             fill: var(--brand-white);
         }
@@ -771,7 +766,7 @@
 
         body[data-page="index"] .whatsapp-tooltip {
             position: absolute;
-            right: 62px;
+            right: 60px;
             top: 50%;
             transform: translateY(-50%);
             padding: 11px 16px;
@@ -804,7 +799,7 @@
         body[data-page="index"] input:focus-visible,
         body[data-page="index"] select:focus-visible,
         body[data-page="index"] textarea:focus-visible {
-            outline: 2px solid #74877A;
+            outline: 2px solid var(--brand-light);
             outline-offset: 4px;
         }
 
@@ -904,10 +899,10 @@
                 margin: 0;
                 box-sizing: border-box;
                 overflow-y: auto;
-                background: var(--background-main);
+                background: #151916;
                 border: 1px solid var(--border-color);
                 border-radius: 14px;
-                box-shadow: 0 12px 32px rgba(54, 66, 58, 0.12);
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
                 opacity: 0;
                 visibility: hidden;
                 pointer-events: none;
@@ -943,18 +938,18 @@
                 border-radius: 8px;
                 white-space: normal;
                 background: transparent;
-                color: var(--brand-primary);
+                color: var(--brand-white);
             }
 
             body[data-page="index"] header .links a:hover {
-                background: var(--background-soft);
-                color: var(--brand-primary);
+                background: rgba(var(--brand-rgb), 0.35);
+                color: var(--brand-white);
             }
 
             body[data-page="index"] header .links a[aria-current="page"] {
-                color: var(--brand-primary) !important;
+                color: var(--brand-light) !important;
                 font-weight: 600;
-                background: #E8EEE9;
+                background: rgba(var(--brand-rgb), 0.45);
             }
 
         }
@@ -1025,35 +1020,6 @@
                 border-radius: 14px;
             }
 
-            body[data-page="index"] .top section {
-                display: flex;
-                flex-direction: column;
-                height: auto;
-                min-height: 0;
-                padding: 0;
-            }
-
-            body[data-page="index"] .top .principal {
-                position: relative;
-                inset: auto;
-                order: 2;
-                width: 100%;
-                max-width: 440px;
-                height: auto;
-                margin: 0 auto;
-                object-fit: contain;
-                object-position: center bottom;
-            }
-
-            body[data-page="index"] .top .wrap {
-                order: 1;
-                width: 100%;
-                max-width: 100%;
-                padding: 36px 24px 24px;
-                margin: 0;
-                box-sizing: border-box;
-            }
-
             body[data-page="index"] .top .wrap h1 {
                 font-size: 28px;
                 font-weight: 600;
@@ -1114,8 +1080,8 @@
             }
 
             body[data-page="index"] .whatsapp-contact {
-                width: 46px;
-                height: 46px;
+                width: 44px;
+                height: 44px;
                 right: 18px;
                 bottom: calc(
                     18px + env(safe-area-inset-bottom, 0px)
@@ -1123,8 +1089,8 @@
             }
 
             body[data-page="index"] .whatsapp-contact svg {
-                width: 24px;
-                height: 24px;
+                width: 23px;
+                height: 23px;
             }
 
             body[data-page="index"] .whatsapp-tooltip {
@@ -1173,10 +1139,6 @@
                 max-width: calc(100vw - 24px);
             }
 
-            body[data-page="index"] .top .wrap {
-                padding: 28px 18px 20px;
-            }
-
             body[data-page="index"] .top .wrap h1 {
                 font-size: 26px;
             }
@@ -1215,6 +1177,10 @@
 
             body[data-page="index"] .whatsapp-contact:hover {
                 transform: none;
+            }
+
+            body[data-page="index"] #ambiente {
+                visibility: hidden;
             }
 
         }
@@ -1311,7 +1277,7 @@
                     '#guia': 'matriculas'
                 })[location.hash];
 
-        if(route){
+        if (route) {
             location.replace(route + '.html');
         }
 
@@ -1326,12 +1292,12 @@
             playsinline
             aria-hidden="true"
             preload="none"
-            hidden
             src="luz.mp4">
         </video>
 
         <button
             id="pausa"
+            type="button"
             aria-label="Pausar animación"
             hidden>
             Ⅱ
@@ -1351,17 +1317,13 @@
             </small>
 
             <h1>
-
                 Las grandes marcas no nacen por casualidad.
                 Se construyen con estrategia.
-
             </h1>
 
             <p class="hero-description">
-
                 Transformamos ideas en marcas que conectan,
                 se posicionan y crecen.
-
             </p>
 
             <a class="cta" href="cursos.html">
@@ -1496,11 +1458,11 @@
 
     <script>
 
-        function slide(direction){
+        function slide(direction) {
 
             const el = document.getElementById('clips');
 
-            if(!el || !el.children.length){
+            if (!el || !el.children.length) {
                 return;
             }
 
@@ -1510,11 +1472,11 @@
 
             let x = el.scrollLeft + direction * step;
 
-            if(direction > 0 && el.scrollLeft >= edge - 2){
+            if (direction > 0 && el.scrollLeft >= edge - 2) {
                 x = 0;
             }
 
-            if(direction < 0 && el.scrollLeft < 2){
+            if (direction < 0 && el.scrollLeft < 2) {
                 x = edge;
             }
 
@@ -1557,7 +1519,7 @@
         '(max-width: 1100px)'
     );
 
-    function openNav(value){
+    function openNav(value) {
 
         links.classList.toggle('opened', value);
 
@@ -1590,7 +1552,7 @@
 
     links.onclick = event => {
 
-        if(event.target.closest('a')){
+        if (event.target.closest('a')) {
             openNav(false);
         }
 
@@ -1598,14 +1560,14 @@
 
     document.addEventListener('click', event => {
 
-        if(!links.classList.contains('opened')){
+        if (!links.classList.contains('opened')) {
             return;
         }
 
-        if(
+        if (
             !links.contains(event.target) &&
             !toggle.contains(event.target)
-        ){
+        ) {
             openNav(false);
         }
 
@@ -1613,10 +1575,10 @@
 
     document.addEventListener('keydown', event => {
 
-        if(
+        if (
             event.key === 'Escape' &&
             links.classList.contains('opened')
-        ){
+        ) {
             openNav(false);
             toggle.focus();
         }
@@ -1842,12 +1804,12 @@
 <script src="app.js?v=12"></script>
 
 <!-- =========================================
-     CONFIGURACIÓN INICIAL DE ACCESO Y REGISTRO
+     CONFIGURACIÓN DE ACCESO Y REGISTRO
 ========================================= -->
 
 <script>
 
-    (function(){
+    (function () {
 
         'use strict';
 
@@ -1868,11 +1830,11 @@
             'sign in'
         ]);
 
-        function configureAccountButtons(){
+        function configureAccountButtons() {
 
             const nav = document.getElementById('nav');
 
-            if(!nav){
+            if (!nav) {
                 return;
             }
 
@@ -1880,7 +1842,7 @@
                 'button, a, input[type="submit"], input[type="button"]'
             );
 
-            for(const button of buttons){
+            for (const button of buttons) {
 
                 const label = (
                     button.textContent ||
@@ -1891,13 +1853,13 @@
                 .toLowerCase()
                 .replace(/\s+/g, ' ');
 
-                if(registerLabels.has(label)){
+                if (registerLabels.has(label)) {
 
                     button.classList.add(
                         'brand-green-button'
                     );
 
-                }else if(loginLabels.has(label)){
+                } else if (loginLabels.has(label)) {
 
                     button.classList.add(
                         'brand-login'
@@ -1907,23 +1869,17 @@
 
             }
 
-            const ambiente = document.getElementById('ambiente');
-
-            if(ambiente && !ambiente.paused){
-                ambiente.pause();
-            }
-
         }
 
-        if(document.readyState === 'loading'){
+        if (document.readyState === 'loading') {
 
             document.addEventListener(
                 'DOMContentLoaded',
                 configureAccountButtons,
-                {once: true}
+                { once: true }
             );
 
-        }else{
+        } else {
 
             configureAccountButtons();
 
@@ -1932,8 +1888,113 @@
         window.addEventListener(
             'load',
             configureAccountButtons,
-            {once: true}
+            { once: true }
         );
+
+    })();
+
+</script>
+
+<!-- =========================================
+     REPRODUCCIÓN EFICIENTE DEL FONDO
+========================================= -->
+
+<script>
+
+    (function () {
+
+        'use strict';
+
+        const video = document.getElementById('ambiente');
+
+        if (!video) {
+            return;
+        }
+
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
+        let visible = true;
+
+        video.muted = true;
+
+        function updateVideo() {
+
+            if (
+                reducedMotion.matches ||
+                document.hidden ||
+                !visible
+            ) {
+
+                video.pause();
+
+                return;
+
+            }
+
+            if (video.paused) {
+
+                const playback = video.play();
+
+                if (playback) {
+                    playback.catch(() => {});
+                }
+
+            }
+
+        }
+
+        function initializeVideo() {
+
+            if ('IntersectionObserver' in window) {
+
+                const observer = new IntersectionObserver(
+                    entries => {
+
+                        visible = entries[0].isIntersecting;
+
+                        updateVideo();
+
+                    },
+                    {
+                        threshold: 0.05
+                    }
+                );
+
+                observer.observe(video);
+
+            } else {
+
+                updateVideo();
+
+            }
+
+            document.addEventListener(
+                'visibilitychange',
+                updateVideo
+            );
+
+            reducedMotion.addEventListener(
+                'change',
+                updateVideo
+            );
+
+        }
+
+        if (document.readyState === 'complete') {
+
+            initializeVideo();
+
+        } else {
+
+            window.addEventListener(
+                'load',
+                initializeVideo,
+                { once: true }
+            );
+
+        }
 
     })();
 
