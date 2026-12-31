@@ -397,10 +397,30 @@ figure.photo.custom-image::before,figure.photo.custom-image::after{display:none}
 #modal.account #accountKey{margin:0;padding-right:90px}
 #modal.account #reveal,#modal.account .switcher button{background:transparent;color:#315940;border:0;margin:0;font-size:13px;font-weight:700;padding:8px}
 #modal.account #reveal{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
-#modal.account .primary,#modal.service-info .cta{background:#36423a;color:white;width:100%;margin:16px 0 0;justify-content:center}
+#modal.account .primary{background:#36423a;color:white;width:100%;margin:16px 0 0;justify-content:center}
 #modal.account .primary:hover{background:#244d35}
 #modal.account .switcher{text-align:center;font-size:13px;margin-top:18px;padding-top:10px;border-top:1px solid #dae3db}
 #modal.account small{color:#52665a;text-transform:none;letter-spacing:0}
 #modal.account #message{color:#993d30;font-size:14px}
 #modal.account #message:empty{display:none}
 
+
+#modal.service-info{width:min(92vw,834px);padding:0;background:#f7f8f3;color:#23392e;border-radius:22px;box-shadow:0 20px 80px #07190f55}
+#modal.service-info::backdrop{background:#081a12aa;backdrop-filter:blur(6px)}
+#modal.service-info #close{position:absolute;top:12px;right:12px;z-index:2;margin:0;padding:0;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#294235;border:1px solid #29423522;line-height:1}
+#modal.service-info #close:hover{background:#36423a;color:white}
+#modal.service-info #panel{display:grid;grid-template-columns:46% 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:4%;padding-right:4%;min-height:364px;position:relative}
+#modal.service-info #panel img{position:absolute;inset:0 auto 0 0;width:44.16%!important;height:100%;max-height:none!important;max-width:none!important;object-fit:cover!important;object-position:center}
+#modal.service-info h2{grid-area:2/2;margin:54px 0 12px;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere}
+#modal.service-info #panel p{grid-area:3/2;margin:0;color:#44594d;font-size:16px;line-height:1.55}
+#modal.service-info #panel .cta{grid-area:4/2;justify-self:start;width:fit-content;max-width:100%;font-size:14px;padding:14px 21px;margin:24px 0 42px;white-space:normal;text-align:center;background:#36423a;color:white;border:0;border-radius:32px;justify-content:center}
+#modal.service-info #panel .cta:hover{background:#215037}
+#modal.service-info #message:empty{display:none}
+@media(max-width:700px){
+ #modal.service-info{width:min(92vw,440px)}
+ #modal.service-info #panel{display:flex;flex-direction:column;padding:0 6% 6%;min-height:0}
+ #modal.service-info #panel img{position:static;order:-1;width:113.6364%!important;margin-inline:-6.8182%;height:min(61vw,32dvh,285px)}
+ #modal.service-info h2{margin:22px 0 9px}
+ #modal.service-info #panel p{font-size:15px}
+ #modal.service-info #panel .cta{width:100%;margin:20px 0 0;padding-inline:10px}
+}
