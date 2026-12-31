@@ -18,7 +18,7 @@
 
     
     <link rel="stylesheet" href="css/photoswipe.css">
-    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/estilo.css?v=servicios2">
 
     
     <script src="js/lucide.min.js"></script>
@@ -1249,20 +1249,12 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
 <main class="home">
 
-    <div class="route">
-
-        <div>
-
-            <small>Elige tu siguiente paso</small>
-
-            <h2>¿Qué quieres aprender?</h2>
-
-        </div>
-
-        <div id="paths"></div>
-
+    <div role="region" id="oferta" aria-labelledby="oferta-title">
+        <small>Nuestros servicios</small>
+        <h2 id="oferta-title">Soluciones estratégicas para marcas que quieren crecer.</h2>
+        <p>Diseñamos estrategias personalizadas para potenciar tu presencia, fortalecer tu identidad y conectar con las personas correctas.</p>
+        <div id="serviceCards" aria-live="polite">Cargando servicios…</div>
     </div>
-
 </main>
 
 <script>
@@ -1537,7 +1529,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=servicios2"></script>
 
 <!-- =========================================
      CONFIGURACIÓN INICIAL DE ACCESO Y REGISTRO
