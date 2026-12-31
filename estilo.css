@@ -317,7 +317,7 @@ body[data-page] .site-footer .foot-inner .foot-base {
     text-wrap: balance;
   }
 }
-:root{--alto-cabecera:76px;--alto-pie:19px}
+:root{--alto-cabecera:76px;--alto-pie:25px}
 html{scroll-padding-top:calc(var(--alto-cabecera) + 8px);scroll-padding-bottom:calc(var(--alto-pie) + 10px)}
 body[data-page] #inicio{padding-top:var(--alto-cabecera)}
 body[data-page] #inicio > header{
@@ -328,21 +328,21 @@ body[data-page] #inicio > header{
 #inicio > header::before{
  content:"";position:absolute;inset:0 calc((100% - 100vw)/2);
  background:linear-gradient(105deg,#303d34,#36423a 36%,#506557);
- box-shadow:0 2px 12px #0d1e171a;z-index:-1;pointer-events:none
+ border-bottom:1px solid #a9b8ad99;box-shadow:0 2px 12px #0d1e171a;z-index:-1;pointer-events:none
 }
 body[data-page] .site-footer{padding-bottom:calc(var(--alto-pie) + env(safe-area-inset-bottom,0px))}
 body[data-page] .site-footer .foot-inner .foot-base{
  position:fixed;bottom:0;left:0;right:0;z-index:99;
  box-sizing:border-box;min-height:calc(var(--alto-pie) + env(safe-area-inset-bottom,0px));
- line-height:1.1;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));
+ line-height:1.1;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));
  background:linear-gradient(115deg,#1b3025,#293f32 68%,#36423a);
 }
 body[data-page] a.whatsapp-contact{bottom:calc(var(--alto-pie) + 10px + env(safe-area-inset-bottom,0px))}
 @media(max-width:1100px){:root{--alto-cabecera:72px}}
 @media(max-width:768px){
- :root{--alto-cabecera:66px;--alto-pie:30px}
- body[data-page] .site-footer .foot-inner .foot-base{padding:2px 5px calc(2px + env(safe-area-inset-bottom,0px))}
+ :root{--alto-cabecera:66px;--alto-pie:36px}
+ body[data-page] .site-footer .foot-inner .foot-base{padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))}
  .site-footer .foot-inner .foot-base span{max-width:100%}
 }
-@media(max-width:768px) and (min-width:320px){:root{--alto-pie:17px}}
+@media(max-width:768px) and (min-width:320px){:root{--alto-pie:23px}}
 @media(max-width:768px){.site-footer .foot-main{padding-bottom:72px}}
