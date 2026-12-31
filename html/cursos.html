@@ -84,38 +84,35 @@
         </button>
 
         <div class="links" id="links">
-
             <a  href="../">
                 Inicio
             </a>
-
-            <a href="clases.html">
-                Recursos
-            </a>
-
-            <a aria-current="page" href="cursos.html">
-                Cursos
-            </a>
-
-            <a class="launch" href="lanzamientos.html">
-                Próximos lanzamientos
-            </a>
-
             <a href="servicios.html">
                 Servicios
             </a>
-
-            <a href="matriculas.html">
-                Matrículas
+            <a aria-current="page" href="cursos.html">
+                Cursos
             </a>
-
+            <a class="launch" href="lanzamientos.html">
+                Próximos lanzamientos
+            </a>
         </div>
 
         <nav id="nav"></nav>
 
     </header>
 </div>
-<main class="inside"><div class="crumb"><a href="../">Inicio</a> / Cursos</div><div id="cursos"><div class="row"><h1>Cursos online de marketing digital y Big Data</h1><input type="search" placeholder="Buscar cursos…" aria-label="Buscar cursos" id="search"></div><div id="filters"></div><div id="grid">Cargando cursos…</div></div><div class="orientacion"><h2>¿Qué curso elegir para tu negocio?</h2><div><div><h3>Quiero saber qué publicar</h3><p>Si vendes por redes y te cuesta mantener una frecuencia, empieza con las preguntas de tus clientes. En el <a href="curso.html?id=1">curso de redes sociales</a> puedes convertirlas en un calendario de publicaciones.</p></div>
+<main class="inside"><div class="crumb"><a href="../">Inicio</a> / Cursos</div><div id="cursos"><div class="row"><h1>Cursos online de marketing digital y Big Data</h1><input type="search" placeholder="Buscar cursos…" aria-label="Buscar cursos" id="search"></div><div id="filters"></div><div id="grid">Cargando cursos…</div></div><details id="inscripcion" style="scroll-margin-top:135px;margin-top:32px;padding:20px 0;border-block:1px solid #ffffff38;line-height:1.65">
+<summary style="cursor:pointer;font-weight:650">¿Cómo me matriculo en un curso?</summary>
+<ol style="padding-left:1.5em"><li>Crea tu cuenta y confirma tu correo con el enlace que recibirás.</li><li>Una vez aprobada tu cuenta, elige un curso con inscripciones abiertas, pulsa «Matricularme» y envía la referencia de pago.</li><li>Cuando se confirme el pago, entra en «Mis cursos» para ver las clases y sus resúmenes.</li></ol>
+</details>
+<script>
+function mostrarInscripcion(){if(location.hash==='#inscripcion')document.getElementById('inscripcion').open=true}
+mostrarInscripcion()
+window.addEventListener('hashchange',mostrarInscripcion)
+document.addEventListener('click',e=>{if(e.target.closest('a[href="cursos.html#inscripcion"]'))document.getElementById('inscripcion').open=true})
+</script>
+<div class="orientacion"><h2>¿Qué curso elegir para tu negocio?</h2><div><div><h3>Quiero saber qué publicar</h3><p>Si vendes por redes y te cuesta mantener una frecuencia, empieza con las preguntas de tus clientes. En el <a href="curso.html?id=1">curso de redes sociales</a> puedes convertirlas en un calendario de publicaciones.</p></div>
 <div><h3>Quiero saber si mis anuncios funcionan</h3><p>Si recibes mensajes pero desconoces cuánto cuesta conseguir cada consulta, el <a href="curso.html?id=2">curso de pauta en redes sociales</a> te ayuda a comparar públicos, presupuestos y resultados.</p></div>
 <div><h3>Necesito ordenar mis acciones de marketing</h3><p>Si publicas, haces promociones y pagas anuncios sin una meta común, el <a href="curso.html?id=3">curso de plan de marketing</a> te guía para definir prioridades y medir avances durante 90 días.</p></div>
 <div><h3>Quiero entender los datos de mis clientes</h3><p>Si ya tienes registros de ventas y buscas patrones de consumo, explora el <a href="curso.html?id=4">curso de Big Data</a>. El proyecto consiste en preparar un informe con datos de clientes.</p></div></div></div></main>
@@ -164,7 +161,7 @@
 
                 <h2>Información</h2>
 
-                <a href="matriculas.html">
+                <a href="cursos.html#inscripcion">
                     Cómo matricularte
                 </a>
 
