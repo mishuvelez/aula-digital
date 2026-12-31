@@ -13,19 +13,7 @@ function show(title,html){
  modal.scrollTop=0
 }
 $('close').onclick=()=>modal.close()
-let playerDemo
-modal.onclose=()=>{panel.querySelector('video')?.pause();playerDemo?.destroy();playerDemo=null;panel.replaceChildren()}
-function demo(id=1){
- if(id===2||id===3){
- const ad=id===2
- show(ad?'Compara dos anuncios':'Un plan de siete días',`<video id="demoVideo" controls playsinline src="${ad?'anuncios':'plan'}.mp4"></video><h3>Resumen</h3><p>${ad?'Compara el costo de conseguir una reserva con dos anuncios. Divide el gasto de cada anuncio entre sus reservas y contrasta los resultados antes de cambiar el presupuesto.':'Define una meta semanal de consultas. Haz una pregunta a tu audiencia, responde con un video útil y cuenta cuántas personas nuevas escriben.'}</p>`)
- }else
- show('Planifica tu publicación en tres pasos',`<video id="demoVideo" controls playsinline preload="auto" src="redes-demo.mp4"></video><h3>Redes sociales · Resumen</h3><p>Una cafetería busca atraer a estudiantes que necesitan un lugar tranquilo para leer. Aprende a definir a quién hablas, elegir un indicador y cerrar tu publicación con una sola invitación.</p><p><b>Tu turno</b> · Escribe una publicación para tu negocio. ¿Qué acción quieres que realice quien la lea?</p>`)
- panel.insertAdjacentHTML('beforeend',btn('Descargar ejercicio ↓','worksheet '+(id||1)))
- const v=$('demoVideo')
- if(window.Plyr)playerDemo=new Plyr(v,{iconUrl:'plyr.svg',storage:{enabled:false},controls:['play-large','play','progress','current-time','duration','fullscreen'],i18n:{play:'Reproducir',pause:'Pausar',enterFullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',seek:'Avanzar',currentTime:'Tiempo actual',duration:'Duración'}})
- v.play().catch(()=>{})
-}
+modal.onclose=()=>{panel.querySelector('video')?.pause();panel.replaceChildren()}
 async function query(p){const {error,data}=await p;if(error)throw error;return data}
 async function load(){
  const {session}=await query(db.auth.getSession())
@@ -59,14 +47,6 @@ function guide(id){
  return t?`<div class="program"><div><small>Proyecto práctico</small><h2>${t[0]}</h2>${btn('Descargar guía de trabajo ↓','worksheet '+id)}</div><div><h3>Temario orientativo</h3>${[1,3,5].map((n,i)=>`<details ${i===0?'open':''}><summary>0${i+1} &nbsp; ${t[n]}</summary><p>${t[n+1]}</p></details>`).join('')}</div></div>`:''
 }
 if($('resources'))$('resources').innerHTML='<h2>Material de práctica</h2>'+[1,2,3].map(id=>btn(tracks[id][0]+' ↓','worksheet '+id)).join('')
-const ambient=$('ambiente')
-if(ambient){
- const control=$('pausa')
- function refresh(){control.hidden=false;control.textContent=ambient.paused?'▷':'Ⅱ';control.setAttribute('aria-label',ambient.paused?'Reproducir animación':'Pausar animación')}
- control.onclick=()=>ambient.paused?ambient.play().catch(()=>control.hidden=true):ambient.pause()
- ambient.onplay=ambient.onpause=refresh
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ambient.muted=true;ambient.play().catch(()=>control.hidden=true)}
-}
 function render(){
  if($('paths'))$('paths').innerHTML=courses.filter(c=>c.published).map(c=>`<a href="curso.html?id=${c.id}">${cover(c.id)}<span>${esc(c.title)}</span><span>↗</span></a>`).join('')
 
@@ -76,7 +56,7 @@ function render(){
  if(!c){$('detail').textContent='Este curso no está disponible.';return}
  document.title=c.title+' · Mishel Velez'
  const paid=me?.approved&&orders.some(x=>x.course===id&&x.paid)
- $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${id<=3?btn('Ver clase de prueba','demo '+id,'primary'):''}${paid||c.payment?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>${guide(id)}`
+ $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${paid||c.payment?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>${guide(id)}`
  return
  }
  if(!$('grid'))return
@@ -109,25 +89,28 @@ async function classroom(id){
  actions.play=async key=>{
   const ticket=++generation
   const l=lessons.find(x=>x.id===key)
-  const file=await query(db.storage.from('classes').createSignedUrl(l.path,7200))
+  const yt=/^youtube:([A-Za-z0-9_-]{11})$/.exec(l.path)
+  const file=yt?null:await query(db.storage.from('classes').createSignedUrl(l.path,7200))
   if(!holder.isConnected||ticket!==generation)return
   holder.querySelector('video')?.pause()
   current=key
   const next=lessons[lessons.indexOf(l)+1]
-  holder.innerHTML=`<video controls playsinline src="${esc(file.signedUrl)}"></video><h3>${esc(l.title)}</h3><b>Resumen</b><p>${esc(l.summary)}</p><button id="toggleDone"></button>${next?btn('Siguiente clase →','play '+next.id,'primary'):''}`
+  holder.innerHTML=(yt?`<iframe title="${esc(l.title)}" style="width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube-nocookie.com/embed/${yt[1]}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<video controls playsinline src="${esc(file.signedUrl)}"></video>`)+`<h3>${esc(l.title)}</h3><b>Resumen</b><p>${esc(l.summary)}</p><button id="toggleDone"></button>${next?btn('Siguiente clase →','play '+next.id,'primary'):''}`
   const video=holder.querySelector('video'),done=$('toggleDone'),notice=$('saveState')
   let finished=!!state.get(key)?.completed,last=state.get(key)?.seconds||0
   function paint(){done.textContent=finished?'Marcar como pendiente':'Marcar como completada';updateList()}
   function save(){
-   last=Math.floor(video.currentTime)||0
+   last=Math.floor(video?.currentTime||0)
    const item={student,lesson:key,seconds:last,completed:finished}
    state.set(key,item)
    queue=queue.then(()=>query(db.from('student_progress').upsert(item,{onConflict:'student,lesson'}))).then(()=>notice.textContent='Progreso guardado').catch(()=>notice.textContent='No se pudo guardar el progreso. Revisa tu conexión.')
   }
+  if(video){
   video.onloadedmetadata=()=>{if(!finished&&last>0&&last<video.duration)video.currentTime=last}
   video.ontimeupdate=()=>{if(Math.abs(video.currentTime-last)>=12)save()}
   video.onpause=()=>{if(video.readyState)save()}
   video.onended=()=>{finished=true;save();if(done.isConnected)paint()}
+  }
   done.onclick=()=>{finished=!finished;save();paint()}
   paint()
  }
@@ -141,11 +124,11 @@ async function admin(){
  const pending=purchases.filter(p=>!p.paid)
  const totals=[['Cursos publicados',courses.filter(c=>c.published).length],['Alumnos',users.filter(u=>!u.admin).length],['Matrículas pagadas',purchases.length-pending.length],['Pagos por revisar',pending.length]]
  const counters='<div class="metrics">'+totals.map(([label,n])=>`<div><b>${n}</b>${label}</div>`).join('')+'</div>'
- show('Administración',counters+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Añadir clase','add '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
+ show('Administración',counters+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Subir a Supabase','add '+c.id)+btn('Enlazar YouTube','youtube '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
  modal.classList.add('wide')
 }
 async function approve(id,approved){await query(db.from('students').update({approved}).eq('id',id));await admin()}
-const actions={demo,worksheet,
+const actions={worksheet,
  filter:(_,d,t)=>{filter=t.textContent;render()},
  signup:()=>auth(true),login:()=>auth(false),
  register:async(_,d)=>{await query(db.auth.signUp({...d,options:{emailRedirectTo:location.origin+location.pathname}}));show('Revisa tu correo','Confirma tu dirección con el enlace recibido. Después el administrador aprobará tu cuenta.')},
@@ -155,7 +138,7 @@ const actions={demo,worksheet,
  course:id=>{
  const c=courses.find(x=>x.id===id),o=orders.find(x=>x.course===id)
  if(o?.paid&&me.approved)return classroom(id)
- show(c.title,'<p>'+esc(c.description)+'</p><b>'+price(c)+' USD</b>'+(id<=3?btn("Ver clase de prueba","demo "+id,"sampleCourse"):"")+'<p>Incluye clases grabadas y resúmenes.</p>'+(!c.payment?'Próximamente · Inscripciones cerradas':!me?btn('Ingresar para comprar','login','primary')+btn('Crear cuenta','signup'):!me.approved?'Tu cuenta está pendiente de aprobación.':o?'Pago en revisión.':'<p>'+esc(c.payment)+'</p>'+form(field('reference','Referencia de pago'),'order '+id,'Enviar para verificación')))
+ show(c.title,'<p>'+esc(c.description)+'</p><b>'+price(c)+' USD</b>'+'<p>Incluye clases grabadas y resúmenes.</p>'+(!c.payment?'Próximamente · Inscripciones cerradas':!me?btn('Ingresar para comprar','login','primary')+btn('Crear cuenta','signup'):!me.approved?'Tu cuenta está pendiente de aprobación.':o?'Pago en revisión.':'<p>'+esc(c.payment)+'</p>'+form(field('reference','Referencia de pago'),'order '+id,'Enviar para verificación')))
  },
  order:async(course,d)=>{await query(db.from('orders').insert({course,...d}));await load();actions.mine()},
  room:classroom,admin,approve:id=>approve(id,true),block:id=>approve(id,false),
@@ -170,9 +153,17 @@ const actions={demo,worksheet,
  if(d.payment&&(!id||!(await query(db.from('lessons').select('id').eq('course',id).limit(1))).length))throw Error('Guarda primero sin instrucciones de pago y añade una clase.')
  await query(id?db.from('courses').update(d).eq('id',id):db.from('courses').insert(d));await admin()
  },
+ youtube:id=>show('Clase desde YouTube','<p>El enlace podrá compartirse fuera del aula. Para clases privadas usa Supabase.</p>'+form(field('title','Título')+'<label>Resumen<textarea name="summary" required></textarea></label>'+field('url','URL de YouTube','url'),'linkLesson '+id,'Guardar clase')),
+ linkLesson:async(course,{title,summary,url})=>{
+  if(!me?.admin||!summary.trim()||!title.trim())throw Error('Comprueba el título y el resumen.')
+  const u=new URL(url)
+  const key=u.hostname==='youtu.be'?u.pathname.slice(1):['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)?(u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)?.[1]):null
+  if(u.protocol!=='https:'||!key||!/^[-\w]{11}$/.test(key))throw Error('Enlace de YouTube no válido.')
+  await query(db.from('lessons').insert({course,title:title.trim(),summary:summary.trim(),path:'youtube:'+key}));await admin()
+ },
  add:id=>show('Nueva clase',form(field('title','Título')+'<label>Resumen<textarea name="summary" required></textarea></label>'+field('file','Video MP4 o WebM · hasta 50 MB','file'),'upload '+id,'Subir clase')),
  upload:async(course,{title,summary,file})=>{
- if(!summary.trim()||file.size>50000000)throw Error('Revisa el resumen y el tamaño del video.')
+ if(!me?.admin||!title.trim()||!summary.trim()||!file.size||!['video/mp4','video/webm'].includes(file.type)||file.size>50000000)throw Error('Revisa el resumen y el tamaño del video.')
  const path=course+'/'+crypto.randomUUID()+(file.type==='video/mp4'?'.mp4':'.webm')
  await query(db.storage.from('classes').upload(path,file))
  await query(db.from('lessons').insert({course,title,summary,path}));await admin()
@@ -189,6 +180,6 @@ async function run(t,d){
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
 document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new FormData(e.target)))}
 load().catch(e=>{const target=$('grid')||$('detail')||$('nav');target.textContent='No se pudo cargar la información. '+e.message})
-if(location.hash==='#demo')demo()
+
 
 
