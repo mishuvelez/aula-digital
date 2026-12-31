@@ -373,3 +373,34 @@ figure.photo.custom-image::before,figure.photo.custom-image::after{display:none}
 
 .site-footer .foot-inner{width:100%}
 .site-footer .foot-inner .foot-main{width:var(--width);margin-inline:auto}
+
+#oferta{border-top:1px solid #ffffff38;padding:44px 0;color:white}
+#oferta small{color:#d3e6d6}
+#oferta h2{font-size:clamp(25px,3vw,40px);letter-spacing:-.035em;line-height:1.15;margin:14px 0;max-width:32ch}
+#oferta>p{max-width:66ch;color:#e4ebe6;line-height:1.6}
+#serviceCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px;margin-top:28px}
+.offer{display:flex;flex-direction:column;align-items:start;overflow-wrap:anywhere}
+#oferta button{border:0;background:none;text-align:left;padding:0;color:white;border-radius:0;font:inherit;width:100%;white-space:normal;display:block}
+#oferta img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-bottom:14px}
+#oferta strong{font-size:clamp(16px,1.35vw,21px);line-height:1.25}
+.offer p{color:#e4ece6;line-height:1.55;margin:8px 0 12px;font-size:15px}
+#oferta .more{margin-top:auto;color:#c9e6ce;font-size:14px;font-weight:600}
+#oferta button:hover{color:#b4debc;text-decoration:underline}
+@media(max-width:950px){#serviceCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.offer p,#oferta .more{font-size:13px}#oferta img{border-radius:12px}#oferta strong{font-size:15px}}
+#modal.account{width:min(92vw,440px);padding:clamp(20px,5vw,34px);background:#fafcf9;color:#21372b;border-radius:22px}
+#modal.account h2{margin:0 34px 0 0;letter-spacing:-.04em;font-size:27px}
+#modal.account .guide{color:#546459;font-size:14px;margin:8px 0 22px}
+#modal.account form,#modal.account label{display:block;margin:0;font-size:14px;font-weight:600}
+#modal.account input{width:100%;background:white;border:1px solid #bccbc0;color:#21372b;border-radius:11px;padding:13px;font-size:16px;margin:7px 0 16px}
+#modal.account input:focus{outline:3px solid #537c602b;border-color:#356748}
+#modal.account .passbox{position:relative;margin:7px 0}
+#modal.account #accountKey{margin:0;padding-right:90px}
+#modal.account #reveal,#modal.account .switcher button{background:transparent;color:#315940;border:0;margin:0;font-size:13px;font-weight:700;padding:8px}
+#modal.account #reveal{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+#modal.account .primary,#modal.service-info .cta{background:#36423a;color:white;width:100%;margin:16px 0 0;justify-content:center}
+#modal.account .primary:hover{background:#244d35}
+#modal.account .switcher{text-align:center;font-size:13px;margin-top:18px;padding-top:10px;border-top:1px solid #dae3db}
+#modal.account small{color:#52665a;text-transform:none;letter-spacing:0}
+#modal.account #message{color:#993d30;font-size:14px}
+#modal.account #message:empty{display:none}
+
