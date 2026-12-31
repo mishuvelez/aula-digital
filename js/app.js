@@ -210,11 +210,21 @@ async function admin(){
  const pending=purchases.filter(p=>!p.paid)
  const totals=[['Cursos publicados',courses.filter(c=>c.published).length],['Alumnos',users.filter(u=>!u.admin).length],['Matrículas pagadas',purchases.length-pending.length],['Pagos por revisar',pending.length]]
  const counters='<div class="metrics">'+totals.map(([label,n])=>`<div><b>${n}</b>${label}</div>`).join('')+'</div>'
- show('Administración',counters+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Subir a Supabase','add '+c.id)+btn('Enlazar YouTube','youtube '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Servicios</h3>'+btn('Nuevo servicio','service 0','primary')+services.map(s=>'<p>'+esc(s.title)+(s.published?'':' · Borrador')+'</p>'+btn('Editar servicio','service '+s.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
+ show('Administración',counters+btn('Cambiar contraseña','changeKey')+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Subir a Supabase','add '+c.id)+btn('Enlazar YouTube','youtube '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Servicios</h3>'+btn('Nuevo servicio','service 0','primary')+services.map(s=>'<p>'+esc(s.title)+(s.published?'':' · Borrador')+'</p>'+btn('Editar servicio','service '+s.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
  modal.classList.add('wide')
 }
 async function approve(id,approved){await query(db.from('students').update({approved}).eq('id',id));await admin()}
 const actions={worksheet,
+ changeKey:()=>show('Cambiar contraseña',form('<label>Contraseña actual<input name="current" type="password" autocomplete="current-password" required></label><label>Nueva contraseña · mínimo 12 caracteres<input name="next" type="password" autocomplete="new-password" minlength="12" required></label><label>Repite la nueva contraseña<input name="repeat" type="password" autocomplete="new-password" minlength="12" required></label>','saveKey','Guardar contraseña')+btn('Volver','admin')),
+ saveKey:async(_,d)=>{
+  if(!me?.admin||!me.email)throw Error('Inicia sesión nuevamente.')
+  if(d.next!==d.repeat)throw Error('Las contraseñas nuevas no coinciden.')
+  if(d.current===d.next||d.next.length<12)throw Error('Usa una contraseña distinta de al menos 12 caracteres.')
+  const check=await db.auth.signInWithPassword({email:me.email,password:d.current})
+  if(check.error||check.data.user?.id!==me.id)throw Error('No se pudo confirmar tu contraseña actual.')
+  await query(db.auth.updateUser({password:d.next}))
+  show('Contraseña actualizada',btn('Volver a administración','admin'))
+ },
  service:id=>{
   const s=services.find(s=>s.id===id)||{}
   const preview=s.image_path?'<img style="max-height:170px;max-width:100%" src="'+esc(imageURL(s.image_path))+'" alt="Imagen actual">':''
