@@ -330,9 +330,9 @@ body[data-page] #inicio > header{
  background:linear-gradient(105deg,#303d34,#36423a 36%,#506557);
  border-bottom:1px solid #a9b8ad99;box-shadow:0 2px 12px #0d1e171a;z-index:-1;pointer-events:none
 }
-body[data-page] .site-footer{padding-bottom:calc(var(--alto-pie) + env(safe-area-inset-bottom,0px))}
+
 body[data-page] .site-footer .foot-inner .foot-base{
- position:fixed;bottom:0;left:0;right:0;z-index:99;
+ position:static;width:100%;
  box-sizing:border-box;min-height:calc(var(--alto-pie) + env(safe-area-inset-bottom,0px));
  line-height:1.1;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));
  background:linear-gradient(115deg,#1b3025,#293f32 68%,#36423a);
