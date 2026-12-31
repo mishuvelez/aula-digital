@@ -19,7 +19,7 @@ create policy service_catalog on public.services for select to anon,authenticate
 create policy manage_services on public.services for all to authenticated using((select academy.manager())) with check((select academy.manager()));
 insert into public.services(title,description,image_path,published) values
 ('Impulsa tu marca','Cómo podemos impulsar tu marca con sesiones y asesorías online o presenciales','estrategia.jpg',true),
-('Asesorías 1:1','Asesorías individuales de 60 minutos para revisar tu marca y comunicación','consulta.jpg',true),
+('Asesorías 1:1','Asesorías individuales de 60 minutos para revisar tu marca y comunicación','asesoria-creativa.jpg',true),
 ('Branding','Identidad de marca, dirección creativa, logotipo y manual de marca','identidad.jpg',true),
 ('Gestión de redes sociales','Gestión de redes sociales, estrategia digital, calendario y optimización de perfiles','contenido.jpg',true);
 commit;
