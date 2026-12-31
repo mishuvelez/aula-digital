@@ -1046,31 +1046,18 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
         </button>
 
         <div class="links" id="links">
-
             <a aria-current="page" href="index.html">
                 Inicio
             </a>
-
-            <a href="html/clases.html">
-                Recursos
-            </a>
-
-            <a href="html/cursos.html">
-                Cursos
-            </a>
-
-            <a class="launch" href="html/lanzamientos.html">
-                Próximos lanzamientos
-            </a>
-
             <a href="html/servicios.html">
                 Servicios
             </a>
-
-            <a href="html/matriculas.html">
-                Matrículas
+            <a href="html/cursos.html">
+                Cursos
             </a>
-
+            <a class="launch" href="html/lanzamientos.html">
+                Próximos lanzamientos
+            </a>
         </div>
 
         <nav id="nav"></nav>
@@ -1086,11 +1073,11 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
                     '#cursos': 'cursos',
                     '#clases': 'clases',
                     '#servicios': 'servicios',
-                    '#guia': 'matriculas'
+                    '#guia': 'cursos'
                 })[location.hash];
 
         if(route){
-            location.replace('html/'+route + '.html');
+            location.replace('html/'+route + '.html' + (location.hash==='#guia'?'#inscripcion':''));
         }
 
     </script>
@@ -1451,7 +1438,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
                 <h2>Información</h2>
 
-                <a href="html/matriculas.html">
+                <a href="html/cursos.html#inscripcion">
                     Cómo matricularte
                 </a>
 
