@@ -957,6 +957,43 @@ body[data-page="index"] .top .wrap .hero-description{font-size:14px;margin-botto
 body[data-page="index"] .top .wrap .cta,body[data-page="index"] .top .wrap .sample{display:flex;width:fit-content;margin:0 0 5px;font-size:13px}
 body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3vw,12px)}
 }
+        /* Luz ambiental detrás del retrato */
+        @media (prefers-reduced-motion: no-preference) {
+            #inicio > section::before,
+            #inicio > section::after {
+                content: "";
+                position: absolute;
+                inset: -12% -8%;
+                pointer-events: none;
+                z-index: -2;
+                background:
+                    radial-gradient(ellipse 32% 48% at 27% 36%, rgba(175,216,156,.20), transparent),
+                    radial-gradient(ellipse 24% 40% at 9% 82%, rgba(229,195,133,.13), transparent),
+                    radial-gradient(circle at 13% 31%, #ffedc3b0, transparent 3px),
+                    radial-gradient(circle at 20% 69%, #ffe8b878, transparent 5px),
+                    radial-gradient(circle at 37% 21%, #fff4ccb3, transparent 3px),
+                    radial-gradient(circle at 44% 81%, #ffebbd99, transparent 4px);
+                animation: luz-portada 10s ease-in-out infinite alternate;
+            }
+            #inicio > section::after {
+                background:
+                    radial-gradient(circle at 11% 72%, #ffe6a898, transparent 4px),
+                    radial-gradient(circle at 17% 23%, #ffefc08c, transparent 6px),
+                    radial-gradient(circle at 29% 48%, #fff2c487, transparent 3px),
+                    radial-gradient(circle at 34% 84%, #ffe3a679, transparent 5px),
+                    radial-gradient(circle at 41% 38%, #fff8d394, transparent 3px);
+                animation: brillos-portada 8s ease-in-out -3s infinite alternate;
+            }
+        }
+        @keyframes luz-portada {
+            from { transform: translate(-5%, 8%); opacity: .4; }
+            to { transform: translate(6%, -9%); opacity: .95; }
+        }
+        @keyframes brillos-portada {
+            from { transform: translate(4%, 10%); opacity: .85; }
+            to { transform: translate(-3%, -10%); opacity: .3; }
+        }
+
     </style>
 
 </head>
