@@ -17,11 +17,11 @@
         rel="stylesheet">
 
     
-    <link rel="stylesheet" href="photoswipe.css">
-    <link rel="stylesheet" href="estilo.css?v=salvia2">
+    <link rel="stylesheet" href="css/photoswipe.css">
+    <link rel="stylesheet" href="css/estilo.css">
 
     
-    <script src="lucide.min.js"></script>
+    <script src="js/lucide.min.js"></script>
 
     <style>
 
@@ -960,7 +960,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
         /* El fondo se dibuja detrás de la fotografía. */
         #inicio > section {
             background-color:#36423a;
-            background-image:linear-gradient(105deg,#18261e,#08120d 51%,#0c1810),url("retrato.png");
+            background-image:linear-gradient(105deg,#18261e,#08120d 51%,#0c1810),url("png/retrato.png");
             background-size:100% 100%,cover;
             background-position:center,70% 18%;
             background-repeat:no-repeat;
@@ -973,7 +973,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
         }
         @media(max-width:768px) {
             #inicio > section {
-                background-image:linear-gradient(180deg,transparent min(69vw,366px),#101f17 min(83vw,440px),#182b20 100%),linear-gradient(120deg,#0e1912,#08120d),url("retrato.png");
+                background-image:linear-gradient(180deg,transparent min(69vw,366px),#101f17 min(83vw,440px),#182b20 100%),linear-gradient(120deg,#0e1912,#08120d),url("png/retrato.png");
                 background-blend-mode:normal,screen,luminosity;
                 background-size:100% 100%,100% 100%,auto min(83vw,440px);
                 background-position:center,center,92% top;
@@ -1004,7 +1004,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
             aria-current="page"
             href="index.html">
 
-            <img src="logo.png" alt="Mishel Velez" width="180" decoding="async">
+            <img src="png/logo.png" alt="Mishel Velez" width="180" decoding="async">
 
         </a>
 
@@ -1039,23 +1039,23 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
                 Inicio
             </a>
 
-            <a href="clases.html">
+            <a href="html/clases.html">
                 Recursos
             </a>
 
-            <a href="cursos.html">
+            <a href="html/cursos.html">
                 Cursos
             </a>
 
-            <a class="launch" href="lanzamientos.html">
+            <a class="launch" href="html/lanzamientos.html">
                 Próximos lanzamientos
             </a>
 
-            <a href="servicios.html">
+            <a href="html/servicios.html">
                 Servicios
             </a>
 
-            <a href="matriculas.html">
+            <a href="html/matriculas.html">
                 Matrículas
             </a>
 
@@ -1078,7 +1078,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
                 })[location.hash];
 
         if(route){
-            location.replace(route + '.html');
+            location.replace('html/'+route + '.html');
         }
 
     </script>
@@ -1176,7 +1176,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
         <img
             class="principal"
-            src="retrato.png"
+            src="png/retrato.png"
             alt="Retrato de Mishel Velez con su portátil y café."
             fetchpriority="high">
 
@@ -1203,7 +1203,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
             </p>
 
-            <a class="cta" href="cursos.html">
+            <a class="cta" href="html/cursos.html">
 
                 Explorar cursos
 
@@ -1363,7 +1363,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
                 const {
                     default: PhotoSwipe
-                } = await import('./photoswipe.esm.min.js');
+                } = await import('./js/photoswipe.esm.min.js');
 
                 new PhotoSwipe({
 
@@ -1412,7 +1412,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
             <div class="foot-brand">
 
                 <a class="logo" href="index.html">
-                    <img src="logo.png" alt="Mishel Velez" width="150" loading="lazy" decoding="async">
+                    <img src="png/logo.png" alt="Mishel Velez" width="150" loading="lazy" decoding="async">
                 </a>
 
                 <p>
@@ -1429,15 +1429,15 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
                 <h2>Academia</h2>
 
-                <a href="cursos.html">
+                <a href="html/cursos.html">
                     Catálogo de cursos
                 </a>
 
-                <a href="clases.html">
+                <a href="html/clases.html">
                     Recursos gratuitos
                 </a>
 
-                <a href="lanzamientos.html">
+                <a href="html/lanzamientos.html">
                     Próximos lanzamientos
                 </a>
 
@@ -1447,11 +1447,11 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
                 <h2>Información</h2>
 
-                <a href="matriculas.html">
+                <a href="html/matriculas.html">
                     Cómo matricularte
                 </a>
 
-                <a href="servicios.html">
+                <a href="html/servicios.html">
                     Servicios
                 </a>
 
@@ -1537,7 +1537,7 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 
-<script src="app.js?v=privado1"></script>
+<script src="js/app.js"></script>
 
 <!-- =========================================
      CONFIGURACIÓN INICIAL DE ACCESO Y REGISTRO

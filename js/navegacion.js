@@ -83,6 +83,7 @@
 
     window.lucide?.createIcons();
 
+function setupGallery(){
     const photos = [
         ...document.querySelectorAll('.gallery img')
     ];
@@ -133,6 +134,7 @@
 
     });
 
+}
 ;
     (function(){
 

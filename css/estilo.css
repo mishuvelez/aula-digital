@@ -119,7 +119,7 @@ section{width:100%;display:flex;position:relative;isolation:isolate;padding:0;mi
 h1{font-size:clamp(37px,4.3vw,70px);line-height:1.14;letter-spacing:-.05em}
 mark{padding:0 .14em;background:#e2473e}
 .facts{margin-top:44px}
-figure.photo:is(.cover-1,.cover-2,.cover-3,.cover-4){background-image:url(cursos.png);background-size:201% 201%;aspect-ratio:1.6;border-radius:8px}
+figure.photo:is(.cover-1,.cover-2,.cover-3,.cover-4){background-image:var(--catalog-cover,none);background-size:201% 201%;aspect-ratio:1.6;border-radius:8px}
 .photo:is(.cover-1,.cover-2,.cover-3,.cover-4)>*,.photo:is(.cover-1,.cover-2,.cover-3,.cover-4):before,.photo:is(.cover-1,.cover-2,.cover-3,.cover-4):after{display:none}
 figure.photo.cover-1{background-position:left top}
 figure.photo.cover-2{background-position:right top}
@@ -141,7 +141,7 @@ h2{font-size:clamp(24px,2.2vw,37px);font-weight:550;letter-spacing:-.03em;margin
 #clips{display:flex;gap:18px;scroll-snap-type:x mandatory;overflow:auto;scrollbar-width:none;margin-top:23px}
 .clip{position:relative;isolation:isolate;flex:0 0 41%;aspect-ratio:16/9;border:0;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:#161616;color:white}
 .clip:before,.clip:after{position:absolute;content:'';inset:0;z-index:-1}
-.clip:before{background:url(cursos.png) left top/201% 201%;transition:transform .35s}
+.clip:before{background:var(--catalog-cover,none) left top/201% 201%;transition:transform .35s}
 .two:before{background-position:right top}.three:before{background-position:left bottom}
 .clip:after{background:linear-gradient(#0003,#0006 60%,#000d)}
 .clip:hover:before{transform:scale(1.06)}
@@ -192,7 +192,7 @@ body[data-page="clases"] .arrows{display:none}
 body[data-page="clases"] #clips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
 body[data-page="clases"] .clip span{font-size:14px;max-width:71%;text-align:left}
 @media(max-width:900px){#detail article,body[data-page="clases"] #clips{grid-template-columns:1fr;gap:22px}.inside{padding-top:10px}body[data-page="clases"] .clip{width:100%}}
-@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(../woff2/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
 body,h1,button{font-family:Manrope,Arial,sans-serif}
 :root{--red:#df443a;--width:min(88%,1280px)}
 header{padding:19px 0}
@@ -368,3 +368,5 @@ body[data-page] a.whatsapp-contact{bottom:calc(var(--alto-pie) + 10px + env(safe
     padding-inline: 16px;
   }
 }
+figure.photo.custom-image{background:var(--catalog-cover) center / cover no-repeat;aspect-ratio:1.6;border-radius:8px}
+figure.photo.custom-image::before,figure.photo.custom-image::after{display:none}
