@@ -994,10 +994,15 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
             to { transform: translate(-3%, -10%); opacity: .3; }
         }
 
+        #inicio > section::before { filter: brightness(.4); }
         /* El fondo se dibuja detrás de la fotografía. */
         #inicio > section {
-            background: radial-gradient(ellipse 34% 86% at 76% 42%, #81927a 0%, #506754 40%, transparent 84%),
-                        linear-gradient(115deg, #36423a, #1e3329 55%, #263b31);
+            background-color:#36423a;
+            background-image:linear-gradient(105deg,#18261e,#08120d 51%,#0c1810),url("retrato.png");
+            background-size:100% 100%,cover;
+            background-position:center,70% 18%;
+            background-repeat:no-repeat;
+            background-blend-mode:screen,luminosity;
         }
         #inicio > section img.principal {
             --encuadre: 70% 18%;
@@ -1006,8 +1011,11 @@ body[data-page="index"] .top .wrap .facts{margin-top:22px;font-size:clamp(10px,3
         }
         @media(max-width:768px) {
             #inicio > section {
-                background: radial-gradient(ellipse 66% min(68vw,370px) at 62% min(33vw,180px), #788e76, #415b49 55%, transparent 96%),
-                            linear-gradient(145deg, #36423a, #20372c 55%, #273e31);
+                background-image:linear-gradient(180deg,transparent min(69vw,366px),#101f17 min(83vw,440px),#182b20 100%),linear-gradient(120deg,#0e1912,#08120d),url("retrato.png");
+                background-blend-mode:normal,screen,luminosity;
+                background-size:100% 100%,100% 100%,auto min(83vw,440px);
+                background-position:center,center,92% top;
+                background-color:#36423a;
             }
             #inicio > section img.principal {
                 --encuadre: 92% top;
