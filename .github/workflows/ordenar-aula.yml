@@ -1,0 +1,93 @@
+name: Organizar archivos de la academia
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ordenar-aula.yml']
+permissions:
+  contents: write
+jobs:
+  organizar:
+    if: github.repository == 'mishuvelez/aula-digital' && github.actor == 'mishuvelez'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - name: Verificar que el sitio sigue en la versión probada
+        run: |
+          test "$(git rev-parse HEAD^)" = "e3599a9e7f62f0fe0eba1490b375f22420ac8739"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/ordenar-aula.yml"
+      - name: Organizar, comprobar y guardar en main
+        shell: bash
+        run: |
+          set -eu
+          node <<'ORGANIZAR'
+          const fs=require('fs')
+          const read=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n'),write=(f,s)=>fs.writeFileSync(f,s)
+          for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
+           const home=file==='index.html',p=home?'':'../'
+           let html=read(file).replace(/(src|href)="([\w.-]+\.(css|js|png))(\?[^"]*)?"/g,(_,attr,name,ext)=>attr+'="'+p+ext+'/'+name+'"')
+           if(home)html=html.replaceAll('url("retrato.png")','url("png/retrato.png")').replaceAll("import('./photoswipe","import('./js/photoswipe").replace(/href="(?!index\.html)(\w+\.html)"/g,'href="html/$1"').replace("location.replace(route","location.replace('html/'+route")
+           else html=html.replaceAll('href="index.html"','href="../index.html"')
+           if(file==='servicios.html')html=html.replace(/<div class="gallery">[\s\S]*?<\/div>/,'<div class="gallery" aria-live="polite">Cargando servicios…</div>')
+           write(file,html)
+          }
+          write('navegacion.js',read('navegacion.js').replace('    const photos = [','function setupGallery(){\n    const photos = [').replace(/\n;\n    \(function/, '\n}\n;\n    (function'))
+          let css=read('estilo.css').replaceAll('url(manrope.woff2)','url(../woff2/manrope.woff2)').replaceAll('url(cursos.png)','var(--catalog-cover,none)')
+          css+='\nfigure.photo.custom-image{background:var(--catalog-cover) center / cover no-repeat;aspect-ratio:1.6;border-radius:8px}\nfigure.photo.custom-image::before,figure.photo.custom-image::after{display:none}\n'
+          write('estilo.css',css)
+          let a=read('app.js').replace('async function load()',"const catalog = db.storage.from('catalogo')\nconst imageURL = path => catalog.getPublicUrl(path).data.publicUrl\nlet services = []\nasync function serviceGallery(){\n const gallery=document.querySelector('.gallery')\n if(!gallery)return\n try{\n  const rows=await query(db.from('services').select().eq('published',true).order('id'))\n  gallery.innerHTML=rows.map(s=>`<button type=\"button\"><img src=\"${esc(imageURL(s.image_path))}\" alt=\"${esc(s.description)}\"><span>${esc(s.title)} ↗</span></button>`).join('') || 'Próximamente habrá nuevos servicios.'\n  setupGallery()\n } catch {gallery.textContent='No se pudieron cargar los servicios. Actualiza la página para reintentar.'}\n}\nfunction imageInput(required=false){\n return '<label>Imagen del catálogo · JPG, PNG o WebP, máximo 5 MB<input type=\"file\" accept=\"image/png,image/jpeg,image/webp\" name=\"cover\" '+(required?'required':'')+'></label>'\n}\nasync function uploadCover(folder,file){\n if(!me?.admin)throw Error('Acceso restringido.')\n const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type]\n if(!ext||!file.size||file.size>5242880)throw Error('Selecciona una imagen JPG, PNG o WebP de hasta 5 MB.')\n const image=new Image()\n image.src=URL.createObjectURL(file)\n try{await image.decode()}catch{throw Error('No se puede leer la imagen.')}finally{URL.revokeObjectURL(image.src)}\n const path=folder+'/'+crypto.randomUUID()+'.'+ext\n await query(catalog.upload(path,file,{contentType:file.type,upsert:false}))\n return path\n}\nserviceGallery()\n"+'\nasync function load()')
+          a=a.replace('href="curso.html?id=', 'href="html/curso.html?id=')
+          a=a.replace('function cover(id){',`function cover(id){
+           const image=courses.find(c=>c.id===id)?.image_path
+           if(image){
+            const style=image==='cursos.png' && id<=4?'cover-'+id:'custom-image'
+            return '<figure class="photo '+style+'" style="--catalog-cover:url('+esc(imageURL(image))+')" aria-hidden="true"></figure>'
+           }`)
+          a=a.replace('const actions={worksheet,','const actions={worksheet,\n'+" service:id=>{\n  const s=services.find(s=>s.id===id)||{}\n  const preview=s.image_path?'<img style=\"max-height:170px;max-width:100%\" src=\"'+esc(imageURL(s.image_path))+'\" alt=\"Imagen actual\">':''\n  show(id?'Editar servicio':'Nuevo servicio',form(field('title','Título','text',s.title)+field('description','Descripción accesible','text',s.description)+preview+imageInput(!id)+'<label><span><input type=\"checkbox\" name=\"published\" '+(s.published?'checked':'')+'> Visible en servicios</span></label>','saveService '+id,'Guardar')+btn('Volver','admin'))\n },\n saveService:async(id,d)=>{\n  if(!me?.admin)throw Error('Acceso restringido.')\n  const data={title:d.title.trim(),description:d.description.trim(),published:!!d.published}\n  if(!data.title||data.title.length>120||!data.description||data.description.length>500)throw Error('Revisa el título (máximo 120 caracteres) y la descripción (máximo 500).')\n  if(!id||d.cover?.size)data.image_path=await uploadCover('servicios',d.cover)\n  await query(id?db.from('services').update(data).eq('id',id):db.from('services').insert(data))\n  await serviceGallery()\n  await admin()\n },")
+          a=a.replace('const users=await query', "services=await query(db.from('services').select().order('id'))\n const users=await query")
+          a=a.replace("+'<h3>Alumnos</h3>'", "+'<h3>Servicios</h3>'+btn('Nuevo servicio','service 0','primary')+services.map(s=>'<p>'+esc(s.title)+(s.published?'':' · Borrador')+'</p>'+btn('Editar servicio','service '+s.id)).join('')+'<h3>Alumnos</h3>'")
+          a=a.replace('c.price)+`<label>', 'c.price)+imageInput(!c.image_path)+`<label>')
+          a=a.replace(" await query(id?db.from('courses')", " const file=d.cover;delete d.cover\n if(file?.size||!courses.find(c=>c.id===id)?.image_path)d.image_path=await uploadCover('cursos',file)\n await query(id?db.from('courses')")
+          write('app.js',a)
+          write('catalogo.sql',"begin;\ninsert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)\nvalues('catalogo','catalogo',true,5242880,array['image/jpeg','image/png','image/webp']);\ncreate policy catalog_upload on storage.objects for insert to authenticated\nwith check (bucket_id='catalogo' and (select academy.manager()) and name ~ '^(cursos|servicios)/[a-z0-9-]+\\.(png|jpg|webp)$');\nalter table public.courses add column image_path text check(image_path ~ '^(cursos/)?[a-z0-9-]+\\.(png|jpg|webp)$');\nupdate public.courses set image_path='cursos.png' where id in (1,2,3,4) and image_path is null;\ncreate table public.services(\n id bigint generated always as identity primary key,\n title text not null check (length(trim(title)) between 1 and 120),\n description text not null check (length(trim(description)) between 1 and 500),\n image_path text not null check(image_path ~ '^(servicios/)?[a-z0-9-]+\\.(png|jpg|webp)$'),\n published boolean not null default false);\nalter table public.services enable row level security;\nrevoke all on public.services from anon,authenticated;\ngrant select on public.services to anon,authenticated;\ngrant insert(title,description,image_path,published),update(title,description,image_path,published) on public.services to authenticated;\ncreate policy service_catalog on public.services for select to anon,authenticated using(published);\ncreate policy manage_services on public.services for all to authenticated using((select academy.manager())) with check((select academy.manager()));\ninsert into public.services(title,description,image_path,published) values\n('Impulsa tu marca','Cómo podemos impulsar tu marca con sesiones y asesorías online o presenciales','principal.jpg',true),\n('Asesorías 1:1','Asesorías individuales de 60 minutos para revisar tu marca y comunicación','asesorias.jpg',true),\n('Branding','Identidad de marca, dirección creativa, logotipo y manual de marca','branding.jpg',true),\n('Gestión de redes sociales','Gestión de redes sociales, estrategia digital, calendario y optimización de perfiles','redes-sociales.jpg',true);\ncommit;\nselect count(*) as servicios from public.services;"+'\n')
+          const paths=require('path')
+          const pages=['clases','curso','cursos','lanzamientos','matriculas','servicios']
+          const images=['Asesorias.jpg','Principal.jpg','branding.jpg','redes sociales.jpg','cursos.png']
+          for(const n of fs.readdirSync('.')){
+           const ext=paths.extname(n).slice(1)
+           if(!['js','css','html','png','woff2','sql','txt'].includes(ext)||n==='index.html'||images.includes(n))continue
+           fs.mkdirSync(ext,{recursive:true})
+           fs.renameSync(n,ext+'/'+n)
+          }
+          for(const p of pages)write(p+'.html',`<!doctype html>
+          <html lang="es"><head><meta charset="utf-8"><title>Mishel Velez</title>
+          <link rel="canonical" href="html/${p}.html">
+          <script>location.replace("html/${p}.html"+location.search+location.hash)</script>
+          <noscript><meta http-equiv="refresh" content="0;url=html/${p}.html"></noscript>
+          </head><body><a href="html/${p}.html">Continuar</a></body></html>
+          `)
+          for(const n of images)fs.unlinkSync(n)
+          
+          ORGANIZAR
+          node --check js/app.js
+          node --check js/navegacion.js
+          node <<'VERIFICAR'
+          const fs=require('fs'), read=f=>fs.readFileSync(f,'utf8')
+          const files=['index.html',...fs.readdirSync('html').map(n=>'html/'+n)]
+          for(const f of files){
+           const s=read(f)
+           for(const [,url] of s.matchAll(/(?:href|src)="([^"#?]+)(?:\?[^"]*)?"/g)){
+           if(!url.startsWith('https:')&&!fs.existsSync(require('path').join(require('path').dirname(f),url)))throw Error(f+' '+url)
+           }
+          }
+          console.log('Rutas comprobadas',files.length)
+          
+          VERIFICAR
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git add html js css png sql txt woff2
+          git commit -m "Organizar por extensión y cargar las imágenes del catálogo desde Supabase"
+          git push origin HEAD:main
