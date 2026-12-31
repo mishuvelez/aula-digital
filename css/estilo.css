@@ -370,3 +370,6 @@ body[data-page] a.whatsapp-contact{bottom:calc(var(--alto-pie) + 10px + env(safe
 }
 figure.photo.custom-image{background:var(--catalog-cover) center / cover no-repeat;aspect-ratio:1.6;border-radius:8px}
 figure.photo.custom-image::before,figure.photo.custom-image::after{display:none}
+
+.site-footer .foot-inner{width:100%}
+.site-footer .foot-inner .foot-main{width:var(--width);margin-inline:auto}
