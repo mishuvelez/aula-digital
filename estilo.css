@@ -283,7 +283,6 @@ dialog button.active,dialog button:hover{color:white}
 /* Fondo compartido de la academia */
 html{background:#1b2b22}
 body[data-page]{
-  min-height:100vh;
   background-color:#24352b;
   background-image:radial-gradient(ellipse 90% 660px at 88% 0%,#53695a 0%,transparent 82%),
     linear-gradient(150deg,#36423a 0%,#1b3026 39%,#304b3b 72%,#21342a 100%);
@@ -291,7 +290,7 @@ body[data-page]{
 }
 body[data-page] .top{background:transparent}
 body[data-page] .top > section{background:linear-gradient(115deg,#253a2e,#36423a 50%,#485f50)}
-body[data-page] .top > section .principal{mask-image:linear-gradient(90deg,transparent 16%,#000 65%),linear-gradient(transparent,#000 12%,#000 76%,transparent);mask-composite:intersect}
+body[data-page] .top > section .principal{mask-image:linear-gradient(90deg,transparent 16%,#000 57%);opacity:1;filter:none}
 body[data-page] .top header .links.opened{background:linear-gradient(145deg,#36423a,#1c3025)}
 body[data-page] #search,.gallery button,.metrics div{background:#20352a;border-color:#83998b}
 body[data-page] .site-footer.site-footer{background:linear-gradient(115deg,#1b3025,#293f32 68%,#36423a);border-color:#607969}
@@ -300,4 +299,4 @@ body[data-page] .foot-base,body[data-page] .foot-brand p,.crumb,.facts,.inside a
 body[data-page] .crumb a,body[data-page] #guia b,body[data-page] .launchNote,.inside .program small{color:#cbe1cf}
 body[data-page] .top :is(.cta,#nav .primary),body[data-page] .inside :is(.cta,.primary,.cardlink,#filters button.active),body[data-page] .foot-up{box-shadow:inset 0 0 0 1px #bfd5c38c}
 body[data-page] .inside :is(.cardlink,.cta,.primary):hover{background:#486451!important}
-@media(max-width:768px){body[data-page] .top > section .principal{mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(transparent,#000 11%,#000 77%,transparent)}body[data-page] .top > section{background:linear-gradient(155deg,#364a3e,#1f3429 52%,#273e31)}}
+@media(max-width:768px){body[data-page] .top > section .principal{mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000 88%,transparent);mask-composite:intersect}body[data-page] .top > section{background:linear-gradient(155deg,#364a3e,#1f3429 52%,#273e31)}}
