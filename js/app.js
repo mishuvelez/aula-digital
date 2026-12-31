@@ -6,7 +6,7 @@ const btn=(label,action,style='')=>`<button type="button" class="${style}" data-
 const field=(name,label,type='text',value='')=>`<label>${label}<input required name="${name}" type="${type}" value="${esc(value)}" ${type==='password'?'minlength="8"':type==='number'?'min=".01" step=".01"':type==='file'?'accept="video/mp4,video/webm"':''}></label>`
 const form=(fields,action,text)=>`<form data-action="${action}">${fields}<button class="primary">${text}</button></form>`
 function show(title,html){
- modal.classList.remove('wide')
+ modal.classList.remove('wide','account','service-info')
  panel.innerHTML='<h2>'+esc(title)+'</h2>'+html
  $('message').textContent=''
  if(!modal.open)modal.showModal()
@@ -18,14 +18,28 @@ async function query(p){const {error,data}=await p;if(error)throw error;return d
 const catalog = db.storage.from('catalogo')
 const imageURL = path => catalog.getPublicUrl(path).data.publicUrl
 let services = []
+const originalCopy=new Map(Object.entries({"Cómo podemos impulsar tu marca con sesiones y asesorías online o presenciales":"Diagnóstico, estrategia de marketing y acompañamiento para tu negocio.","Asesorías individuales de 60 minutos para revisar tu marca y comunicación":"Sesiones personalizadas para resolver dudas y tomar mejores decisiones de marketing.","Identidad de marca, dirección creativa, logotipo y manual de marca":"Identidad visual, diseño de logotipo, dirección creativa y manual de marca.","Gestión de redes sociales, estrategia digital, calendario y optimización de perfiles":"Estrategia digital, planificación de contenidos y gestión de tus redes sociales."}))
+const serviceCopy=s=>originalCopy.get(s.description)??s.description
+function serviceCards(container,rows){
+ container.innerHTML=rows.map((s,i)=>`<div class="offer"><button type="button"><img loading="lazy" src="${esc(imageURL(s.image_path))}" alt=""><strong>${String(i+1).padStart(2,'0')}. ${esc(s.title)}</strong></button><p>${esc(serviceCopy(s))}</p><button type="button" class="more">${s.id===2?'Agenda tu asesoría':'Conocer más'} ↗</button></div>`).join('')||'Próximamente habrá nuevos servicios.'
+ Array.from(container.children).forEach((card,i)=>{
+  const s=rows[i],contact='https://wa.me/593983550314?text='+encodeURIComponent('Hola, me interesa '+s.title+'. ¿Podemos conversar?')
+  card.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   show(s.title,`<p>${esc(serviceCopy(s))}</p><img style="width:100%;max-height:50vh;object-fit:contain" alt="${esc(s.title)}" src="${esc(imageURL(s.image_path))}"><a class="cta" href="${esc(contact)}">${s.id===2?'Agendar asesoría':'Consultar por WhatsApp'} ↗</a>`)
+   modal.classList.add('service-info')
+  })
+ })
+}
 async function serviceGallery(){
  const gallery=document.querySelector('.gallery')
- if(!gallery)return
+ const cards=$('serviceCards')
+ if(!gallery&&!cards)return
  try{
   const rows=await query(db.from('services').select().eq('published',true).order('id'))
+  if(cards)return serviceCards(cards,rows)
   gallery.innerHTML=rows.map(s=>`<button type="button"><img src="${esc(imageURL(s.image_path))}" alt="${esc(s.description)}"><span>${esc(s.title)} ↗</span></button>`).join('') || 'Próximamente habrá nuevos servicios.'
   setupGallery()
- } catch {gallery.textContent='No se pudieron cargar los servicios. Actualiza la página para reintentar.'}
+ } catch {(gallery||cards).textContent='No se pudieron cargar los servicios. Actualiza la página para reintentar.'}
 }
 function imageInput(required=false){
  return '<label>Imagen del catálogo · JPG, PNG o WebP, máximo 5 MB<input type="file" accept="image/png,image/jpeg,image/webp" name="cover" '+(required?'required':'')+'></label>'
@@ -81,7 +95,6 @@ function guide(id){
 }
 if($('resources'))$('resources').innerHTML='<h2>Material de práctica</h2>'+[1,2,3].map(id=>btn(tracks[id][0]+' ↓','worksheet '+id)).join('')
 function render(){
- if($('paths'))$('paths').innerHTML=courses.filter(c=>c.published).map(c=>`<a href="html/curso.html?id=${c.id}">${cover(c.id)}<span>${esc(c.title)}</span><span>↗</span></a>`).join('')
 
  if($('detail')){
  const id=Number(new URLSearchParams(location.search).get('id'))
@@ -101,7 +114,31 @@ function render(){
 }
 if($('search'))$('search').oninput=render
 function auth(reg){
- show(reg?'Crear cuenta':'Iniciar sesión',form(field('email','Correo electrónico','email')+field('password','Contraseña · mínimo 8 caracteres','password'),reg?'register':'enter',reg?'Registrarme':'Entrar')+btn(reg?'Ya tengo cuenta':'Crear cuenta',reg?'login':'signup'))
+ show(reg?'Crear cuenta':'Iniciar sesión',`
+  <p class="guide">${reg?'Te enviaremos un enlace para confirmar tu correo.':'Accede a tus cursos y continúa aprendiendo.'}</p>
+  <form novalidate data-action="${reg?'register':'enter'}">
+   <label>Correo electrónico<input type="email" name="email" autocomplete="username" placeholder="tu@correo.com" required></label>
+   <label for="accountKey">Contraseña</label>
+   <div class="passbox"><input required id="accountKey" type="password" name="password" autocomplete="${reg?'new':'current'}-password" ${reg?'minlength="8"':''}><button type="button" id="reveal">Mostrar</button></div>
+   ${reg?'<small>Mínimo 8 caracteres</small>':''}
+   <button class="primary" type="submit">${reg?'Crear cuenta':'Entrar'}</button>
+  </form>
+  <div class="switcher">${reg?'¿Ya tienes cuenta?':'¿Aún no tienes cuenta?'} ${btn(reg?'Iniciar sesión':'Crear cuenta',reg?'login':'signup')}</div>`)
+ modal.classList.add('account')
+ const key=$('accountKey'),email=panel.querySelector('input')
+ $('reveal').onclick=()=>{
+  key.type=key.type==='password'?'text':'password'
+  $('reveal').textContent=key.type==='password'?'Mostrar':'Ocultar'
+ }
+ panel.querySelector('form').onsubmit=e=>{
+  const invalid=!email.validity.valid?email:!key.value||(reg&&key.value.length<8)?key:null
+  if(!invalid)return
+  e.preventDefault()
+  e.stopPropagation()
+  $('message').textContent=invalid===email?'Escribe un correo electrónico válido.':reg?'Usa al menos 8 caracteres.':'Escribe tu contraseña.'
+  invalid.focus()
+ }
+ email.focus()
 }
 async function classroom(id){
  const student=me.id
@@ -166,7 +203,7 @@ const actions={worksheet,
  service:id=>{
   const s=services.find(s=>s.id===id)||{}
   const preview=s.image_path?'<img style="max-height:170px;max-width:100%" src="'+esc(imageURL(s.image_path))+'" alt="Imagen actual">':''
-  show(id?'Editar servicio':'Nuevo servicio',form(field('title','Título','text',s.title)+field('description','Descripción accesible','text',s.description)+preview+imageInput(!id)+'<label><span><input type="checkbox" name="published" '+(s.published?'checked':'')+'> Visible en servicios</span></label>','saveService '+id,'Guardar')+btn('Volver','admin'))
+  show(id?'Editar servicio':'Nuevo servicio',form(field('title','Título','text',s.title)+field('description','Descripción del servicio','text',serviceCopy(s))+preview+imageInput(!id)+'<label><span><input type="checkbox" name="published" '+(s.published?'checked':'')+'> Visible en servicios e inicio</span></label>','saveService '+id,'Guardar')+btn('Volver','admin'))
  },
  saveService:async(id,d)=>{
   if(!me?.admin)throw Error('Acceso restringido.')
@@ -221,10 +258,10 @@ const actions={worksheet,
 }
 async function run(t,d){
  const [a,k]=t.dataset.action.split(' ')
- const b=t.tagName==='FORM'?t.querySelector('button'):t
+ const b=t.tagName==='FORM'?t.querySelector('button.primary'):t
  b.disabled=true;$('message').textContent=''
  try{await actions[a](k&&/^\d+$/.test(k)?Number(k):k,d,t)}
- catch(e){if(!modal.open)show('No se pudo completar','');$('message').textContent=e.message}
+ catch(e){if(!modal.open)show('No se pudo completar','');$('message').textContent=a==='enter'?(e.code==='email_not_confirmed'?'Confirma tu correo antes de entrar.':'No pudimos iniciar sesión. Revisa tu correo y contraseña e inténtalo de nuevo.'):e.message}
  finally{b.disabled=false}
 }
 document.onclick=e=>{const t=e.target.closest('button[data-action]');if(t)run(t)}
