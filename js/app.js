@@ -99,8 +99,23 @@ function render(){
  if($('detail')){
  const id=Number(new URLSearchParams(location.search).get('id'))
  const c=courses.find(x=>x.id===id&&x.published)
- if(!c){$('detail').textContent='Este curso no está disponible.';return}
- document.title=c.title+' · Mishel Velez'
+ if(!c||!c.published){document.querySelector('meta[name=robots]').content='noindex,follow';$('detail').textContent='Este curso no está disponible.';return}
+ document.title=c.title+' | Curso online con Mishel Velez'
+ const url='https://mishuvelez.github.io/aula-digital/html/curso.html?id='+c.id
+ const canonical=document.createElement('link')
+ canonical.rel='canonical'
+ canonical.href=url
+ const social=document.createElement('meta')
+ social.setAttribute('property','og:url')
+ social.content=url
+ const desc=c.description||document.querySelector('meta[name=description]').content
+ document.querySelector('meta[name=description]').content=desc
+ document.querySelector('meta[property="og:description"]').content=desc
+ document.querySelector('meta[property="og:title"]').content=document.title
+ const data=document.createElement('script')
+ data.type='application/ld+json'
+ data.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Course',name:c.title,description:desc,url,inLanguage:'es',provider:{'@type':'Person',name:'Mishel Velez',url:'https://mishuvelez.github.io/aula-digital/'}})
+ document.head.append(canonical,social,data)
  const paid=me?.approved&&orders.some(x=>x.course===id&&x.paid)
  $('detail').innerHTML=`<article>${cover(id)}<div><small>${esc(c.category)}</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><p>Clases grabadas con un resumen por lección.</p><b>${price(c)} USD</b><div class="next">${paid||c.payment?btn(paid?'Entrar al aula':'Matricularme','course '+id):'<span class="launchNote">Próximamente · Inscripciones cerradas</span>'}</div></div></article>${guide(id)}`
  return
