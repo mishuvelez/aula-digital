@@ -1,3 +1,4 @@
+const siteBase=new URL('../',document.currentScript.src)
 const $=id=>document.getElementById(id), modal=$('modal'), panel=$('panel')
 const db=supabase.createClient('https://gngvhpiwenocpvanbxhk.supabase.co','sb_publishable_tH1FYfhCo9BBW1gT4E4CrA_melF64PR')
 let me,courses,orders,filter='Todos'
@@ -17,7 +18,6 @@ modal.onclose=()=>{panel.querySelector('video')?.pause();panel.replaceChildren()
 async function query(p){const {error,data}=await p;if(error)throw error;return data}
 const catalog = db.storage.from('catalogo')
 const imageURL = path => catalog.getPublicUrl(path).data.publicUrl
-let services = []
 const originalCopy=new Map(Object.entries({"Cómo podemos impulsar tu marca con sesiones y asesorías online o presenciales":"Diagnóstico, estrategia de marketing y acompañamiento para tu negocio.","Asesorías individuales de 60 minutos para revisar tu marca y comunicación":"Sesiones personalizadas para resolver dudas y tomar mejores decisiones de marketing.","Identidad de marca, dirección creativa, logotipo y manual de marca":"Identidad visual, diseño de logotipo, dirección creativa y manual de marca.","Gestión de redes sociales, estrategia digital, calendario y optimización de perfiles":"Estrategia digital, planificación de contenidos y gestión de tus redes sociales."}))
 const serviceCopy=s=>originalCopy.get(s.description)??s.description
 function serviceCards(container,rows){
@@ -40,20 +40,6 @@ async function serviceGallery(){
   gallery.innerHTML=rows.map(s=>`<button type="button"><img src="${esc(imageURL(s.image_path))}" alt="${esc(s.description)}"><span>${esc(s.title)} ↗</span></button>`).join('') || 'Próximamente habrá nuevos servicios.'
   setupGallery()
  } catch {(gallery||cards).textContent='No se pudieron cargar los servicios. Actualiza la página para reintentar.'}
-}
-function imageInput(required=false){
- return '<label>Imagen del catálogo · JPG, PNG o WebP, máximo 5 MB<input type="file" accept="image/png,image/jpeg,image/webp" name="cover" '+(required?'required':'')+'></label>'
-}
-async function uploadCover(folder,file){
- if(!me?.admin)throw Error('Acceso restringido.')
- const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type]
- if(!ext||!file.size||file.size>5242880)throw Error('Selecciona una imagen JPG, PNG o WebP de hasta 5 MB.')
- const image=new Image()
- image.src=URL.createObjectURL(file)
- try{await image.decode()}catch{throw Error('No se puede leer la imagen.')}finally{URL.revokeObjectURL(image.src)}
- const path=folder+'/'+crypto.randomUUID()+'.'+ext
- await query(catalog.upload(path,file,{contentType:file.type,upsert:false}))
- return path
 }
 serviceGallery()
 
@@ -157,7 +143,7 @@ function auth(reg){
 }
 async function classroom(id){
  const student=me.id
- const lessons=await query(db.from('lessons').select().eq('course',id).order('id'))
+ const lessons=await query(db.from('lessons').select().eq('course',id).order('sort_index').order('id'))
  const c=courses.find(x=>x.id===id)
  if(!lessons.length)return show(c?.title||'Aula','Todavía no hay clases disponibles.')
  const saved=await query(db.from('student_progress').select().eq('student',student).in('lesson',lessons.map(l=>l.id)))
@@ -201,86 +187,35 @@ async function classroom(id){
  }
  await actions.play((lessons.find(l=>!state.get(l.id)?.completed)||lessons[0]).id)
 }
-async function admin(){
- await load()
- if(!me?.admin)return
- services=await query(db.from('services').select().order('id'))
- const users=await query(db.from('students').select())
- const purchases=await query(db.from('orders').select())
- const pending=purchases.filter(p=>!p.paid)
- const totals=[['Cursos publicados',courses.filter(c=>c.published).length],['Alumnos',users.filter(u=>!u.admin).length],['Matrículas pagadas',purchases.length-pending.length],['Pagos por revisar',pending.length]]
- const counters='<div class="metrics">'+totals.map(([label,n])=>`<div><b>${n}</b>${label}</div>`).join('')+'</div>'
- show('Administración',counters+btn('Gestión del menú','manageMenu','primary')+btn('Cambiar contraseña','changeKey')+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Subir a Supabase','add '+c.id)+btn('Enlazar YouTube','youtube '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Servicios</h3>'+btn('Nuevo servicio','service 0','primary')+services.map(s=>'<p>'+esc(s.title)+(s.published?'':' · Borrador')+'</p>'+btn('Editar servicio','service '+s.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
- modal.classList.add('wide')
-}
-async function approve(id,approved){await query(db.from('students').update({approved}).eq('id',id));await admin()}
 const actions={worksheet,
- changeKey:()=>show('Cambiar contraseña',form('<label>Contraseña actual<input name="current" type="password" autocomplete="current-password" required></label><label>Nueva contraseña · mínimo 12 caracteres<input name="next" type="password" autocomplete="new-password" minlength="12" required></label><label>Repite la nueva contraseña<input name="repeat" type="password" autocomplete="new-password" minlength="12" required></label>','saveKey','Guardar contraseña')+btn('Volver','admin')),
- saveKey:async(_,d)=>{
-  if(!me?.admin||!me.email)throw Error('Inicia sesión nuevamente.')
-  if(d.next!==d.repeat)throw Error('Las contraseñas nuevas no coinciden.')
-  if(d.current===d.next||d.next.length<12)throw Error('Usa una contraseña distinta de al menos 12 caracteres.')
-  const check=await db.auth.signInWithPassword({email:me.email,password:d.current})
-  if(check.error||check.data.user?.id!==me.id)throw Error('No se pudo confirmar tu contraseña actual.')
-  await query(db.auth.updateUser({password:d.next}))
-  show('Contraseña actualizada',btn('Volver a administración','admin'))
- },
- service:id=>{
-  const s=services.find(s=>s.id===id)||{}
-  const preview=s.image_path?'<img style="max-height:170px;max-width:100%" src="'+esc(imageURL(s.image_path))+'" alt="Imagen actual">':''
-  show(id?'Editar servicio':'Nuevo servicio',form(field('title','Título','text',s.title)+field('description','Descripción del servicio','text',serviceCopy(s))+preview+imageInput(!id)+'<label><span><input type="checkbox" name="published" '+(s.published?'checked':'')+'> Visible en servicios e inicio</span></label>','saveService '+id,'Guardar')+btn('Volver','admin'))
- },
- saveService:async(id,d)=>{
-  if(!me?.admin)throw Error('Acceso restringido.')
-  const data={title:d.title.trim(),description:d.description.trim(),published:!!d.published}
-  if(!data.title||data.title.length>120||!data.description||data.description.length>500)throw Error('Revisa el título (máximo 120 caracteres) y la descripción (máximo 500).')
-  if(!id||d.cover?.size)data.image_path=await uploadCover('servicios',d.cover)
-  await query(id?db.from('services').update(data).eq('id',id):db.from('services').insert(data))
-  await serviceGallery()
-  await admin()
- },
  filter:(_,d,t)=>{filter=t.textContent;render()},
  signup:()=>auth(true),login:()=>auth(false),
  register:async(_,d)=>{await query(db.auth.signUp({...d,options:{emailRedirectTo:location.origin+location.pathname}}));show('Revisa tu correo','Confirma tu dirección con el enlace recibido. Después el administrador aprobará tu cuenta.')},
  enter:async(_,d)=>{await query(db.auth.signInWithPassword(d));await load();actions.mine()},
  out:async()=>{await query(db.auth.signOut());location.reload()},
- mine:()=>show('Mis cursos',!me?.approved?'Tu cuenta está pendiente de aprobación.':orders.map(o=>'<p>'+esc(courses.find(c=>c.id===o.course)?.title||'Curso adquirido')+(o.paid?btn('Entrar al aula','room '+o.course):' · Pago en revisión')+'</p>').join('')||'Elige tu primer curso en el catálogo.'),
+ mine:()=>show('Mis cursos',!me?.approved?'Tu cuenta está pendiente de aprobación.':orders.map(o=>'<p>'+esc(courses.find(c=>c.id===o.course)?.title||'Curso adquirido')+(o.paid?btn('Entrar al aula','room '+o.course)+btn('Documentos','materials '+o.course):' · Pago en revisión')+'</p>').join('')||'Elige tu primer curso en el catálogo.'),
  course:id=>{
  const c=courses.find(x=>x.id===id),o=orders.find(x=>x.course===id)
  if(o?.paid&&me.approved)return classroom(id)
  show(c.title,'<p>'+esc(c.description)+'</p><b>'+price(c)+' USD</b>'+'<p>Incluye clases grabadas y resúmenes.</p>'+(!c.payment?'Próximamente · Inscripciones cerradas':!me?btn('Ingresar para comprar','login','primary')+btn('Crear cuenta','signup'):!me.approved?'Tu cuenta está pendiente de aprobación.':o?'Pago en revisión.':'<p>'+esc(c.payment)+'</p>'+form(field('reference','Referencia de pago'),'order '+id,'Enviar para verificación')))
  },
  order:async(course,d)=>{await query(db.from('orders').insert({course,...d}));await load();actions.mine()},
- room:classroom,admin,approve:id=>approve(id,true),block:id=>approve(id,false),
- pay:async id=>{if(confirm('¿Comprobaste el pago y deseas habilitar el curso?')){await query(db.from('orders').update({paid:true}).eq('id',id));await admin()}},
- reject:async id=>{if(confirm('¿Descartar la referencia para que el alumno pueda reenviarla?')){await query(db.from('orders').delete().eq('id',id).eq('paid',false));await admin()}},
- edit:id=>{
- const c=courses.find(x=>x.id===id)||{}
- show('Curso',form(field('title','Título','text',c.title)+field('category','Categoría','text',c.category)+field('description','Descripción','text',c.description)+field('price','Precio en USD','number',c.price)+imageInput(!c.image_path)+`<label>Instrucciones de pago públicas · dejar vacío para cerrar ventas<textarea name="payment">${esc(c.payment)}</textarea></label><label><span><input type="checkbox" name="published" ${c.published?'checked':''}> Visible en catálogo</span></label>`,'save '+id,'Guardar')+btn('Volver','admin'))
+
+ room:classroom,
+ admin:()=>{location.href=new URL('html/admin.html',siteBase).href},
+ materials:async id=>{
+  const rows=await query(db.from('course_files').select().eq('course',id).order('id'))
+  show('Documentos del curso',rows.map(f=>btn('Descargar '+f.title,'file '+f.id)).join('')||'No hay materiales publicados.')
  },
- save:async(id,d)=>{
- d.published=!!d.published;d.payment=d.payment.trim()
- if(d.payment&&(!id||!(await query(db.from('lessons').select('id').eq('course',id).limit(1))).length))throw Error('Guarda primero sin instrucciones de pago y añade una clase.')
- const file=d.cover;delete d.cover
- if(file?.size||!courses.find(c=>c.id===id)?.image_path)d.image_path=await uploadCover('cursos',file)
- await query(id?db.from('courses').update(d).eq('id',id):db.from('courses').insert(d));await admin()
- },
- youtube:id=>show('Clase desde YouTube','<p>El enlace podrá compartirse fuera del aula. Para clases privadas usa Supabase.</p>'+form(field('title','Título')+'<label>Resumen<textarea name="summary" required></textarea></label>'+field('url','URL de YouTube','url'),'linkLesson '+id,'Guardar clase')),
- linkLesson:async(course,{title,summary,url})=>{
-  if(!me?.admin||!summary.trim()||!title.trim())throw Error('Comprueba el título y el resumen.')
-  const u=new URL(url)
-  const key=u.hostname==='youtu.be'?u.pathname.slice(1):['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)?(u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)?.[1]):null
-  if(u.protocol!=='https:'||!key||!/^[-\w]{11}$/.test(key))throw Error('Enlace de YouTube no válido.')
-  await query(db.from('lessons').insert({course,title:title.trim(),summary:summary.trim(),path:'youtube:'+key}));await admin()
- },
- add:id=>show('Nueva clase',form(field('title','Título')+'<label>Resumen<textarea name="summary" required></textarea></label>'+field('file','Video MP4 o WebM · hasta 50 MB','file'),'upload '+id,'Subir clase')),
- upload:async(course,{title,summary,file})=>{
- if(!me?.admin||!title.trim()||!summary.trim()||!file.size||!['video/mp4','video/webm'].includes(file.type)||file.size>50000000)throw Error('Revisa el resumen y el tamaño del video.')
- const path=course+'/'+crypto.randomUUID()+(file.type==='video/mp4'?'.mp4':'.webm')
- await query(db.storage.from('classes').upload(path,file))
- await query(db.from('lessons').insert({course,title,summary,path}));await admin()
- }
+ file:async id=>downloadFile(await query(db.from('course_files').select().eq('id',id).single()))
 }
+async function downloadFile(x){
+ const blob=await query(db.storage.from('materiales').download(x.path))
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=x.title+'.'+x.path.split('.').pop()
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+
 async function run(t,d){
  const [a,k]=t.dataset.action.split(' ')
  const b=t.tagName==='FORM'?t.querySelector('button.primary'):t
@@ -366,96 +301,4 @@ load().catch(e=>{const target=$('grid')||$('detail')||$('nav');target.textConten
  window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
  window.addEventListener('focus',refresh)
  setInterval(()=>{if(!document.hidden)refresh()},60000)
- let items=[]
- const find=id=>items.find(x=>x.id===id)
- const tools=(name,action)=>btn(name,action,'menuTool')
- const parentOpts=(id,current)=>'<option value="">Menú principal</option>'+children(items,null).filter(x=>x.id!==id).map(x=>'<option value="'+x.id+'" '+(x.id===current?'selected':'')+'>Dentro de '+esc(x.label)+'</option>').join('')
- async function manage(){
-  if(!me?.admin)return
-  items=await query(ordered())
-  paint(items)
-  function row(r){
-   const kids=children(items,r.id),group=children(items,r.parent),idx=group.indexOf(r)
-   return '<div class="menuRow '+(r.parent?'childRow':'')+'" draggable="true" data-row="'+r.id+'"><div><b>⠿ &nbsp;'+esc(r.label)+'</b><br><small>'+
-    (!r.visible?'Oculta':r.parent&&!find(r.parent)?.visible?'Grupo oculto':'Visible')+' · '+(r.slug?'Página':'Enlace')+'</small></div><div>'+
-    (idx?tools('↑','menuUp '+r.id):'')+(idx<group.length-1?tools('↓','menuDown '+r.id):'')+
-    tools('Editar','menuEdit '+r.id)+(r.id===1?'':tools(r.visible?'Ocultar':'Mostrar','menuToggle '+r.id)+(!kids.length?tools('Eliminar','menuDelete '+r.id):''))+'</div></div>'+kids.map(row).join('')
-  }
-  show('Gestión del menú','<div class="menuTools">'+btn('Nuevo enlace','menuEdit 0','primary')+btn('Nueva página','menuPage')+btn('Volver','admin')+'</div><p>Arrastra o usa las flechas para ordenar dentro de un nivel. Para crear un submenú, elige «Dentro de» al editar. Mueve los elementos hijos antes de eliminar un grupo.</p><div id="menuRows">'+children(items,null).map(row).join('')+'</div>')
-  modal.classList.add('wide')
-  let drag
-  for(const el of $('menuRows').children){
-   el.ondragstart=e=>{drag=Number(el.dataset.row);e.dataTransfer.setData('text/plain',String(drag))}
-   el.ondragover=e=>{if(find(drag)?.parent===find(Number(el.dataset.row)).parent)e.preventDefault()}
-   el.ondrop=e=>{e.preventDefault();move(drag,Number(el.dataset.row)).catch(err=>$('message').textContent=err.message)}
-   el.ondragend=()=>{drag=null}
-  }
- }
- async function move(id,dest){
-  const a=find(id),b=find(dest)
-  if(!a||!b||a===b||a.parent!==b.parent)return
-  const group=children(items,a.parent),dir=group.indexOf(a)<group.indexOf(b)?1:-1
-  const peer=group[group.indexOf(b)+dir]
-  const position=peer?(peer.position+b.position)/2:b.position+10*dir
-  await update(id,{position})
- }
- function step(id,dir){
-  const a=find(id),group=children(items,a.parent)
-  return move(id,group[group.indexOf(a)+dir]?.id)
- }
- async function update(id,d){
-  await query(table().update(d).eq('id',id).select('id').single())
-  await manage()
- }
- function edit(id,createPage=false){
-  const r=find(id)||{},custom=createPage||!!r.slug
-  const input=(key,label,max,required=false)=>'<label>'+label+'<input '+(required?'required':'')+' maxlength="'+max+'" name="'+key+'" value="'+esc(r[key])+'"></label>'
-  const selectParent=id===1||id&&children(items,id).length?'':'<label>Ubicación<select name="parent">'+parentOpts(id,r.parent)+'</select></label>'
-  const options=[['index.html','Inicio'],['html/servicios.html','Servicios'],['html/cursos.html','Cursos'],['html/lanzamientos.html','Próximos lanzamientos'],['html/clases.html','Recursos']]
-  const source=options.some(([url])=>r.target===url)?r.target:''
-  const target=id===1?'':'<label>Destino<select name="preset" id="menuPreset"><option value="">Enlace personalizado</option>'+options.map(([url,label])=>'<option value="'+url+'" '+(source===url?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label id="menuAddress">URL completa o ruta desde la raíz del sitio<input name="target" maxlength="1500" placeholder="https://…" value="'+esc(source?'':r.target)+'"></label>'
-  const body=custom?input('slug','Dirección corta (ej. taller-digital)',75,true)+input('heading','Título de la página',130,true)+
-   '<label>Contenido<textarea name="body" rows="7" required maxlength="20000">'+esc(r.body)+'</textarea></label>'+
-   (r.photo?'<img style="max-width:180px" src="'+esc(imageURL(r.photo))+'" alt=""><label><span><input type="checkbox" name="removePhoto"> Retirar imagen</span></label>':'')+imageInput()+input('alt_text','Descripción de la imagen',180)+input('cta','Texto del botón',60)+input('cta_url','Destino del botón',1500)+input('seo_title','Título SEO',100)+input('seo_description','Descripción SEO',250):target
-  show((id?'Editar ':'Crear ')+(custom?'página':'enlace'),form('<div id="menuFields">'+input('label','Nombre en el menú',55,true)+selectParent+body+(id===1?'':'<label><span><input type="checkbox" name="visible" '+(r.visible?'checked':'')+'> Publicar en el menú</span></label>')+'</div>','saveMenu '+id,'Guardar')+btn('Cancelar','manageMenu'))
-  if($('menuPreset')){
-   const select=$('menuPreset')
-   select.onchange=()=>{$('menuAddress').hidden=!!select.value;$('menuAddress').style.display=select.value?'none':'grid'}
-   select.onchange()
-  }
- }
- async function save(id,d){
-  if(!me?.admin)return
-  const data={label:d.label.trim(),parent:Number(d.parent)||null,visible:id===1||!!d.visible}
-  if(!data.label)throw Error('Escribe el nombre de la pestaña.')
-  if(!id||find(id).parent!==data.parent)data.position=Math.max(0,...items.map(x=>x.position))+10
-  if('slug' in d){
-   for(const k of ['slug','heading','body','alt_text','cta','cta_url','seo_title','seo_description'])data[k]=d[k].trim()
-   data.slug=data.slug.toLowerCase()
-   if(!/^[a-z0-9][a-z0-9-]{0,74}$/.test(data.slug)||items.some(x=>x.slug===data.slug&&x.id!==id))throw Error('Usa una dirección única con letras sin tildes, números y guiones.')
-   if(!data.heading||!data.body)throw Error('Completa el título y contenido.')
-   if(!!data.cta!==!!data.cta_url)throw Error('Completa el texto y destino del botón o deja ambos vacíos.')
-   if(data.cta_url)cleanLink(data.cta_url)
-   if(d.removePhoto)data.photo=''
-   if(d.cover?.size)data.photo=await uploadCover('servicios',d.cover)
-  }else{
-   data.target=id===1?'index.html':d.preset||d.target.trim()
-   cleanLink(data.target)
-  }
-  if(id)return update(id,data)
-  await query(table().insert(data))
-  await manage()
- }
- Object.assign(actions,{manageMenu:manage,menuEdit:id=>edit(id),menuPage:()=>edit(0,true),saveMenu:save,
-  menuToggle:id=>update(id,{visible:!find(id).visible}),menuUp:id=>step(id,-1),menuDown:id=>step(id,1),
-  menuDelete:async id=>{
-   const r=find(id)
-   if(id===1||!r||children(items,id).length)return
-   if(confirm(r.slug?'¿Eliminar definitivamente la página «'+r.label+'» con todo su contenido?':'¿Retirar «'+r.label+'» del menú? La página original seguirá disponible.')){
-    await query(table().delete().eq('id',id).select('id').single())
-    await manage()
-   }
-  }
- })
 })()
-
