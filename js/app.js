@@ -210,7 +210,7 @@ async function admin(){
  const pending=purchases.filter(p=>!p.paid)
  const totals=[['Cursos publicados',courses.filter(c=>c.published).length],['Alumnos',users.filter(u=>!u.admin).length],['Matrículas pagadas',purchases.length-pending.length],['Pagos por revisar',pending.length]]
  const counters='<div class="metrics">'+totals.map(([label,n])=>`<div><b>${n}</b>${label}</div>`).join('')+'</div>'
- show('Administración',counters+btn('Cambiar contraseña','changeKey')+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Subir a Supabase','add '+c.id)+btn('Enlazar YouTube','youtube '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Servicios</h3>'+btn('Nuevo servicio','service 0','primary')+services.map(s=>'<p>'+esc(s.title)+(s.published?'':' · Borrador')+'</p>'+btn('Editar servicio','service '+s.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
+ show('Administración',counters+btn('Gestión del menú','manageMenu','primary')+btn('Cambiar contraseña','changeKey')+btn('Nuevo curso','edit 0','primary')+courses.map(c=>'<p>'+esc(c.title)+(c.published?'':' · Borrador')+'</p>'+btn('Editar','edit '+c.id)+btn('Subir a Supabase','add '+c.id)+btn('Enlazar YouTube','youtube '+c.id)+btn('Ver clases','room '+c.id)).join('')+'<h3>Servicios</h3>'+btn('Nuevo servicio','service 0','primary')+services.map(s=>'<p>'+esc(s.title)+(s.published?'':' · Borrador')+'</p>'+btn('Editar servicio','service '+s.id)).join('')+'<h3>Alumnos</h3>'+users.filter(u=>!u.admin).map(u=>'<p>'+esc(u.email)+btn(u.approved?'Suspender':'Aprobar',(u.approved?'block ':'approve ')+u.id)+'</p>').join('')+'<h3>Pagos pendientes</h3><p>Verifica el ingreso en tu banco antes de confirmar.</p>'+pending.map(o=>'<hr>'+esc(users.find(u=>u.id===o.student)?.email)+' · '+esc(courses.find(c=>c.id===o.course)?.title)+'<p>Referencia '+esc(o.reference)+'</p>'+btn('Confirmar pago','pay '+o.id)+btn('Rechazar','reject '+o.id)).join(''))
  modal.classList.add('wide')
 }
 async function approve(id,approved){await query(db.from('students').update({approved}).eq('id',id));await admin()}
@@ -294,4 +294,168 @@ document.onsubmit=e=>{e.preventDefault();run(e.target,Object.fromEntries(new For
 load().catch(e=>{const target=$('grid')||$('detail')||$('nav');target.textContent='No se pudo cargar la información. '+e.message})
 
 
+
+
+// Menú administrable y páginas de contenido.
+;(()=>{
+ const base=new URL('../',document.currentScript.src)
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('css/menu.css',base).href;document.head.append(sheet)
+ const table=()=>db.from('site_menu')
+ const landing=$('customPage')
+ const pathFor=r=>r.slug?'html/pagina.html?p='+encodeURIComponent(r.slug):r.target
+ const cleanLink=value=>{
+  if(!value.trim())throw Error('Escribe un enlace.')
+  const u=new URL(value.trim(),base)
+  if(!['https:',base.protocol].includes(u.protocol)||u.username||u.password||!['http:','https:'].includes(u.protocol))throw Error('Usa una dirección HTTPS válida.')
+  return u.href
+ }
+ const linkOf=r=>cleanLink(pathFor(r))
+ const homeUrl=new URL('index.html',base).href
+ const active=r=>{
+  const u=new URL(linkOf(r))
+  return u.origin===location.origin&&(r.slug?!!landing&&new URLSearchParams(location.search).get('p')===r.slug:
+    u.pathname===location.pathname||u.href===homeUrl&&location.pathname===base.pathname||
+    document.body.dataset.page==='curso'&&r.target==='html/cursos.html')
+ }
+ function page(rows){
+  if(!landing)return
+  const r=rows.find(x=>x.slug&&x.slug===new URLSearchParams(location.search).get('p'))
+  if(!r){
+   landing.innerHTML='<h1>Página no disponible</h1><a href="../">Volver al inicio</a>'
+   document.querySelector('meta[name=robots]').content='noindex'
+   return
+  }
+  const url=linkOf(r),title=r.seo_title||r.heading+' | Mishel Velez',description=r.seo_description||r.body.slice(0,160)||r.heading
+  document.title=title
+  for(const [key,val] of Object.entries({'name=description':description,'property="og:title"':title,'property="og:description"':description,'property="og:url"':url,'property="og:image"':r.photo?imageURL(r.photo):new URL('png/retrato.png',base).href})){
+   document.querySelector('meta['+key+']').content=val
+  }
+  document.querySelector('link[rel=canonical]').href=url
+  document.querySelector('meta[name=robots]').content='index,follow,max-image-preview:large'
+  landing.innerHTML='<div class="crumb"><a href="../">Inicio</a> / '+esc(r.label)+'</div><h1>'+esc(r.heading)+'</h1>'+
+   (r.photo?'<img src="'+esc(imageURL(r.photo))+'" alt="'+esc(r.alt_text||r.heading)+'">':'')+
+   '<p>'+esc(r.body)+'</p>'+(r.cta&&r.cta_url?'<a class="cta" href="'+esc(cleanLink(r.cta_url))+'">'+esc(r.cta)+' ↗</a>':'')
+ }
+ let publicRows=[],lastMenu=''
+ const children=(list,id)=>list.filter(x=>x.parent===id)
+ function paint(rows){
+  publicRows=rows.filter(x=>x.visible&&(!x.parent||rows.some(p=>p.id===x.parent&&p.visible)))
+  let key=JSON.stringify(publicRows)
+  if(key===lastMenu)return
+  const link=r=>'<a href="'+esc(linkOf(r))+'"'+(active(r)?' aria-current="page"':'')+'>'+esc(r.label)+'</a>'
+  const html=children(publicRows,null).map(r=>{
+   const sub=children(publicRows,r.id)
+   return sub.length?'<div class="navGroup">'+link(r)+'<button type="button" aria-label="Submenú de '+esc(r.label)+'" aria-expanded="false">⌄</button><div hidden>'+sub.map(link).join('')+'</div></div>':link(r)
+  }).join('')
+  if(html)$('links').innerHTML=html
+  page(publicRows)
+  lastMenu=key
+ }
+ function closeSub(){
+  document.querySelectorAll('#links .navGroup button').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true})
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('#links .navGroup button'),open=b?.nextElementSibling.hidden
+  closeSub()
+  if(open){b.setAttribute('aria-expanded','true');b.nextElementSibling.hidden=false}
+ })
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSub()})
+ const ordered=()=>table().select().order('position').order('id')
+ async function refresh(){try{paint(await query(ordered().eq('visible',true)))}catch{if(landing&&!lastMenu)landing.textContent='No se pudo cargar la página. Inténtalo de nuevo.'}}
+ refresh()
+ window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+ window.addEventListener('focus',refresh)
+ setInterval(()=>{if(!document.hidden)refresh()},60000)
+ let items=[]
+ const find=id=>items.find(x=>x.id===id)
+ const tools=(name,action)=>btn(name,action,'menuTool')
+ const parentOpts=(id,current)=>'<option value="">Menú principal</option>'+children(items,null).filter(x=>x.id!==id).map(x=>'<option value="'+x.id+'" '+(x.id===current?'selected':'')+'>Dentro de '+esc(x.label)+'</option>').join('')
+ async function manage(){
+  if(!me?.admin)return
+  items=await query(ordered())
+  paint(items)
+  function row(r){
+   const kids=children(items,r.id),group=children(items,r.parent),idx=group.indexOf(r)
+   return '<div class="menuRow '+(r.parent?'childRow':'')+'" draggable="true" data-row="'+r.id+'"><div><b>⠿ &nbsp;'+esc(r.label)+'</b><br><small>'+
+    (!r.visible?'Oculta':r.parent&&!find(r.parent)?.visible?'Grupo oculto':'Visible')+' · '+(r.slug?'Página':'Enlace')+'</small></div><div>'+
+    (idx?tools('↑','menuUp '+r.id):'')+(idx<group.length-1?tools('↓','menuDown '+r.id):'')+
+    tools('Editar','menuEdit '+r.id)+(r.id===1?'':tools(r.visible?'Ocultar':'Mostrar','menuToggle '+r.id)+(!kids.length?tools('Eliminar','menuDelete '+r.id):''))+'</div></div>'+kids.map(row).join('')
+  }
+  show('Gestión del menú','<div class="menuTools">'+btn('Nuevo enlace','menuEdit 0','primary')+btn('Nueva página','menuPage')+btn('Volver','admin')+'</div><p>Arrastra o usa las flechas para ordenar dentro de un nivel. Para crear un submenú, elige «Dentro de» al editar. Mueve los elementos hijos antes de eliminar un grupo.</p><div id="menuRows">'+children(items,null).map(row).join('')+'</div>')
+  modal.classList.add('wide')
+  let drag
+  for(const el of $('menuRows').children){
+   el.ondragstart=e=>{drag=Number(el.dataset.row);e.dataTransfer.setData('text/plain',String(drag))}
+   el.ondragover=e=>{if(find(drag)?.parent===find(Number(el.dataset.row)).parent)e.preventDefault()}
+   el.ondrop=e=>{e.preventDefault();move(drag,Number(el.dataset.row)).catch(err=>$('message').textContent=err.message)}
+   el.ondragend=()=>{drag=null}
+  }
+ }
+ async function move(id,dest){
+  const a=find(id),b=find(dest)
+  if(!a||!b||a===b||a.parent!==b.parent)return
+  const group=children(items,a.parent),dir=group.indexOf(a)<group.indexOf(b)?1:-1
+  const peer=group[group.indexOf(b)+dir]
+  const position=peer?(peer.position+b.position)/2:b.position+10*dir
+  await update(id,{position})
+ }
+ function step(id,dir){
+  const a=find(id),group=children(items,a.parent)
+  return move(id,group[group.indexOf(a)+dir]?.id)
+ }
+ async function update(id,d){
+  await query(table().update(d).eq('id',id).select('id').single())
+  await manage()
+ }
+ function edit(id,createPage=false){
+  const r=find(id)||{},custom=createPage||!!r.slug
+  const input=(key,label,max,required=false)=>'<label>'+label+'<input '+(required?'required':'')+' maxlength="'+max+'" name="'+key+'" value="'+esc(r[key])+'"></label>'
+  const selectParent=id===1||id&&children(items,id).length?'':'<label>Ubicación<select name="parent">'+parentOpts(id,r.parent)+'</select></label>'
+  const options=[['index.html','Inicio'],['html/servicios.html','Servicios'],['html/cursos.html','Cursos'],['html/lanzamientos.html','Próximos lanzamientos'],['html/clases.html','Recursos']]
+  const source=options.some(([url])=>r.target===url)?r.target:''
+  const target=id===1?'':'<label>Destino<select name="preset" id="menuPreset"><option value="">Enlace personalizado</option>'+options.map(([url,label])=>'<option value="'+url+'" '+(source===url?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label id="menuAddress">URL completa o ruta desde la raíz del sitio<input name="target" maxlength="1500" placeholder="https://…" value="'+esc(source?'':r.target)+'"></label>'
+  const body=custom?input('slug','Dirección corta (ej. taller-digital)',75,true)+input('heading','Título de la página',130,true)+
+   '<label>Contenido<textarea name="body" rows="7" required maxlength="20000">'+esc(r.body)+'</textarea></label>'+
+   (r.photo?'<img style="max-width:180px" src="'+esc(imageURL(r.photo))+'" alt=""><label><span><input type="checkbox" name="removePhoto"> Retirar imagen</span></label>':'')+imageInput()+input('alt_text','Descripción de la imagen',180)+input('cta','Texto del botón',60)+input('cta_url','Destino del botón',1500)+input('seo_title','Título SEO',100)+input('seo_description','Descripción SEO',250):target
+  show((id?'Editar ':'Crear ')+(custom?'página':'enlace'),form('<div id="menuFields">'+input('label','Nombre en el menú',55,true)+selectParent+body+(id===1?'':'<label><span><input type="checkbox" name="visible" '+(r.visible?'checked':'')+'> Publicar en el menú</span></label>')+'</div>','saveMenu '+id,'Guardar')+btn('Cancelar','manageMenu'))
+  if($('menuPreset')){
+   const select=$('menuPreset')
+   select.onchange=()=>{$('menuAddress').hidden=!!select.value;$('menuAddress').style.display=select.value?'none':'grid'}
+   select.onchange()
+  }
+ }
+ async function save(id,d){
+  if(!me?.admin)return
+  const data={label:d.label.trim(),parent:Number(d.parent)||null,visible:id===1||!!d.visible}
+  if(!data.label)throw Error('Escribe el nombre de la pestaña.')
+  if(!id||find(id).parent!==data.parent)data.position=Math.max(0,...items.map(x=>x.position))+10
+  if('slug' in d){
+   for(const k of ['slug','heading','body','alt_text','cta','cta_url','seo_title','seo_description'])data[k]=d[k].trim()
+   data.slug=data.slug.toLowerCase()
+   if(!/^[a-z0-9][a-z0-9-]{0,74}$/.test(data.slug)||items.some(x=>x.slug===data.slug&&x.id!==id))throw Error('Usa una dirección única con letras sin tildes, números y guiones.')
+   if(!data.heading||!data.body)throw Error('Completa el título y contenido.')
+   if(!!data.cta!==!!data.cta_url)throw Error('Completa el texto y destino del botón o deja ambos vacíos.')
+   if(data.cta_url)cleanLink(data.cta_url)
+   if(d.removePhoto)data.photo=''
+   if(d.cover?.size)data.photo=await uploadCover('servicios',d.cover)
+  }else{
+   data.target=id===1?'index.html':d.preset||d.target.trim()
+   cleanLink(data.target)
+  }
+  if(id)return update(id,data)
+  await query(table().insert(data))
+  await manage()
+ }
+ Object.assign(actions,{manageMenu:manage,menuEdit:id=>edit(id),menuPage:()=>edit(0,true),saveMenu:save,
+  menuToggle:id=>update(id,{visible:!find(id).visible}),menuUp:id=>step(id,-1),menuDown:id=>step(id,1),
+  menuDelete:async id=>{
+   const r=find(id)
+   if(id===1||!r||children(items,id).length)return
+   if(confirm(r.slug?'¿Eliminar definitivamente la página «'+r.label+'» con todo su contenido?':'¿Retirar «'+r.label+'» del menú? La página original seguirá disponible.')){
+    await query(table().delete().eq('id',id).select('id').single())
+    await manage()
+   }
+  }
+ })
+})()
 
