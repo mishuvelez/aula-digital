@@ -163,7 +163,7 @@ function renderAdmin(){
  }
  break}
  case 'menu':html=heading('Menú y páginas','Organiza las pestañas, los submenús y el contenido de las páginas nuevas.')+'<div class="box" id="editorMenu">Cargando menú…</div>';break
- case 'historial':html=heading('Historial','Últimos 100 cambios administrativos desde la activación del registro. Hora de Ecuador.',findBox)+box('Actividad del equipo',events.map(logRow).join('')||empty('Aún no hay movimientos.'));break
+ case 'historial':html=heading('Historial','Últimos 100 cambios administrativos registrados. Hora de Ecuador.',findBox+(events.length?btn('Eliminar historial','clearHistory'):''))+box('Actividad del equipo',events.map(logRow).join('')||empty('Aún no hay movimientos.'));break
  case 'cuenta':html=heading('Mi cuenta')+box('Acceso',row(esc(me.email),'Administración',action('Cambiar contraseña','changeKey','primary')));break
  }
  $('view').innerHTML=html
@@ -175,6 +175,27 @@ function renderAdmin(){
 
 async function approve(id,approved){await query(db.from('students').update({approved}).eq('id',id));await admin()}
 const actions={
+clearHistory:async()=>{
+  if(!me?.admin||!events.length)return
+  const limit=events[0].id
+  const {count,error}=await db.from('admin_events').select('id',{count:'exact',head:true}).lte('id',limit)
+  if(error)throw error
+  if(!count){await admin();return}
+  show('¿Eliminar el historial?', '<p>Se eliminarán permanentemente <strong>'+count+' registros</strong> de actividad del equipo, incluidos los que no aparecen en pantalla o en la búsqueda. También desaparecerán del resumen.</p><p style="margin-top:14px">Se conservarán las cuentas, los cursos, los pagos y los archivos. Esta acción no se puede deshacer.</p>'+form('<label>Escribe ELIMINAR para confirmar<input name="confirmation" required autocomplete="off" pattern="ELIMINAR" placeholder="ELIMINAR"></label>','eraseHistory '+limit,'Eliminar definitivamente')+btn('Cancelar','cancelHistory'))
+  const submit=panel.querySelector('button.primary')
+  submit.style.background='#91372c'
+  panel.querySelector('form').dataset.expected=String(count)
+  panel.querySelector('input').focus()
+ },
+ cancelHistory:()=>modal.close(),
+ eraseHistory:async(limit,d,t)=>{
+  if(!me?.admin||d.confirmation!=='ELIMINAR'||!Number.isSafeInteger(limit))throw Error('Verifica la confirmación.')
+  const removed=await query(db.rpc('clear_admin_history',{through_id:limit,expected_count:Number(t.dataset.expected)}))
+  modal.close()
+  await admin()
+  toast('Historial eliminado · '+removed+' registros')
+ },
+
  authenticate:async(_,d)=>{
   const {error}=await db.auth.signInWithPassword(d)
   if(error){$('state').classList.add('error');$('state').textContent='Verifica tu correo y contraseña.';return}
