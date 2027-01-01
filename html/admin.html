@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#18382e">
+<title>Administración · Mishel Velez</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/admin.css">
+<link rel="stylesheet" href="../css/menu.css">
+</head>
+<body>
+<div id="gate"><div><img src="../png/logo.png" alt="Mishu Vélez"><h1>Administración</h1><p id="state" role="status">Verificando acceso…</p><a href="../">Volver al sitio</a></div></div>
+<div id="workspace" hidden>
+<button id="shade" aria-label="Cerrar navegación"></button>
+<aside id="side"><a href="../" class="brand"><img src="../png/logo.png" alt="Mishu Vélez"></a>
+<nav id="sections" aria-label="Administración"></nav>
+<div class="base"><a href="../"><i data-lucide="arrow-up-right"></i>Ver sitio web</a><button data-action="out"><i data-lucide="log-out"></i>Cerrar sesión</button></div></aside>
+<div id="stage">
+<header><button id="toggle" aria-label="Abrir navegación" aria-expanded="false"><i data-lucide="menu"></i></button>
+<span class="trail">Administración &nbsp; / &nbsp;</span><b id="where"></b>
+<button data-action="sync" aria-label="Actualizar datos" title="Actualizar"><i data-lucide="refresh-cw"></i></button>
+<a href="#cuenta" class="avatar" aria-label="Mi cuenta">MV</a></header>
+<main><div id="view"></div></main></div>
+</div>
+<dialog id="modal"><button id="close" aria-label="Cerrar">×</button><div id="panel"></div><p id="message" role="alert"></p></dialog>
+<div id="notice" role="status" hidden></div>
+<script src="../js/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="../js/admin.js"></script>
+</body></html>
