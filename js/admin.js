@@ -70,17 +70,38 @@ async function all(name,sort='id'){
   if(batch.length<500)return list
  }
 }
+function buildAccess(){
+ const root=$('gate').firstElementChild
+ const waves=Array.from({length:30},(_,i)=>'<path d="M-30 '+(360+i*6)+' Q130 '+(590+i*6)+' 266 '+(415+i*4)+' T485 '+(280+i*11)+'"/>').join('')
+ const top=Array.from({length:16},(_,i)=>'<path d="M'+(68+i*13)+' -30 Q315 '+(24+i*6)+' 450 '+(186-i*7)+'"/>').join('')
+ const mark=root.querySelector('img'),state=$('state')
+ root.innerHTML='<div class="identity"><svg aria-hidden="true" viewBox="0 0 420 550" preserveAspectRatio="none" fill="none"><g stroke="#e1c893" opacity=".46">'+waves+'</g><g stroke="#d9ebcf" opacity=".19">'+top+'</g></svg></div><div class="sign"><div class="tag">'+icon('shield-check')+' Acceso administrativo</div><h1>Iniciar sesión</h1><a href="../">'+icon('arrow-left')+' Volver al sitio</a></div>'
+ root.querySelector('.identity').append(mark)
+ root.querySelector('h1').after(state)
+ window.lucide?.createIcons()
+}
+buildAccess()
+
+
 function gate(msg,login=false){
  me=null;$('workspace').hidden=true;$('gate').hidden=false
  $('view').replaceChildren()
  if(modal.open)modal.close()
- $('state').textContent=msg
+ $('state').classList.remove('error');$('state').textContent=msg
  $('gateForm')?.remove()
- $('state').insertAdjacentHTML('afterend',login?'<form id="gateForm" data-action="authenticate"><label>Correo electrónico<input name="email" required type="email" autocomplete="username"></label><label>Contraseña<input type="password" required name="password" autocomplete="current-password"></label><button class="primary">Ingresar</button></form>':'<div id="gateForm">'+btn('Cerrar sesión','out')+'</div>')
+ $('state').insertAdjacentHTML('afterend',login?'<form id="gateForm" data-action="authenticate"><label>Correo electrónico<span class="control"><i data-lucide="mail"></i><input name="email" placeholder="nombre@correo.com" required type="email" autocomplete="username"></span></label><label for="adminPass">Contraseña<span class="control"><i data-lucide="lock"></i><input id="adminPass" placeholder="Tu contraseña" type="password" required name="password" autocomplete="current-password"><button id="togglePass" type="button" aria-label="Mostrar contraseña" class="reveal"><i data-lucide="eye"></i></button></span></label><button class="primary">Ingresar al panel <i data-lucide="arrow-right"></i></button></form>':'<div id="gateForm">'+btn('Cerrar sesión','out')+'</div>')
+ window.lucide?.createIcons()
+ if(login)$('togglePass').onclick=()=>{
+  const pass=$('adminPass'),hidden=pass.type==='password'
+  pass.type=hidden?'text':'password'
+  $('togglePass').setAttribute('aria-label',hidden?'Ocultar contraseña':'Mostrar contraseña')
+  $('togglePass').innerHTML=icon(hidden?'eye-off':'eye')
+  window.lucide?.createIcons()
+ }
 }
 async function admin(){
  const {data:{user}}=await db.auth.getUser()
- if(!user)return gate('Ingresa con tu cuenta administradora.',true)
+ if(!user)return gate('Accede al panel de gestión de la academia.',true)
  const profile=await query(db.from('students').select().eq('id',user.id).maybeSingle())
  if(!profile?.admin||!profile.approved)return gate('Esta cuenta no tiene permisos de administración.')
  me=profile
@@ -156,7 +177,7 @@ async function approve(id,approved){await query(db.from('students').update({appr
 const actions={
  authenticate:async(_,d)=>{
   const {error}=await db.auth.signInWithPassword(d)
-  if(error){$('state').textContent='Verifica tu correo y contraseña.';return}
+  if(error){$('state').classList.add('error');$('state').textContent='Verifica tu correo y contraseña.';return}
   await admin()
  },
  sync:async()=>{await admin();toast('Datos actualizados')},
